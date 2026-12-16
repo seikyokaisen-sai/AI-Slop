@@ -14,7 +14,7 @@ Requires Godot 4.8 Standard or newer (Compatibility renderer).
 4. Press **F5** (Run Project) to launch the configured main scene. Choose **New Journey** for the opening slice; follow the in-game prompts and use **Esc** to pause.
 5. For a normal first playthrough, do not use the **F8 Creative Test Console**. Its test commands disable saving for that session.
 
-This is a Godot project for editor playtesting, not a standalone Windows `.exe`. Laptop performance and visual quality have not yet been accepted on the target Ryzen 5 5500U system.
+This is a Godot project for editor playtesting, not a standalone Windows `.exe`. Laptop performance and visual quality have not yet been accepted on the target Ryzen 5 5500U system. v155 runtime harnesses and in-engine UI/performance review remain outstanding; static/diff review has passed.
 
 ### Developer handoff
 Read [`data/production_handoff_v142.md`](data/production_handoff_v142.md) before changing the project; it lists the required design documents, verified scope, open risks, and next work. On Windows, run `tools\\validate_godot.bat` to check editor import/script parsing and a bounded main-scene startup; logs are written to `validation_logs/`.
