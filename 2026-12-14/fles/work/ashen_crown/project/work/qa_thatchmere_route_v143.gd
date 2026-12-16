@@ -31,9 +31,21 @@ func _run() -> void:
 	await physics_frame
 	var route_rays := 0
 	var max_deck_height_error := 0.0
+	var max_route_grade := 0.0
+	var min_route_height := INF
+	var max_route_height := -INF
+	var observed_route_regions: Array[String] = []
 	for deck_node in decks:
 		var deck := deck_node as MeshInstance3D
 		var p := deck.global_position
+		var route_axis := deck.global_transform.basis.x.normalized()
+		var route_grade := absf(rad_to_deg(atan2(route_axis.y, Vector2(route_axis.x, route_axis.z).length())))
+		max_route_grade = maxf(max_route_grade, route_grade)
+		min_route_height = minf(min_route_height, p.y)
+		max_route_height = maxf(max_route_height, p.y)
+		var route_region := WorldSectorCatalog.region_for_world_position(p)
+		if observed_route_regions.is_empty() or observed_route_regions.back() != route_region:
+			observed_route_regions.append(route_region)
 		var query := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 1.2, p - Vector3.UP * 1.2)
 		query.collision_mask = 1
 		var hit := world.get_world_3d().direct_space_state.intersect_ray(query)
@@ -45,6 +57,9 @@ func _run() -> void:
 		route_rays += 1
 	_expect(route_rays == 94, "full causeway collision ray chain has no missing sections")
 	_expect(max_deck_height_error < 0.22, "ray hits align with plank tops (max height error %.3f m)" % max_deck_height_error)
+	_expect(observed_route_regions == ["westreach", "briar_march"], "causeway crosses from Westreach directly into Briar March without a High Crown seam (observed %s)" % str(observed_route_regions))
+	_expect(WorldSectorCatalog.region_for_world_position(Vector3(-512.0, 0.0, -224.0)) == "westreach", "the Westreach approach owns the Briar boundary")
+	_expect(WorldSectorCatalog.region_for_world_position(Vector3(-513.0, 0.0, -224.0)) == "briar_march", "the Briar route owns the far side of its boundary")
 
 	# This is a waypoint settle check, not a continuous human-equivalent walk.
 	# The real CharacterBody3D drops onto widely spaced points along the causeway.
@@ -75,7 +90,7 @@ func _run() -> void:
 		_expect(streamer.active_sectors.size() <= 9, "streamer stays within nine active sectors at waypoint %d" % deck_index)
 	_expect(grounded_count == waypoint_indices.size(), "player grounds at every route waypoint")
 	_expect(max_sector_count <= 9, "causeway waypoint traversal keeps bounded terrain residency")
-	print("THATCHMERE_ROUTE_V143_METRICS deck_rays=%d max_deck_height_error=%.4f grounded_waypoints=%d max_active_sectors=%d route_length=%dm" % [route_rays, max_deck_height_error, grounded_count, max_sector_count, roundi(ROUTE_LENGTH)])
+	print("THATCHMERE_ROUTE_V143_METRICS deck_rays=%d max_deck_height_error=%.4f grounded_waypoints=%d max_active_sectors=%d route_length=%dm grade_max=%.2f elevation=%.2f..%.2f regions=%s" % [route_rays, max_deck_height_error, grounded_count, max_sector_count, roundi(ROUTE_LENGTH), max_route_grade, min_route_height, max_route_height, str(observed_route_regions)])
 	await _finish(world)
 
 func _finish(world: Node) -> void:

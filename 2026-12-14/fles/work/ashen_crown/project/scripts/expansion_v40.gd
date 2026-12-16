@@ -308,15 +308,8 @@ func _build_river_network() -> void:
 
 func _waterway(points: Array, width: float, river_id: String) -> void:
 	for i in range(points.size() - 1):
-		var a: Vector3 = points[i]
-		var b: Vector3 = points[i + 1]
-		var height_a := float(world.call("_terrain_height", a.x, a.z))
-		var height_b := float(world.call("_terrain_height", b.x, b.z))
-		if world.has_method("_streamed_terrain_height"):
-			height_a = float(world.call("_streamed_terrain_height", a.x, a.z))
-			height_b = float(world.call("_streamed_terrain_height", b.x, b.z))
-		var surface_start := Vector3(a.x, height_a + 0.04, a.z)
-		var surface_end := Vector3(b.x, height_b + 0.04, b.z)
+		var surface_start := _river_point_after_frontier_spacing(points[i])
+		var surface_end := _river_point_after_frontier_spacing(points[i + 1])
 		var tangent := surface_end - surface_start
 		var segment_length := tangent.length()
 		if segment_length <= 0.01:
@@ -334,7 +327,6 @@ func _waterway(points: Array, width: float, river_id: String) -> void:
 		# One metre of overlap at each end keeps adjacent pieces joined at bends.
 		mesh.size = Vector3(width, 0.10, segment_length + 2.0)
 		water.mesh = mesh
-		water.transform = Transform3D(basis, mid)
 		water.set_meta("water_visual_only", true)
 		water.set_meta("river_id", river_id)
 		water.set_meta("segment_index", i)
@@ -347,7 +339,19 @@ func _waterway(points: Array, width: float, river_id: String) -> void:
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.roughness = 0.18
 		water.material_override = mat
+		water.add_to_group("frontier_spacing_exempt")
 		add_child(water)
+		water.global_transform = Transform3D(basis, mid)
+
+func _river_point_after_frontier_spacing(point: Vector3) -> Vector3:
+	var adjusted := point
+	if world.has_method("_frontier_offset_for_point"):
+		adjusted += world.call("_frontier_offset_for_point", point)
+	var terrain_height := float(world.call("_terrain_height", adjusted.x, adjusted.z))
+	if world.has_method("_streamed_terrain_height"):
+		terrain_height = float(world.call("_streamed_terrain_height", adjusted.x, adjusted.z))
+	adjusted.y = terrain_height + 0.04
+	return adjusted
 
 func _bridge(pos: Vector3, length: float) -> void:
 	world.call("_box", world, Vector3(length,0.55,4.8), pos + Vector3(0,0.35,0), Color(0.30,0.22,0.15), true)

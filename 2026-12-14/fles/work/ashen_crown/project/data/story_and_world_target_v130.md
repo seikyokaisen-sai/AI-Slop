@@ -8,6 +8,8 @@ The game should give players the freedom to wander, meet people, build a charact
 
 The benchmark is authored early-2000s 3D craft: readable silhouettes, textured facades, expressive animation, decisive camera work, distinct regional sound, memorable encounters, and missions built around action and consequence. Low-poly is an art direction, not an excuse for blockout graphics. The implementation should remain modest in render cost and active simulation so it runs on the player's laptop.
 
+The world target is an irregular, naturally legible realm, not a square of biomes or a noise-covered acreage target. Let ridges divide watersheds, rivers and marshes shape routes, coasts form useful harbors and dangerous approaches, and settlements grow around crossings, work, protection, and trade. Fit the full campaign's regions and travel transitions into one geography before adding disconnected land. The spatial contract in `world_spatial_contract_v149.md` is the current map-layout target; it describes planned geography, not completed terrain.
+
 ## Full-map target and discovery
 
 - Plan for roughly **20–25 km² of connected land** as the working target, with enough route variety and authored content to justify it. The present playable footprint is estimated around **0.4 km²** and is not close to that size.
@@ -68,6 +70,14 @@ The current code contains **42 named fauna entries**; eight have imported textur
 The campaign target remains about 100 substantial main missions, with roughly 150 regional and side stories as a planning range. These numbers only count when missions change knowledge, relationships, access, tactics, or a place. They do not count repeated errands or collectible checklists. Break chapters into compact, playable missions with strong starts and exits; the roughly 100-hour completionist target is earned by authored play and optional discovery, never by making the required story slow. See `playtime_scope_v138.md`.
 
 Every main mission needs a concrete situation. A strong mission combines several of: character hook, travel or infiltration, investigation, a mechanical or spatial problem, a fight with a readable reversal, a negotiation, a choice, a cinematic reaction, and a visible aftermath. The player should leave with a new theory, a changed relationship, an unlocked route, a new tool, or a town that now behaves differently.
+
+### Quest quality bar — no chores disguised as stories
+
+Never make a required story or substantial side quest consist only of collecting a fixed number of ordinary objects and returning them. "Find five eggs," "bring back three tallies," or "deliver these fragments" is not a complete quest, even if the destination has dialogue. Gathering can support a larger story, but the player must also investigate, navigate, negotiate, take a risk, solve a place-based problem, confront a changed situation, or make a consequential choice. Do not pad playtime with repetition or marker-clearing.
+
+Every substantial quest should establish a person with a specific need, a concrete obstacle, and a reason this situation cannot be solved by a quick errand. Its gameplay should reveal or change something: conflicting testimony, a route that behaves differently, an unfolding threat, a character acting independently, a cost the player must weigh, or a place that visibly changes. Resolve the situation with an earned outcome and let later dialogue, access, routines, or world state acknowledge it. If the task has no meaningful turn or consequence, keep it as optional resource gathering or remove it.
+
+Before calling a quest complete, review it without its title or reward: can a player describe what was at stake, what they did beyond collecting, what changed their understanding, and what remains different afterward? If not, rewrite the quest rather than adding more pickups.
 
 ### Novel-quality scene and dialogue bar
 

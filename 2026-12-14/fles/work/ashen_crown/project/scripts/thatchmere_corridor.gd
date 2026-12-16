@@ -79,8 +79,71 @@ func _box(parent: Node3D, size: Vector3, at: Vector3, material: Material, solid 
 	vis.position = at; vis.rotation.y = rot_y; parent.add_child(vis)
 	if solid:
 		var body := StaticBody3D.new(); body.position = at; body.rotation.y = rot_y; parent.add_child(body)
-		var shape := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = size; shape.shape = b; body.add_child(shape)
+		var shape := CollisionShape3D.new(); shape.name = "CollisionShape3D"
+		var b := BoxShape3D.new(); b.size = size; shape.shape = b; body.add_child(shape)
 	return vis
+
+func _collision_box(parent: Node3D, size: Vector3, at: Vector3) -> void:
+	var body := StaticBody3D.new(); body.position = at; parent.add_child(body)
+	var shape := CollisionShape3D.new(); shape.name = "CollisionShape3D"
+	var box := BoxShape3D.new(); box.size = size; shape.shape = box; body.add_child(shape)
+
+func _roof_triangle(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, uv_a: Vector2, uv_b: Vector2, uv_c: Vector2) -> void:
+	surface.set_uv(uv_a); surface.add_vertex(a)
+	surface.set_uv(uv_b); surface.add_vertex(b)
+	surface.set_uv(uv_c); surface.add_vertex(c)
+
+func _span_beam(parent: Node3D, start: Vector3, finish: Vector3, radius: float, material: Material, beam_name: String) -> void:
+	var axis := (finish - start).normalized()
+	var local_x := Vector3.FORWARD.cross(axis).normalized()
+	if local_x.is_zero_approx(): local_x = Vector3.RIGHT
+	var local_z := local_x.cross(axis).normalized()
+	var beam := MeshInstance3D.new(); var mesh := CylinderMesh.new()
+	mesh.top_radius = radius; mesh.bottom_radius = radius; mesh.height = start.distance_to(finish); mesh.radial_segments = 8
+	beam.name = beam_name; beam.mesh = mesh; beam.material_override = material
+	beam.position = (start + finish) * 0.5; beam.basis = Basis(local_x, axis, local_z); parent.add_child(beam)
+
+func _gable_end(parent: Node3D, panel_name: String, width: float, base_y: float, ridge_y: float, z: float, material: Material) -> MeshInstance3D:
+	var left := Vector3(-width * 0.5, base_y, z)
+	var right := Vector3(width * 0.5, base_y, z)
+	var peak := Vector3(0, ridge_y, z)
+	var surface := SurfaceTool.new(); surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if z > 0:
+		_roof_triangle(surface, left, right, peak, Vector2(0, 0), Vector2(1, 0), Vector2(0.5, 1))
+	else:
+		_roof_triangle(surface, right, left, peak, Vector2(1, 0), Vector2(0, 0), Vector2(0.5, 1))
+	surface.generate_normals()
+	var panel := MeshInstance3D.new(); panel.name = panel_name
+	panel.mesh = surface.commit(); panel.material_override = material; parent.add_child(panel)
+	return panel
+
+func _gabled_roof(parent: Node3D, roof_name: String, width: float, depth: float, eave_y: float, ridge_y: float, material: Material, trim: Material) -> MeshInstance3D:
+	var half_width := width * 0.5
+	var half_depth := depth * 0.5
+	var left_near := Vector3(-half_width, eave_y, half_depth)
+	var right_near := Vector3(half_width, eave_y, half_depth)
+	var ridge_near := Vector3(0, ridge_y, half_depth)
+	var left_far := Vector3(-half_width, eave_y, -half_depth)
+	var right_far := Vector3(half_width, eave_y, -half_depth)
+	var ridge_far := Vector3(0, ridge_y, -half_depth)
+	var surface := SurfaceTool.new(); surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Two broad, textured roof planes meet at a raised ridge.
+	_roof_triangle(surface, right_near, right_far, ridge_far, Vector2(1, 1), Vector2(1, 0), Vector2(0, 0))
+	_roof_triangle(surface, right_near, ridge_far, ridge_near, Vector2(1, 1), Vector2(0, 0), Vector2(0, 1))
+	_roof_triangle(surface, left_far, left_near, ridge_near, Vector2(0, 0), Vector2(0, 1), Vector2(1, 1))
+	_roof_triangle(surface, left_far, ridge_near, ridge_far, Vector2(0, 0), Vector2(1, 1), Vector2(1, 0))
+	surface.generate_normals()
+	var roof := MeshInstance3D.new(); roof.name = roof_name
+	roof.mesh = surface.commit(); roof.material_override = material; parent.add_child(roof)
+	for z_side in [-1.0, 1.0]:
+		var z: float = half_depth * float(z_side)
+		_span_beam(parent, Vector3(-half_width, eave_y, z), Vector3(0, ridge_y, z), 0.095, trim, "%s_GableLeft_%d" % [roof_name, int(z_side)])
+		_span_beam(parent, Vector3(0, ridge_y, z), Vector3(half_width, eave_y, z), 0.095, trim, "%s_GableRight_%d" % [roof_name, int(z_side)])
+		_span_beam(parent, Vector3(-half_width, eave_y - 0.06, z), Vector3(half_width, eave_y - 0.06, z), 0.11, trim, "%s_Fascia_%d" % [roof_name, int(z_side)])
+	_span_beam(parent, Vector3(-half_width, eave_y, -half_depth), Vector3(-half_width, eave_y, half_depth), 0.11, trim, roof_name + "_LeftEave")
+	_span_beam(parent, Vector3(half_width, eave_y, -half_depth), Vector3(half_width, eave_y, half_depth), 0.11, trim, roof_name + "_RightEave")
+	_span_beam(parent, Vector3(0, ridge_y, -half_depth), Vector3(0, ridge_y, half_depth), 0.12, trim, roof_name + "_RidgeCap")
+	return roof
 
 func _cylinder(parent: Node3D, radius: float, height: float, at: Vector3, material: Material, solid := false) -> MeshInstance3D:
 	var mesh := CylinderMesh.new(); mesh.top_radius = radius; mesh.bottom_radius = radius; mesh.height = height; mesh.radial_segments = 8
@@ -226,8 +289,18 @@ func _build_village() -> void:
 	_box(house,Vector3(14,3.3,0.45),Vector3(-7,2.1,0),plaster,true)
 	_box(house,Vector3(14,3.3,0.45),Vector3(7,2.1,0),plaster,true)
 	_box(house,Vector3(15.2,0.5,11.2),Vector3(0,3.9,0),timber,true)
-	_box(house,Vector3(15.8,0.4,12),Vector3(0,4.35,0),roof,true)
-	_box(house,Vector3(11.0,2.1,10.0),Vector3(0,5.5,0),roof,true)
+	_collision_box(house,Vector3(15.8,0.4,12),Vector3(0,4.35,0))
+	_collision_box(house,Vector3(11.0,2.1,10.0),Vector3(0,5.5,0))
+	_gabled_roof(house,"NineBellRoof",15.8,12.0,4.35,6.45,roof,timber)
+	_gable_end(house,"NineBellGableFront",15.0,4.15,6.45,5.0,plaster)
+	_gable_end(house,"NineBellGableRear",15.0,4.15,6.45,-5.0,plaster)
+	# A dark, timber-framed pair of shutters gives the road-facing wall a human scale.
+	for x in [-5.1,5.1]:
+		_box(house,Vector3(1.34,1.34,0.08),Vector3(x,2.15,5.23),_mat("iron",Color(0.16,0.19,0.18)),false)
+		for offset in [-0.76,0.76]:
+			_box(house,Vector3(0.12,1.58,0.12),Vector3(x+offset,2.15,5.27),timber,false)
+		_box(house,Vector3(1.62,0.12,0.12),Vector3(x,2.96,5.27),timber,false)
+		_box(house,Vector3(1.62,0.12,0.12),Vector3(x,1.34,5.27),timber,false)
 	var chimney=_box(house,Vector3(1.5,5.5,1.6),Vector3(-4,5.5,-1),stone,true)
 	chimney.rotation.z=-0.06
 	for x in [-5.6,5.6]: _box(house,Vector3(0.28,3.2,0.3),Vector3(x,2.1,0),timber,true)
@@ -257,9 +330,14 @@ func _build_cottage(pos: Vector3, size: Vector3, wall_color: Color, roof_color: 
 	var root=Node3D.new(); root.name=label.replace(" ",""); root.position=pos; add_child(root)
 	_box(root,Vector3(size.x,0.35,size.z),Vector3(0,0.18,0),_mat("stone",Color(0.57,0.59,0.51)),true)
 	_box(root,Vector3(size.x-0.5,size.y,size.z-0.5),Vector3(0,size.y*0.5+0.35,0),_mat("plaster",wall_color),true)
-	_box(root,Vector3(size.x+1.4,0.45,size.z+1.4),Vector3(0,size.y+0.58,0),_mat("wood",roof_color),true)
-	var ridge=_box(root,Vector3(size.x*0.7,size.y*0.48,size.z+0.9),Vector3(0,size.y+1.0,0),_mat("roof",roof_color),true)
-	ridge.rotation.x=0.1
+	_collision_box(root,Vector3(size.x+1.4,0.45,size.z+1.4),Vector3(0,size.y+0.58,0))
+	_collision_box(root,Vector3(size.x*0.7,size.y*0.48,size.z+0.9),Vector3(0,size.y+1.0,0))
+	var eave_y := size.y + 0.58
+	var ridge_y := size.y + 1.0 + size.y * 0.24
+	_gabled_roof(root,"GabledRoof",size.x+1.4,size.z+1.4,eave_y,ridge_y,_mat("roof",roof_color),_mat("wood",roof_color.darkened(0.45)))
+	var gable_material := _mat("plaster",wall_color)
+	_gable_end(root,"GableFront",size.x-0.5,size.y+0.35,ridge_y,(size.z-0.5)*0.5,gable_material)
+	_gable_end(root,"GableRear",size.x-0.5,size.y+0.35,ridge_y,-(size.z-0.5)*0.5,gable_material)
 	# Each has one door and two deep-set dark window apertures as facade details.
 	_box(root,Vector3(1.4,2.2,0.14),Vector3(0,1.45,size.z*0.5+0.06),_mat("wood",Color(0.28,0.21,0.15)),false)
 	for x in [-size.x*0.28,size.x*0.28]: _box(root,Vector3(1.0,1.0,0.12),Vector3(x,size.y*0.52,size.z*0.5+0.08),_mat("iron",Color(0.15,0.20,0.19)),false)

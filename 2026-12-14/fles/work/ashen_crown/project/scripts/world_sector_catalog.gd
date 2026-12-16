@@ -84,9 +84,14 @@ static func region_for_world_position(point: Vector3) -> String:
 		return "vesper"
 	if point.x > 375.0 and point.z < 30.0 and point.z > -145.0:
 		return "crownscar"
+	# Keep the authored Thatchmere causeway in the Westreach approach until it
+	# crosses the Briar boundary; otherwise the broad latitude band mislabels
+	# its middle as High Crown and switches music/ecology on the wrong route.
+	if point.x <= -240.0 and point.x >= -512.0 and point.z >= -240.0 and point.z <= -170.0:
+		return "westreach"
 	if point.z < -190.0:
 		return "highcrown"
-	if point.x < -245.0:
+	if point.x <= -240.0:
 		return "westreach"
 	if point.x > 245.0:
 		return "sunmere"

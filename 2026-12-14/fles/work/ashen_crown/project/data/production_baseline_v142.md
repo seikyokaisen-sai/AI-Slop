@@ -4,6 +4,8 @@
 
 **Canon priority:** `story_canon_v97.md` defines established story facts. `character_visual_canon_v120.md` defines character identity. The newest approved decisions in this baseline supersede older map-size references. Conflicting accounts inside the fiction are intentional evidence; contradictory production documents are not.
 
+**Creative latitude:** The user has authorized expanding or revising plans, concepts, and story when that produces a more coherent, original, and polished game. Treat existing canon as the default continuity, not an excuse to preserve a weak idea; record major changes and update dependent quests, dialogue, saves, and QA together.
+
 ## 1. The game we are making
 
 The Ashen Crown is a dark-fantasy, third-person action RPG about the people who live with an inherited system of memory-taking, the records that conceal it, and the question of who has the right to decide what must be sacrificed. The player is Kael Veyron: a white-haired, slender young man whose family connection explains why the old record reaches him, but gives him no right to rule or to choose for everyone else.
@@ -14,12 +16,16 @@ The game aims for roughly **100 hours of completionist play**, with about **100 
 
 ## 2. Scope decisions to hold stable
 
-**Target platform:** Windows PC/Desktop, including the user's low-end laptop. Keyboard and mouse are the release input target. No Xbox/PlayStation port, console certification, or physical gamepad compatibility pass is planned. Existing gamepad bindings may remain as optional PC input only when they do not add production cost or displace PC work.
+**First play/share target:** Windows PC/Desktop, English-only, single-player, for the user and friends. Keyboard and mouse are required; existing gamepad support is optional. "Production-ready" means a stable, complete-enough build that can be played and shared with friends, not commercial certification or broad platform support. No console, mobile, multiplayer, or localization work is in scope for now.
+
+**Preview checkpoint gate:** Every development checkpoint should import and open in Godot 4.8, run the main scene, and let the user reach or inspect the changed content without a crash or blocker. The full campaign does not need to be complete just to show progress. A later friend-share build has a separate acceptance pass for fresh-save progression, save/load, required-path stability, and measured performance on the user's laptop.
+
+**Primary performance device:** AMD Ryzen 5 5500U laptop with integrated Radeon Graphics and 8 GB RAM (7.35 GB usable). Initial Low-preset target: stable 30 FPS at 1280×720. The reported 496 MB graphics allocation is not the complete iGPU memory budget because system RAM is shared. Treat this as a test target, not a result; do not call performance accepted until the exported build is measured on the actual laptop.
 
 | Area | Production target | Current reality / guardrail |
 |---|---|---|
-| Connected traversable land | **20–25 km²** overall, with separated main landmass and overland islands | Current authored ground is about **0.375 km²**. The mainland planning envelope is **21.23 km²**; adding two nominal island envelopes gives **21.76 km² by envelope sum**, but their current rectangles overlap the mainland. Unique land area and island separation are unresolved. Heartfire is excluded as a separate instance. v143 streams nearby terrain sectors; authored regional content is not yet streamed. |
-| Map form | Roughly 4.6 km × 4.6 km of mainland envelope with separately counted islands; authored terrain remains irregular and is divided into provinces, biome belts, hubs, and quiet corridors | Do not multiply every current coordinate or make one always-active scene. Expand after a streamed vertical slice is proven. This is a footprint contract, not evidence that the map has been built. |
+| Connected traversable land | **20–25 km²** overall, with separated main landmass and overland islands | Current authored ground is about **0.375 km²**. The mainland planning envelope is **21.23 km²**; adding two nominal island envelopes gives **21.76 km² by envelope sum**, but their current rectangles overlap the mainland. Unique land area and island separation are unresolved, and the present envelope may need to grow to leave room for a natural coastline. Heartfire is excluded as a separate instance. v143 streams nearby terrain sectors; authored regional content is not yet streamed. |
+| Map form | A natural, irregular connected landmass, with separately counted islands, provinces, biome transitions, hubs, and quiet corridors | Do not lock the finished coast to the 4.6 km square sector envelope, multiply every current coordinate, or make one always-active scene. Dimension the envelope only after unique land area, route topology, and a streamed vertical slice are proven. This is a footprint contract, not evidence that the map has been built. |
 | Main story | About 100 authored missions; a strong opening and a resolved human ending | Ten campaign movements within five formal chapters are the planning frame. Write missions as situations with changes, not numbered errands. |
 | Regional/side stories | About 150 substantial episodes | Reuse a recurring cast and state changes; optional stories can be missed without making the ending incomprehensible. |
 | Playtime | 90–110 hours as a validated completionist range; aim near 100 | Current prototype is far below this. Count overlapping playtime once. |
@@ -27,6 +33,12 @@ The game aims for roughly **100 hours of completionist play**, with about **100 
 | Bestiary | At least 50 distinct wildlife species and 150 distinct combat enemy archetypes including bosses | New biomes allocate species and foes from these totals; do not inflate the total. Variants count only when behavior, silhouette, moveset, or encounter role changes materially. |
 | Item catalogue | At least 500 useful item records across equipment, materials, consumables, relics, quest items, and discoveries | The current record count includes affix variants; record count is not the number of authored models. Signature items need a real effect, source, and story or build purpose. |
 | Art/audio footprint | Bounded, compressed, streamable, and licensed for release | Do not chase a 500 MB–2 GB target by adding redundant data. File size follows real content and approved assets. |
+
+### Storage and mobile feasibility
+
+For budgeting only, aim for roughly **4–8 GB installed** for the English-only PC game at the current 20–25 km² and campaign scope. This is a planning target, not a measured build size or release promise; actual storage depends more on unique art, dialogue, music, cinematics, and duplication than on land area. Re-estimate from the real asset inventory before friend sharing. The early-2000s art direction should use that era's efficient asset discipline: readable low-poly models, modest textures, selective reuse, and compressed media. Compress and stream assets, share regional kits selectively, and keep source files out of shipped builds.
+
+Mobile remains a possible future direction, not a current requirement. Revisit only if the user requests it after the PC share build is stable; it would need device targets, touch-first interaction, memory/storage budgets, thermal and battery testing, and a separate verification pass.
 
 The earlier 40–42 km² map idea is retired. The 20–25 km² target is the current decision. `scripts/world_sector_catalog.gd` and `work/qa_sector_scale_v143.gd` preserve a nominal mainland-plus-islands envelope sum of about 21.76 km²; the island envelopes overlap, so this is not unique land area. The Heartfire arena is a separate instance. Before moving towns, define actual separated land masks, route times, elevation bands, and save migration. Make the world feel broad through far-apart destinations, skyline framing, changing biome sound, and routes with varied pace, with content and purpose throughout. The playable build remains roughly 0.375 km² of authored ground plus the first Briar corridor; nearby terrain streaming exists, while regional content streaming remains unimplemented.
 

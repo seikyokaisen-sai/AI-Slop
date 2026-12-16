@@ -1157,7 +1157,7 @@ func _apply_frontier_spacing() -> void:
 	if expansion_nodes != null:
 		spacing_nodes.append_array(expansion_nodes.get_children())
 	for node in spacing_nodes:
-		if not node is Node3D or node == player or node.is_in_group("travel_roads"):
+		if not node is Node3D or node == player or node.is_in_group("travel_roads") or node.is_in_group("frontier_spacing_exempt"):
 			continue
 		var spatial := node as Node3D
 		var point := spatial.position

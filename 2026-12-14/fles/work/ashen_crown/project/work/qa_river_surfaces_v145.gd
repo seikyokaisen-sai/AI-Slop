@@ -36,8 +36,8 @@ func _run() -> void:
 	_collect_river_surfaces(expansion, surfaces)
 	_expect(surfaces.size() == EXPECTED_SEGMENTS, "three authored channels create eleven named river segments (found %d)" % surfaces.size())
 	var route_points := {
-		"west_vale_run":[Vector3(-170,0,-170),Vector3(-145,0,-120),Vector3(-130,0,-70),Vector3(-105,0,-25),Vector3(-80,0,35)],
-		"sunmere_cut":[Vector3(150,0,-190),Vector3(135,0,-140),Vector3(160,0,-95),Vector3(190,0,-55),Vector3(225,0,-25)],
+		"west_vale_run":[Vector3(-170,0,-170),Vector3(-145,0,-120),Vector3(-130,0,-70),Vector3(-160,0,-25),Vector3(-135,0,35)],
+		"sunmere_cut":[Vector3(150,0,-190),Vector3(135,0,-140),Vector3(160,0,-95),Vector3(245,0,-55),Vector3(225,0,-25)],
 		"southwatch_rill":[Vector3(-30,0,90),Vector3(-5,0,130),Vector3(15,0,165),Vector3(40,0,205)]
 	}
 	var routes: Dictionary = {}
@@ -70,7 +70,7 @@ func _run() -> void:
 		var finish := Vector3(point_b.x, height_b + SURFACE_OFFSET, point_b.z)
 		var horizontal_length := Vector2(finish.x - start.x, finish.z - start.z).length()
 		var expected_tangent := (finish - start).normalized()
-		var actual_tangent := water.transform.basis.z.normalized()
+		var actual_tangent := water.global_transform.basis.z.normalized()
 		_expect(horizontal_length > 0.1, "%s has positive channel length" % water.name)
 		_expect(actual_tangent.dot(expected_tangent) > 0.999, "%s mesh axis follows the channel segment" % water.name)
 		var actual_horizontal := Vector2(actual_tangent.x, actual_tangent.z).length()
@@ -79,12 +79,10 @@ func _run() -> void:
 		_expect(absf(actual_grade - expected_grade) < 0.002, "%s surface slope matches its sampled terrain endpoints" % water.name)
 		var mesh := water.mesh as BoxMesh
 		_expect(absf(mesh.size.z - (finish - start).length() - 2.0) < 0.02, "%s keeps a one-metre overlap beyond both segment joints" % water.name)
-		var local_mid := water.position.y
+		var actual_mid: Vector3 = water.global_position
 		var expected_mid := (start.y + finish.y) * 0.5
-		if absf(local_mid - expected_mid) >= 0.03 or Vector2(water.position.x, water.position.z).distance_to(Vector2((start.x + finish.x) * 0.5, (start.z + finish.z) * 0.5)) >= 0.002:
-			print("RIVER_SURFACE_CENTER_DIAG name=%s local_position=%s expected_midpoint=%s endpoint_mid_y=%.5f" % [water.name, str(water.position), str((start + finish) * 0.5), expected_mid])
-		_expect(absf(local_mid - expected_mid) < 0.03, "%s midpoint follows the sampled terrain with a small water offset" % water.name)
-		_expect(Vector2(water.position.x, water.position.z).distance_to(Vector2((start.x + finish.x) * 0.5, (start.z + finish.z) * 0.5)) < 0.002, "%s center follows the authored path midpoint" % water.name)
+		_expect(absf(actual_mid.y - expected_mid) < 0.03, "%s midpoint follows the sampled terrain with a small water offset" % water.name)
+		_expect(actual_mid.distance_to((start + finish) * 0.5) < 0.002, "%s center follows the authored path midpoint" % water.name)
 		max_rise = maxf(max_rise, absf(finish.y - start.y))
 		if absf(finish.y - start.y) > 0.01:
 			sloped_segments += 1

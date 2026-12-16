@@ -1,5 +1,9 @@
 # Character visual canon — v120
 
+## Kael Veyron
+
+Kael is a slender, youthful adult man with an androgynous, delicate face, pale skin, cool blue-grey eyes, and layered silver-white hair. Keep his face and hair visible; no hood or helmet should erase his identity. His fitted midnight courier coat, burgundy scarf, silver trim, moonstone clasp, and worn satchel make a graceful, memorable silhouette rather than a bulky generic hero. The existing low-poly model establishes this direction; future armor and animation should preserve it while adding believable cloth weight, readable expressions, and purposeful movement. His appearance is an authored character choice, not a joke or a substitute for personality.
+
 ## Mira
 
 Mira's first read is practical and attentive, not armored or mysterious. Keep her face visible. Her close-fitting open cowl protects against ash without hiding her expression. Dark auburn braids are tied with reclaimed copper wire; the little bell-thread pin belonged to her mother and is worn as a private keepsake, not a magical sign or proof of destiny. A pocket field book and the reed-woven scarf/apron mark the work she does for the village.
