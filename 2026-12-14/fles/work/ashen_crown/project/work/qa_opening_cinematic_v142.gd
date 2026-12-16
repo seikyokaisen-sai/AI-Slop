@@ -25,6 +25,8 @@ func _run() -> void:
 			started = true
 			break
 	assert(started, "New Journey should launch its authored opening cinematic.")
+	var opening_camera := world.get_node_or_null("OpeningCamera") as Camera3D
+	assert(opening_camera != null and is_equal_approx(opening_camera.far, 768.0), "Opening camera should obey the streamed-world render distance.")
 	world.set("opening_skip_requested", true)
 	var finished := false
 	var frames_after_skip := 0

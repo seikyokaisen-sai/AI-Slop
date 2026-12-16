@@ -30,6 +30,7 @@ var chosen_record := ""
 var areas: Dictionary = {}
 var actors: Dictionary = {}
 var board_label: Label3D
+var ledger_aftermath_label: Label3D
 var bell_mesh: MeshInstance3D
 var reward_given := false
 var idle_clock := 0.0
@@ -353,6 +354,14 @@ func _build_interior() -> void:
 	_cylinder(house,0.18,1.5,Vector3(3,1.3,2),_mat("wood",Color(0.22,0.19,0.15)),true)
 	var ledger=_box(house,Vector3(0.9,0.08,0.7),Vector3(-3,1.85,-2.1),_mat("iron",Color(0.40,0.28,0.16)),false)
 	ledger.name="LedgerBook"
+	ledger_aftermath_label = Label3D.new()
+	ledger_aftermath_label.name = "LedgerAftermathText"
+	ledger_aftermath_label.text = "NO COPY RELEASED\nRECORD UNSETTLED"
+	ledger_aftermath_label.position = Vector3(-3,2.15,-2.1)
+	ledger_aftermath_label.font_size = 16
+	ledger_aftermath_label.outline_size = 4
+	ledger_aftermath_label.modulate = Color(0.88,0.80,0.62)
+	house.add_child(ledger_aftermath_label)
 	var lamp=OmniLight3D.new(); lamp.position=Vector3(0,2.7,-0.5); lamp.light_color=Color(0.86,0.62,0.34); lamp.light_energy=0.7; lamp.omni_range=8; house.add_child(lamp)
 
 func _build_flora_and_fauna() -> void:
@@ -821,6 +830,12 @@ func resolve_choice(choice_id: String) -> bool:
 
 func _update_aftermath() -> void:
 	var choice := str(_flag(FLAG_CHOICE,""))
+	if is_instance_valid(ledger_aftermath_label):
+		ledger_aftermath_label.text = "NO COPY RELEASED\nRECORD UNSETTLED"
+		match choice:
+			"public": ledger_aftermath_label.text = "ROSTER RELEASED\nDATE CORRECTED"
+			"anonymous": ledger_aftermath_label.text = "NAMES SEALED\nROUTE COPY POSTED"
+			"community": ledger_aftermath_label.text = "CROWN COPY SEALED\nHOUSEHOLDS HOLD ORIGINAL"
 	if is_instance_valid(board_label):
 		board_label.text = "NINE-BELL ROAD\nNO RECORD YET"
 		if bool(_flag(FLAG_GUARDIAN,false)) and choice.is_empty(): board_label.text="NINE-BELL ROAD\nFERRY ANSWERS AGAIN"

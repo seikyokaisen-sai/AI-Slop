@@ -11,6 +11,13 @@ const CONTEXTUAL_MANTLE_LANDING_OFFSET := 1.4
 const MAX_HEALTH := 100
 const MAX_MANA := 60
 const MAX_STAMINA := 100.0
+const SETTLEMENT_CENTERS := [
+    Vector2(0, 15), Vector2(-110, 10), Vector2(110, 10),
+    Vector2(0, -86), Vector2(12, -270), Vector2(-285, -28),
+    Vector2(280, -45), Vector2(40, 245), Vector2(414, -55),
+    Vector2(174, -396)
+]
+const SETTLEMENT_RADIUS_SQUARED := 1764.0
 var gravity := 18.0
 var yaw := 0.0
 var pitch := -0.12
@@ -1512,14 +1519,10 @@ func _update_settlement_departure_state() -> void:
     was_near_settlement = inside_settlement
 
 func _is_near_settlement() -> bool:
-    var centers: Array[Vector3] = [
-        Vector3(0, 0, 15), Vector3(-110, 0, 10), Vector3(110, 0, 10),
-        Vector3(0, 0, -86), Vector3(12, 0, -270), Vector3(-285, 0, -28),
-        Vector3(280, 0, -45), Vector3(40, 0, 245), Vector3(414, 0, -55),
-        Vector3(174, 0, -396)
-    ]
-    for center in centers:
-        if Vector2(global_position.x - center.x, global_position.z - center.z).length() <= 42.0:
+    for center in SETTLEMENT_CENTERS:
+        var dx: float = global_position.x - center.x
+        var dz: float = global_position.z - center.y
+        if dx * dx + dz * dz <= SETTLEMENT_RADIUS_SQUARED:
             return true
     return false
 

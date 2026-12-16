@@ -407,9 +407,10 @@ func _append_land_triangle(
 		indices.append(first_index)
 		indices.append(second_index)
 		indices.append(third_index)
+		# Concave collision faces need upward normals for downward rays and grounded bodies.
 		faces.append(vertices[first_index])
-		faces.append(vertices[second_index])
 		faces.append(vertices[third_index])
+		faces.append(vertices[second_index])
 		return
 	var points: Array[Vector3] = []
 	var distances: Array[float] = []
@@ -437,8 +438,8 @@ func _append_land_triangle(
 		var third := base + index + 1
 		indices.append_array(PackedInt32Array([first, second, third]))
 		faces.append(vertices[first])
-		faces.append(vertices[second])
 		faces.append(vertices[third])
+		faces.append(vertices[second])
 
 
 func _clip_triangle_to_land(points: Array[Vector3], distances: Array[float]) -> Array[Vector3]:

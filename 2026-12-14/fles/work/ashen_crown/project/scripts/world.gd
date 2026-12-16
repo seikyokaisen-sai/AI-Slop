@@ -104,6 +104,11 @@ var encounter_spawn_timer := 0.0
 var encounter_catalog: Array[Dictionary] = []
 var fauna_catalog: Array[Dictionary] = []
 const AMBIENT_FAUNA_ACTIVE_CAP := 12
+const AMBIENT_FAUNA_REFRESH_INTERVAL := 0.25
+const CAMERA_FAR_DISTANCE := 768.0
+var ambient_fauna_refresh_timer := 0.0
+var ambient_fauna_sort_origin := Vector3.ZERO
+var ambient_fauna_nodes: Array[Node3D] = []
 var xp_bar: ProgressBar
 var level_label: Label
 var achievements: Array[Dictionary] = []
@@ -265,6 +270,7 @@ func start_new_journey() -> void:
 	side_quest_state = 0
 	memory_fragments = 0
 	lantern_quest_state = 0
+	_refresh_lantern_states()
 	drowned_ledger_state = 0
 	ledger_pages = 0
 	iron_debt_state = 0
@@ -461,6 +467,7 @@ func play_opening_cinematic() -> void:
 	var cinematic_camera := Camera3D.new()
 	cinematic_camera.name = "OpeningCamera"
 	cinematic_camera.fov = 55.0
+	cinematic_camera.far = CAMERA_FAR_DISTANCE
 	add_child(cinematic_camera)
 	cinematic_camera.global_position = Vector3(42, 31, 58)
 	opening_camera_focus = Vector3(0, 1, 2)
@@ -1578,6 +1585,7 @@ func _play_crown_ending_epilogue(ending_id: String) -> void:
 	var cinematic_camera := Camera3D.new()
 	cinematic_camera.name = "EndingCamera"
 	cinematic_camera.fov = 55.0
+	cinematic_camera.far = CAMERA_FAR_DISTANCE
 	add_child(cinematic_camera)
 	cinematic_camera.make_current()
 	_ensure_opening_overlay()
@@ -2499,6 +2507,7 @@ func _build_village():
 	_make_lantern(Vector3(-18,2.4,4))
 	_make_lantern(Vector3(24,2.4,27))
 	_make_lantern(Vector3(-10,2.4,32))
+	_refresh_lantern_states()
 	_make_pickup("MemoryFragment_Well", Vector3(-4,0.2,-11), "memory_shard")
 	_make_pickup("MemoryFragment_Road", Vector3(20,0.2,22), "memory_shard")
 	_make_pickup("MemoryFragment_Mill", Vector3(-7,0.2,37), "memory_shard")
@@ -5079,17 +5088,15 @@ func interact_with(target: Area3D) -> Variant:
 			if lantern_quest_state == 0:
 				return "The wick is cold. Nessa may know why the village lanterns were allowed to go dark."
 			var flag := "lit_" + str(target.name).to_lower().replace(" ", "_")
+			if world_flags.has("lanterns_sheltered_way") and target.name != "West Lantern":
+				return "Nessa keeps this wick banked. The west light marks a sheltered way for those who know it."
 			if not world_flags.has(flag):
 				world_flags.append(flag)
-				var index := world_flags.count("lit_west_lantern") + world_flags.count("lit_road_lantern") + world_flags.count("lit_mill_lantern")
-				if target.name == "West Lantern": index = 1
-				if target.name == "Road Lantern": index = 2
-				if target.name == "Mill Lantern": index = 3
-				if index <= lantern_lights.size():
-					lantern_lights[index - 1].light_energy = 0.8
-					lantern_flames[index - 1].visible = true
-				save_progress_silent()
-				return "You shield the flame from the wind. A name rises from memory. Lanterns restored: %d / 3." % [int(world_flags.has("lit_west_lantern")) + int(world_flags.has("lit_road_lantern")) + int(world_flags.has("lit_mill_lantern"))]
+				var evidence := _lantern_evidence_note(str(target.name))
+				_record_quest_event("Lanterns for the Lost evidence — " + evidence)
+				_refresh_lantern_states()
+				var lit_count := int(world_flags.has("lit_west_lantern")) + int(world_flags.has("lit_road_lantern")) + int(world_flags.has("lit_mill_lantern"))
+				return "You shield the flame from the wind. %s\nEvidence considered: %d / 3." % [evidence, lit_count]
 			return "The lantern burns steadily. Its light makes the ash look almost like snow."
 		"v68_landmark":
 			var landmark_id := str(target.get_meta("landmark_id", ""))
@@ -7199,6 +7206,27 @@ func _make_lantern(pos: Vector3) -> void:
 	add_child(glow)
 	lantern_lights.append(glow)
 
+func _refresh_lantern_states() -> void:
+	var lit_flags := ["lit_west_lantern", "lit_road_lantern", "lit_mill_lantern"]
+	var lantern_count := mini(3, mini(lantern_lights.size(), lantern_flames.size()))
+	for index in range(lantern_count):
+		var lit := world_flags.has(lit_flags[index])
+		if world_flags.has("lanterns_sheltered_way") and index > 0:
+			lit = false
+		lantern_lights[index].light_energy = 0.8 if lit else 0.0
+		lantern_flames[index].visible = lit
+
+func _lantern_evidence_note(lantern_name: String) -> String:
+	match lantern_name:
+		"West Lantern":
+			return "The name cut into the west post was scraped from the road-facing side. A first stroke remains under the grain, but it cannot safely identify anyone; it only proves this light marked a remembered place."
+		"Road Lantern":
+			return "The road wick was kept dry beneath its hood, not weather-rotted. Someone put the light out deliberately, perhaps to hide travelers or prevent a false signal."
+		"Mill Lantern":
+			return "Two different touches smudge the soot beneath the mill lamp. It may have guided people toward shelter or warned them away; no surviving tally tells us which."
+		_:
+			return "The flame is restored, but the marks do not identify who the light was meant for."
+
 func _make_pickup(pickup_name: String, pos: Vector3, pickup_type: String) -> void:
 	var pickup := Area3D.new()
 	pickup.name = pickup_name
@@ -7405,6 +7433,7 @@ func _build_player():
 	camera.name = "Camera3D"
 	camera.position = Vector3(0, 0.30, 0)
 	camera.rotation_degrees.x = -12
+	camera.far = CAMERA_FAR_DISTANCE
 	camera.current = true
 	camera_arm.add_child(camera)
 	var col = CollisionShape3D.new()
@@ -7957,6 +7986,30 @@ func _resolve_dialogue_choice(choice_id: String) -> void:
 						player.set("armor_defense", mini(4, int(player.get("armor_defense")) + 1))
 						player.set("equipped_armor", "Elowen's Ward")
 						player.set("health", mini(100, int(player.get("health")) + 25))
+				_update_hud()
+		"lanterns_public_way", "lanterns_sheltered_way":
+			if lantern_quest_state == 1 and not world_flags.has("lantern_choice_made"):
+				lantern_quest_state = 2
+				world_flags.append("lantern_choice_made")
+				world_flags.append(choice_id)
+				if not world_flags.has("lanterns_restored"):
+					world_flags.append("lanterns_restored")
+				if not world_flags.has("lantern_reward_granted"):
+					world_flags.append("lantern_reward_granted")
+					var lantern_expansion := get_node_or_null("V40OpenWorldExpansion")
+					if lantern_expansion != null:
+						lantern_expansion.call("award_coins", 20, "Bellkeeper's reward")
+					if is_instance_valid(player):
+						player.call("grant_catalog_item", "keepsake_03", 1, false)
+						player.set("mana", mini(60, int(player.get("mana")) + 15))
+						player.set("health", mini(100, int(player.get("health")) + 15))
+				_refresh_lantern_states()
+				if choice_id == "lanterns_public_way":
+					_record_quest_event("Lanterns for the Lost: Kael kept all three lights burning as a public way home; the marks remain uncertain.")
+					show_message("The three lamps remain lit along the road. Nessa gives you her mother's kitchen spoon, the Bellkeeper's Token.")
+				else:
+					_record_quest_event("Lanterns for the Lost: Kael kept the west lamp as a sheltered mark and banked the road and mill lights.")
+					show_message("The west lamp remains as a sheltered mark; the road and mill lamps go dark. Nessa gives you her mother's kitchen spoon, the Bellkeeper's Token.")
 				_update_hud()
 		"vaelor_frostspine_accountability":
 			if not world_flags.has("vaelor_frostspine_choice_made"):
@@ -9674,9 +9727,15 @@ func _update_daylight():
 		if i >= lantern_flag_names.size() or i >= lantern_flames.size():
 			continue
 		var lit_flag: String = lantern_flag_names[i]
-		if world_flags.has(lit_flag):
+		var lantern_lit := world_flags.has(lit_flag)
+		if world_flags.has("lanterns_sheltered_way") and i > 0:
+			lantern_lit = false
+		if lantern_lit:
 			lantern_lights[i].light_energy = 0.72 + 0.05 * sin(Time.get_ticks_msec() * 0.004 + float(i))
 			lantern_flames[i].visible = true
+		else:
+			lantern_lights[i].light_energy = 0.0
+			lantern_flames[i].visible = false
 	var settlement_night := 1.0 - smoothstep(0.18, 0.48, daylight)
 	for settlement_light in v91_settlement_lights:
 		if is_instance_valid(settlement_light):
@@ -10215,30 +10274,33 @@ func _attach_authored_fauna(animal: Area3D, fauna_name: String, fauna_scale: flo
 func _update_ambient_ecology(delta: float) -> void:
 	var player_pos := player.global_position if is_instance_valid(player) else Vector3(9999, 0, 9999)
 	var clock := float(Time.get_ticks_msec()) * 0.001
-	var fauna_nodes: Array[Node] = []
-	for candidate in get_tree().get_nodes_in_group("ambient_fauna"):
-		if not is_instance_valid(candidate) or not candidate is Node3D:
-			continue
-		var observed := candidate as Node3D
-		var sight_distance := observed.global_position.distance_to(player_pos)
-		if sight_distance < 18.0:
-			var observed_id := str(observed.get_meta("fauna_id", str(observed.get_meta("fauna_name", "")).to_snake_case()))
-			var seen_flag := "bestiary_fauna_seen_" + observed_id
-			if not observed_id.is_empty() and not world_flags.has(seen_flag):
-				world_flags.append(seen_flag)
-				_record_quest_event("Field notes recorded: " + str(observed.get_meta("fauna_name", "regional wildlife")))
-		fauna_nodes.append(candidate)
-	fauna_nodes.sort_custom(func(a: Node, b: Node) -> bool:
-		return (a as Node3D).global_position.distance_squared_to(player_pos) < (b as Node3D).global_position.distance_squared_to(player_pos)
-	)
-	for animal_index in range(fauna_nodes.size()):
-		var animal := fauna_nodes[animal_index]
-		if not is_instance_valid(animal):
-			continue
-		if animal_index >= AMBIENT_FAUNA_ACTIVE_CAP:
-			var distant_animation := animal.find_child("FaunaAnimationPlayer", true, false) as AnimationPlayer
+	ambient_fauna_refresh_timer -= delta
+	var player_moved_far := Vector2(player_pos.x - ambient_fauna_sort_origin.x, player_pos.z - ambient_fauna_sort_origin.z).length_squared() >= 64.0
+	if ambient_fauna_refresh_timer <= 0.0 or player_moved_far:
+		ambient_fauna_refresh_timer = AMBIENT_FAUNA_REFRESH_INTERVAL
+		ambient_fauna_sort_origin = player_pos
+		ambient_fauna_nodes.clear()
+		for candidate in get_tree().get_nodes_in_group("ambient_fauna"):
+			if not is_instance_valid(candidate) or not candidate is Node3D:
+				continue
+			var observed := candidate as Node3D
+			if observed.global_position.distance_to(player_pos) < 18.0:
+				var observed_id := str(observed.get_meta("fauna_id", str(observed.get_meta("fauna_name", "")).to_snake_case()))
+				var seen_flag := "bestiary_fauna_seen_" + observed_id
+				if not observed_id.is_empty() and not world_flags.has(seen_flag):
+					world_flags.append(seen_flag)
+					_record_quest_event("Field notes recorded: " + str(observed.get_meta("fauna_name", "regional wildlife")))
+			ambient_fauna_nodes.append(observed)
+		ambient_fauna_nodes.sort_custom(func(a: Node3D, b: Node3D) -> bool:
+			return a.global_position.distance_squared_to(player_pos) < b.global_position.distance_squared_to(player_pos)
+		)
+		for animal_index in range(AMBIENT_FAUNA_ACTIVE_CAP, ambient_fauna_nodes.size()):
+			var distant_animation := ambient_fauna_nodes[animal_index].find_child("FaunaAnimationPlayer", true, false) as AnimationPlayer
 			if distant_animation != null and distant_animation.is_playing():
 				distant_animation.stop()
+	for animal_index in range(mini(AMBIENT_FAUNA_ACTIVE_CAP, ambient_fauna_nodes.size())):
+		var animal := ambient_fauna_nodes[animal_index]
+		if not is_instance_valid(animal):
 			continue
 		var home: Vector3 = animal.get_meta("home_position", animal.global_position)
 		var target: Vector3 = animal.get_meta("roam_target", home)
@@ -10963,6 +11025,7 @@ func load_game(slot: int = -1):
 	if loaded_noll_marker != null:
 		loaded_noll_marker.visible = world_flags.has("vesper_refrain_started") and world_flags.has("vesper_clue_chamber") and world_flags.has("vesper_clue_saltglass") and not world_flags.has("vesper_refrain_resolved")
 	lantern_quest_state = clampi(int(config.get_value("world", "lantern_quest_state", 0)), 0, 2)
+	_refresh_lantern_states()
 	drowned_ledger_state = clampi(int(config.get_value("world", "drowned_ledger_state", 0)), 0, 2)
 	ledger_pages = clampi(int(config.get_value("world", "ledger_pages", 0)), 0, 3)
 	iron_debt_state = clampi(int(config.get_value("world", "iron_debt_state", 0)), 0, 2)
@@ -11671,27 +11734,29 @@ func advance_quest(npc_name: String) -> String:
 			return "Nessa: The cellar is waiting. I heard the wax crack when the second tone passed under the house."
 		if buried_chime_state == 3:
 			return "Nessa: I heard the reliquary open. Your family left more than a name in this village, Kael. Do not let the Crown decide what it means."
+		if world_flags.has("lanterns_public_way"):
+			return "Nessa: The three lights stay on. Anyone can follow them home, though I cannot promise every traveler will understand what the marks mean."
+		if world_flags.has("lanterns_sheltered_way"):
+			return "Nessa: The west lamp is enough for those who know the mark. The road and mill stay dark; no stranger needs to follow the mourners."
 		if lantern_quest_state == 0:
 			lantern_quest_state = 1
 			save_progress_silent()
 			_update_hud()
-			return "Nessa: The lamps marked the way home for the dead. Three went dark after the mill fell silent. Light them again, will you? I don't want the lost to wander."
+			return "Nessa: The lamps once marked the way home for the dead. Three went dark after the mill fell silent. Their posts carry different marks. Relight them, and tell me whether they were meant for every traveler or only those who knew the way."
 		if lantern_quest_state == 1:
 			var lit_count := int(world_flags.has("lit_west_lantern")) + int(world_flags.has("lit_road_lantern")) + int(world_flags.has("lit_mill_lantern"))
 			if lit_count < 3:
-				return "Nessa: Three lights. One for the road, one for the village, one for the mill. Bring the warmth back. (%d/3)" % lit_count
-			lantern_quest_state = 2
-			_record_quest_event("Lanterns for the Lost: all three village lights were relit.")
-			world_flags.append("lanterns_restored")
-			if expansion != null:
-				expansion.call("award_coins", 20, "Bellkeeper's reward")
-			if is_instance_valid(player):
-				player.call("grant_catalog_item", "keepsake_03", 1, false)
-				player.set("mana", mini(60, int(player.get("mana")) + 15))
-				player.set("health", mini(100, int(player.get("health")) + 15))
-			save_progress_silent()
-			_update_hud()
-			return "Nessa watches the three lights from the hill. 'There. Now they can find the way home.' She gives you her mother's kitchen spoon, the Bellkeeper's Token. The village feels less cold."
+				return "Nessa: The three lamps do not tell the same story. Bring me the marks from the road, the west post, and the mill; then we can decide who should be able to follow them. (%d/3)" % lit_count
+			begin_dialogue_choice("The lamps were deliberately darkened, but their marks do not identify everyone they once served. Who should be able to follow the restored lights?", [
+				{"id":"lanterns_public_way", "label":"Keep all three shining as a public way home for any traveler."},
+				{"id":"lanterns_sheltered_way", "label":"Keep only the west lamp as a sheltered mark; bank the road and mill lights."}
+			])
+			set_dialogue_choice_line("Nessa: Light can welcome someone home, or tell the wrong person where to look. The marks cannot choose for us.")
+			return "Nessa waits while you decide what the three lights should mean."
+		if lantern_quest_state == 2 and world_flags.has("lanterns_restored"):
+			if world_flags.has("lantern_choice_made"):
+				return "Nessa: The lamps have been set as you chose. The marks remain uncertain, but the village knows what kind of way it means to keep."
+			return "Nessa: The earlier Chronicle records all three lamps restored. It never settled what their marks meant, so I will not claim we chose more than we did."
 		return "Nessa: I saw a light moving beyond the eastern road last night. It stopped when I called its name."
 	if npc_name == "Elowen":
 		if side_quest_state == 0:

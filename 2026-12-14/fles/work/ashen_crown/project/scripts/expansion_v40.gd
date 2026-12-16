@@ -1,6 +1,7 @@
 extends Node3D
 
 var world: Node3D
+var wildlife_actors: Array[Node3D] = []
 var map_layer: CanvasLayer
 var map_panel: PanelContainer
 var map_label: Label
@@ -393,6 +394,7 @@ func _wildlife(pos: Vector3, tint: Color, animal_name: String) -> void:
 	animal.add_child(head)
 	add_child(animal)
 	animal.add_to_group("wildlife")
+	wildlife_actors.append(animal)
 
 
 func _build_mount() -> void:
@@ -1828,7 +1830,7 @@ func _process(delta: float) -> void:
 			art.crownscar_open = world.get("crownscar_unlocked")
 			art.vesper_open = world.get("world_flags").has("vesper_route_open")
 			art.queue_redraw()
-	for animal in get_tree().get_nodes_in_group("wildlife"):
+	for animal in wildlife_actors:
 		if not is_instance_valid(animal):
 			continue
 		var origin: Vector3 = animal.get_meta("wander_origin")

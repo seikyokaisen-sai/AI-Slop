@@ -226,6 +226,8 @@ func show_loading_screen(caption: String) -> void:
     loading_clock = 0.0
     loading_caption.text = loading_base_caption
     loading_shade.color.a = 1.0
+    loading_shade.visible = true
+    await get_tree().process_frame
 
 func _build_save_slots_screen() -> void:
     save_slots_shade = ColorRect.new()
@@ -489,7 +491,9 @@ func _select_recovery() -> void:
     else:
         get_tree().paused = false
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-    game.call_deferred("load_recovery")
+    await show_loading_screen("Loading recovery")
+    game.call("load_recovery")
+    await hide_loading_screen()
 
 func _save_slot_count() -> int:
     if is_instance_valid(game) and game.has_method("get_save_slots"):
@@ -629,10 +633,12 @@ func _select_load_slot(slot: int) -> void:
     else:
         get_tree().paused = false
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+    await show_loading_screen("Loading chronicle")
     if game.has_method("load_from_slot"):
-        game.call_deferred("load_from_slot", slot)
+        game.call("load_from_slot", slot)
     elif game.has_method("load_game_from_slot"):
-        game.call_deferred("load_game_from_slot", slot)
+        game.call("load_game_from_slot", slot)
+    await hide_loading_screen()
 
 func _close_save_slots() -> void:
     if not is_instance_valid(save_slots_shade) or not save_slots_shade.visible:
@@ -653,8 +659,6 @@ func _close_save_slots() -> void:
         call_deferred("_focus_control", title_primary)
     elif save_slots_return_to == "pause":
         call_deferred("_focus_control", pause_primary)
-    loading_shade.visible = true
-    await get_tree().process_frame
 
 func hide_loading_screen() -> void:
     if loading_shade == null or not loading_shade.visible:
