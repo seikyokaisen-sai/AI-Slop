@@ -57,6 +57,29 @@ func _run() -> void:
 	world.call("_resolve_dialogue_choice", "thatchmere_record_community")
 	_expect(not bool(world.get("dialogue_choice_active")), "choice closes through the ordinary dialogue interface")
 	_expect(world.get("world_flags").has("thatchmere_parish_choice=community"), "community record choice persists in the legacy save flags")
+	var ledger_aftermath := corridor.get("ledger_aftermath_label") as Label3D
+	_expect(is_instance_valid(ledger_aftermath) and ledger_aftermath.visible and corridor.get_node("TollHouse").is_ancestor_of(ledger_aftermath), "the source ledger displays its outcome inside the tollhouse")
+	var ledger_outcomes := {
+		"public": "ROSTER RELEASED\nDATE CORRECTED",
+		"anonymous": "NAMES SEALED\nROUTE COPY POSTED",
+		"community": "CROWN COPY SEALED\nHOUSEHOLDS HOLD ORIGINAL"
+	}
+	for outcome in ledger_outcomes:
+		var outcome_flags: Array = world.get("world_flags").duplicate()
+		outcome_flags.erase("thatchmere_parish_choice=community")
+		outcome_flags.erase("thatchmere_parish_choice=public")
+		outcome_flags.erase("thatchmere_parish_choice=anonymous")
+		outcome_flags.append("thatchmere_parish_choice=" + str(outcome))
+		world.set("world_flags", outcome_flags)
+		corridor.call("_update_aftermath")
+		_expect(is_instance_valid(ledger_aftermath) and ledger_aftermath.text == str(ledger_outcomes[outcome]), "tollhouse ledger records the %s choice consequence" % outcome)
+	var community_flags: Array = world.get("world_flags").duplicate()
+	community_flags.erase("thatchmere_parish_choice=public")
+	community_flags.erase("thatchmere_parish_choice=anonymous")
+	community_flags.erase("thatchmere_parish_choice=community")
+	community_flags.append("thatchmere_parish_choice=community")
+	world.set("world_flags", community_flags)
+	corridor.call("_update_aftermath")
 	_expect(world.get("world_flags").has("achievement_thatchmere_parish"), "resolving the story awards its named achievement")
 	var player: Node = world.get("player") as Node
 	var owned_relics: Array = player.call("get_owned_relic_ids")
@@ -77,6 +100,7 @@ func _run() -> void:
 	world.call("load_game")
 	await process_frame
 	_expect(world.get("world_flags").has("thatchmere_parish_choice=community"), "main save reload preserves the chosen record")
+	_expect(str(corridor.get("ledger_aftermath_label").text) == "CROWN COPY SEALED\nHOUSEHOLDS HOLD ORIGINAL", "save reload restores the choice-specific tollhouse ledger")
 	_expect(world.get("world_flags").has("achievement_thatchmere_parish") and world.get("player").call("get_owned_relic_ids").has("briar_reed_knot"), "main save reload preserves achievement and unique relic")
 	_expect(not bool(corridor.get("reed_marshal").visible), "the route echo is absent after its signal is restored and state reloads")
 	world.call("start_new_journey")
@@ -84,6 +108,7 @@ func _run() -> void:
 	var reset_areas: Dictionary = corridor.get("areas")
 	_expect(not world.get("world_flags").has("thatchmere_parish_choice=community") and not world.get("world_flags").has("thatchmere_parish_reward_granted"), "New Journey clears corridor progress and rewards")
 	_expect(bool(corridor.get("reed_marshal").visible) and str(corridor.get("board_label").text) == "NINE-BELL ROAD\nNO RECORD YET", "New Journey restores the route echo and default board")
+	_expect(str(corridor.get("ledger_aftermath_label").text) == "NO COPY RELEASED\nRECORD UNSETTLED", "New Journey restores the source ledger's unset state")
 	_expect((reset_actors["Ada Venn"] as Node3D).position.is_equal_approx(Vector3(-18, float(world.call("_streamed_terrain_height", -1118.0, -288.0)), 12)), "New Journey returns Ada to her authored starting place")
 	_expect((reset_actors["Sella Morn"] as Node3D).position.is_equal_approx(Vector3(39, float(world.call("_streamed_terrain_height", -1061.0, -276.0)), 24)), "New Journey returns Sella to her authored starting place")
 	var aftermath: Dictionary = corridor.get("aftermath_props")

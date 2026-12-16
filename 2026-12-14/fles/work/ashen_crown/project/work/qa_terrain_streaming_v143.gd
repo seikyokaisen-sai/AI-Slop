@@ -26,7 +26,9 @@ func _run() -> void:
 	_expect(streamer.active_sectors.size() <= 9, "Initial generated sector count stays within the 3x3 radius")
 	_expect(WorldSectorCatalog.current_mainland_sector_ids().size() == 4, "Legacy authored terrain retains the original four sector IDs")
 	var legacy_nodes := _legacy_terrain_nodes(world)
+	var cached_legacy_bodies: Array = streamer.get("_legacy_collision_bodies")
 	_expect(legacy_nodes.size() == 4, "All four current terrain sector nodes remain present")
+	_expect(cached_legacy_bodies.size() == legacy_nodes.size(), "Legacy terrain collision bodies are cached once for stream visibility updates")
 	var clipped_vertices := true
 	for sector in streamer.active_sectors.values():
 		var surface := (sector as Node3D).get_node_or_null("TerrainMesh") as MeshInstance3D
@@ -95,11 +97,13 @@ func _run() -> void:
 	_expect(mesh_edge_delta < 0.00002, "Adjacent sector mesh-edge heights match (max delta %.7f)" % mesh_edge_delta)
 	_expect(mesh_normal_delta < 0.00002, "Adjacent sector mesh-edge normals match (max delta %.7f)" % mesh_normal_delta)
 	for z in [-500.0, -300.0, -100.0, -4.0]:
-		var seam_y := float(world.call("_streamed_terrain_height", -1024.0, z))
-		var seam_hit := _ray_hit(world, Vector3(-1024.0, seam_y + 25.0, z), Vector3(-1024.0, seam_y - 25.0, z))
-		_expect(not seam_hit.is_empty(), "Adjacent sector collision is queryable on shared edge z=%0.1f" % z)
-		if not seam_hit.is_empty():
-			_expect(absf(float((seam_hit.position as Vector3).y) - seam_y) < 0.25, "Adjacent collision heights agree at shared edge z=%0.1f" % z)
+		for x in [-1024.01, -1023.99]:
+			var sample_z: float = float(z) + 0.17
+			var seam_y := float(world.call("_streamed_terrain_height", x, sample_z))
+			var seam_hit := _ray_hit(world, Vector3(x, seam_y + 25.0, sample_z), Vector3(x, seam_y - 25.0, sample_z))
+			_expect(not seam_hit.is_empty(), "Adjacent sector collision is queryable beside shared edge x=%.2f z=%.2f" % [x, sample_z])
+			if not seam_hit.is_empty():
+				_expect(absf(float((seam_hit.position as Vector3).y) - seam_y) < 0.25, "Adjacent collision heights agree beside shared edge x=%.2f z=%.2f" % [x, sample_z])
 	# Walk from the legacy island edge toward the corridor using a collision body.
 	# The authored bridge owns the water crossing; this checks its streamed endpoint.
 	_expect(streamer.active_sectors.has("-3:-1"), "Thatchmere sector loads near the player")
@@ -108,7 +112,9 @@ func _run() -> void:
 		var body := legacy_node.get_node_or_null("TerrainCollision") as StaticBody3D
 		if body != null:
 			_expect(body.collision_layer == 0 and body.collision_mask == 0, "Legacy distant collision is disabled while out of range")
-	var ray := PhysicsRayQueryParameters3D.create(Vector3(-1100.0, thatchmere_height + 60.0, -300.0), Vector3(-1100.0, thatchmere_height - 12.0, -300.0))
+	var traversal_position := Vector2(-1101.0, -301.0)
+	var traversal_height := float(world.call("_streamed_terrain_height", traversal_position.x, traversal_position.y))
+	var ray := PhysicsRayQueryParameters3D.create(Vector3(traversal_position.x, traversal_height + 60.0, traversal_position.y), Vector3(traversal_position.x, traversal_height - 12.0, traversal_position.y))
 	ray.collision_mask = 1
 	await physics_frame
 	var hit := world.get_world_3d().direct_space_state.intersect_ray(ray)
@@ -128,7 +134,7 @@ func _run() -> void:
 	_expect(not streamer.active_sectors.has("-2:-1"), "Distant collision/render sector unloads after crossing away")
 	# Return through the tile edge, settle a real CharacterBody3D on the streamed
 	# terrain and ensure it can translate while grounded.
-	player.global_position = Vector3(-1100.0, thatchmere_height + 1.1, -300.0)
+	player.global_position = Vector3(traversal_position.x, traversal_height + 1.1, traversal_position.y)
 	player.velocity = Vector3.ZERO
 	player.set_physics_process(true)
 	for _frame in range(75):

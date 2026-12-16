@@ -11,6 +11,14 @@ const CONTEXTUAL_MANTLE_LANDING_OFFSET := 1.4
 const MAX_HEALTH := 100
 const MAX_MANA := 60
 const MAX_STAMINA := 100.0
+const INTERACTION_TARGET_CACHE_REFRESH_MSEC := 250
+const SETTLEMENT_CENTERS := [
+    Vector2(0, 15), Vector2(-110, 10), Vector2(110, 10),
+    Vector2(0, -86), Vector2(12, -270), Vector2(-285, -28),
+    Vector2(280, -45), Vector2(40, 245), Vector2(414, -55),
+    Vector2(174, -396)
+]
+const SETTLEMENT_RADIUS_SQUARED := 1764.0
 var gravity := 18.0
 var yaw := 0.0
 var pitch := -0.12
@@ -68,6 +76,9 @@ var hostile_status_tick_clock := 0.0
 var authored_traversal_active := false
 var authored_traversal_tween: Tween
 var authored_traversal_save_position := Vector3.ZERO
+var _interaction_target_roster: Array[WeakRef] = []
+var _interaction_target_roster_refreshed_msec := 0
+var _interaction_target_roster_initialized := false
 const WEAPON_CATALOG := [
     {"id":"millwarden_blade", "name":"Millwarden Blade", "type":"sword", "class":"Vanguard", "bonus":1, "lore":"A working sword, kept sharp because the mill road never stayed quiet."},
     {"id":"veyron_heirloom", "name":"Veyron Heirloom", "type":"greatsword", "class":"Vanguard", "bonus":3, "lore":"Its edge was hidden beneath Valdris before the first purge."},
@@ -211,6 +222,9 @@ var ground_recovery_cooldown := 0.0
 var ground_mount_hop_cooldown := 0.0
 
 @onready var pivot: Node3D = get_node_or_null("CameraPivot") as Node3D
+var _camera_cache_parent: Node3D
+var _cached_camera: Camera3D
+var _cached_camera_arm: SpringArm3D
 
 func _unhandled_input(event):
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -283,6 +297,7 @@ func _ready():
     # creates this node before adding Player to the active scene tree.
     if not is_instance_valid(pivot):
         pivot = get_node_or_null("CameraPivot") as Node3D
+    _refresh_camera_cache()
     _build_dynamic_gear_catalog()
     var starter_flags := _world_flags()
     if not starter_flags.has("owned_armor_traveler_coat"):
@@ -309,6 +324,22 @@ func _ready():
     parry_sfx_player.volume_db = -5.0
     parry_sfx_player.stream = load("res://audio/combat_parry_shard.wav")
     add_child(parry_sfx_player)
+
+func _refresh_camera_cache() -> void:
+    if not is_instance_valid(pivot):
+        _camera_cache_parent = null
+        _cached_camera = null
+        _cached_camera_arm = null
+        return
+    if _camera_cache_parent != pivot:
+        _camera_cache_parent = pivot
+        _cached_camera = pivot.find_child("Camera3D", true, false) as Camera3D
+        _cached_camera_arm = pivot.find_child("CameraSpringArm", true, false) as SpringArm3D
+        return
+    if _cached_camera == null or not is_instance_valid(_cached_camera):
+        _cached_camera = pivot.find_child("Camera3D", true, false) as Camera3D
+    if _cached_camera_arm == null or not is_instance_valid(_cached_camera_arm):
+        _cached_camera_arm = pivot.find_child("CameraSpringArm", true, false) as SpringArm3D
 
 func reset_for_new_journey() -> void:
     # A fresh journey clears the world flags that own gear, classes, skills,
@@ -406,10 +437,11 @@ func _process(delta: float) -> void:
     var bob := sin(view_animation_clock * 10.0) * 0.018 if moving else sin(view_animation_clock * 1.4) * 0.006
     if is_instance_valid(pivot):
         pivot.position.y = lerpf(pivot.position.y, 1.58 + absf(bob), minf(1.0, delta * 8.0))
-        var camera := pivot.find_child("Camera3D", true, false) as Camera3D
+        _refresh_camera_cache()
+        var camera := _cached_camera
         if camera != null:
             camera.fov = lerpf(camera.fov, camera_fov + (4.0 if planar_speed > 6.5 else 0.0), minf(1.0, delta * 3.5))
-        var camera_arm := pivot.find_child("CameraSpringArm", true, false) as SpringArm3D
+        var camera_arm := _cached_camera_arm
         if camera_arm != null:
             camera_arm.spring_length = lerpf(camera_arm.spring_length, camera_distance, minf(1.0, delta * 5.0))
     if is_instance_valid(lock_marker):
@@ -1512,14 +1544,10 @@ func _update_settlement_departure_state() -> void:
     was_near_settlement = inside_settlement
 
 func _is_near_settlement() -> bool:
-    var centers: Array[Vector3] = [
-        Vector3(0, 0, 15), Vector3(-110, 0, 10), Vector3(110, 0, 10),
-        Vector3(0, 0, -86), Vector3(12, 0, -270), Vector3(-285, 0, -28),
-        Vector3(280, 0, -45), Vector3(40, 0, 245), Vector3(414, 0, -55),
-        Vector3(174, 0, -396)
-    ]
-    for center in centers:
-        if Vector2(global_position.x - center.x, global_position.z - center.z).length() <= 42.0:
+    for center in SETTLEMENT_CENTERS:
+        var dx: float = global_position.x - center.x
+        var dz: float = global_position.z - center.y
+        if dx * dx + dz * dz <= SETTLEMENT_RADIUS_SQUARED:
             return true
     return false
 
@@ -1732,7 +1760,8 @@ func _interact():
         return
     if not is_instance_valid(pivot):
         return
-    var camera := pivot.find_child("Camera3D", true, false) as Camera3D
+    _refresh_camera_cache()
+    var camera := _cached_camera
     if camera == null:
         return
     var target := _interaction_target_for_camera(camera)
@@ -1773,7 +1802,8 @@ func get_interaction_prompt() -> String:
         return ""
     if not is_instance_valid(pivot):
         return ""
-    var camera := pivot.find_child("Camera3D", true, false) as Camera3D
+    _refresh_camera_cache()
+    var camera := _cached_camera
     if camera == null:
         return ""
     var target := _interaction_target_for_camera(camera)
@@ -1794,7 +1824,7 @@ func get_interaction_prompt() -> String:
     if target.has_meta("interactable"):
         var label := str(target.get_meta("display_name", target.name))
         var kind := str(target.get_meta("interactable", ""))
-        var verb := "EXAMINE" if kind in ["inspect", "blank_census_clue", "warm_room_memory", "vesper_refrain", "ninth_witness_clue"] else "INTERACT"
+        var verb := "EXAMINE" if kind in ["inspect", "blank_census_clue", "warm_room_memory", "vesper_refrain", "ninth_witness_clue", "gullwatch_signal_evidence"] else "INTERACT"
         return "E  " + verb + "  ·  " + label.to_upper()
     var npc_name := str(target.get_meta("npc_name", target.name))
     return "E  TALK  ·  " + npc_name.to_upper()
@@ -1968,10 +1998,19 @@ func _interaction_target_from_view(camera: Camera3D) -> Area3D:
     var forward := -camera.global_transform.basis.z.normalized()
     var best: Area3D
     var best_score := INF
-    for candidate in get_tree().get_nodes_in_group("player_interaction_targets"):
-        if not is_instance_valid(candidate) or not (candidate is Area3D):
+    var now_msec := Time.get_ticks_msec()
+    if not _interaction_target_roster_initialized or now_msec - _interaction_target_roster_refreshed_msec >= INTERACTION_TARGET_CACHE_REFRESH_MSEC:
+        _interaction_target_roster.clear()
+        for candidate in get_tree().get_nodes_in_group("player_interaction_targets"):
+            if is_instance_valid(candidate) and candidate is Area3D:
+                _interaction_target_roster.append(weakref(candidate))
+        _interaction_target_roster_refreshed_msec = now_msec
+        _interaction_target_roster_initialized = true
+    for candidate_ref in _interaction_target_roster:
+        var candidate := candidate_ref.get_ref() as Area3D
+        if not is_instance_valid(candidate) or candidate.is_queued_for_deletion() or not candidate.is_inside_tree() or not candidate.is_in_group("player_interaction_targets"):
             continue
-        var area := candidate as Area3D
+        var area := candidate
         if not area.is_visible_in_tree():
             continue
         var is_person := area.has_meta("npc_name") and not area.has_meta("interactable") and not area.has_meta("pickup_type") and not area.has_meta("flora_id")

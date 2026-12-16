@@ -18,6 +18,8 @@ var status_label: Label
 var inventory_label: Label
 var equipment_label: Label
 var inventory_panel: PanelContainer
+var equipment_panel: PanelContainer
+var field_supply_panel: PanelContainer
 var inventory_details: Label
 var inventory_page := "CHARACTER"
 var inventory_tabs: HBoxContainer
@@ -33,6 +35,7 @@ var enemy_label: Label
 var location_label: Label
 var compass_label: Label
 var navigation_label: Label
+var navigation_plate: PanelContainer
 var interaction_prompt_panel: PanelContainer
 var interaction_prompt_label: Label
 var player_model: Node3D
@@ -42,6 +45,8 @@ var player_left_arm: Node3D
 var player_right_arm: Node3D
 var player_left_leg: Node3D
 var player_right_leg: Node3D
+var player_left_foot_pivot: Node3D
+var player_right_foot_pivot: Node3D
 var player_anim_clock := 0.0
 var player_action_name := ""
 var player_action_timer := 0.0
@@ -104,6 +109,17 @@ var encounter_spawn_timer := 0.0
 var encounter_catalog: Array[Dictionary] = []
 var fauna_catalog: Array[Dictionary] = []
 const AMBIENT_FAUNA_ACTIVE_CAP := 12
+const AMBIENT_FAUNA_REFRESH_INTERVAL := 0.25
+const CHARACTER_ANIMATION_ACTIVE_CAP := 32
+const CHARACTER_ANIMATION_RADIUS_SQUARED := 9216.0
+const CHARACTER_ANIMATION_REFRESH_INTERVAL := 0.25
+const CAMERA_FAR_DISTANCE := 768.0
+var ambient_fauna_refresh_timer := 0.0
+var ambient_fauna_sort_origin := Vector3.ZERO
+var ambient_fauna_nodes: Array[Node3D] = []
+var character_animation_refresh_timer := 0.0
+var character_animation_sort_origin := Vector3.ZERO
+var active_character_rigs: Array[Node3D] = []
 var xp_bar: ProgressBar
 var level_label: Label
 var achievements: Array[Dictionary] = []
@@ -156,6 +172,8 @@ var weather_particles: GPUParticles3D
 var weather_rng := RandomNumberGenerator.new()
 var character_rigs: Array[Node3D] = []
 var character_anim_clock := 0.0
+var echo_shrine_refresh_timer := 0.0
+var echo_shrine_visuals: Array[Node3D] = []
 # v49: authored side-story state and persistent social memory.
 var watch_quest_state := 0 # 0 unknown, 1 active, 2 complete
 var watch_relics := 0
@@ -207,6 +225,7 @@ func _ready():
 	_build_inventory_panel()
 	_build_retro_ui()
 	_build_v40_expansion()
+	_build_gullwatch_signal_story()
 	_build_v75_living_world()
 	_build_v42_world_detail()
 	_build_weather_system()
@@ -254,23 +273,29 @@ func start_new_journey() -> void:
 	quest_history.clear()
 	codex_entries.clear()
 	world_flags.clear()
+	_refresh_gullwatch_signal_markers()
 	if is_instance_valid(thatchmere_corridor):
 		thatchmere_corridor.call("restore_saved_state")
 	_refresh_tomas_memory_marker()
 	_clear_crown_ending_aftermath()
 	defeated_enemies.clear()
 	collected_pickups.clear()
+	loot_spawned = false
+	loot_position = Vector3.ZERO
+	loot_type = "health_potion"
 	npc_talk_counts.clear()
 	npc_dispositions.clear()
 	side_quest_state = 0
 	memory_fragments = 0
 	lantern_quest_state = 0
+	_refresh_lantern_states()
 	drowned_ledger_state = 0
 	ledger_pages = 0
 	iron_debt_state = 0
 	iron_tallies = 0
 	watch_quest_state = 0
 	watch_relics = 0
+	_reset_blackpine_watch_aftermath()
 	buried_chime_state = 0
 	cellar_puzzle_step = 0
 	crownscar_unlocked = false
@@ -461,6 +486,7 @@ func play_opening_cinematic() -> void:
 	var cinematic_camera := Camera3D.new()
 	cinematic_camera.name = "OpeningCamera"
 	cinematic_camera.fov = 55.0
+	cinematic_camera.far = CAMERA_FAR_DISTANCE
 	add_child(cinematic_camera)
 	cinematic_camera.global_position = Vector3(42, 31, 58)
 	opening_camera_focus = Vector3(0, 1, 2)
@@ -620,6 +646,52 @@ func _build_v40_expansion() -> void:
 	expansion.set_script(expansion_script)
 	add_child(expansion)
 	expansion.call("initialize", self)
+
+func _build_gullwatch_signal_story() -> void:
+	var register := get_node_or_null("Nine-Lantern Shutter Register") as Area3D
+	if register == null:
+		push_warning("The Gullwatch signal register is unavailable; its optional story could not be installed.")
+		return
+	register.set_meta("interactable", "gullwatch_signal_register")
+	var evidence: Array[Dictionary] = [
+		{
+			"id": "drum",
+			"name": "Signal Crown Service Slate",
+			"position": Vector3(-327.0, 0.0, 72.0),
+			"description": "A grease-dark service slate preserves the keeper's hand-count: two slow pulls, a pause, then seven quick ones. The fixed lantern housings were not moved or lit individually; their shutters were worked from the counterweight drum to send a harbor code."
+		},
+		{
+			"id": "tide",
+			"name": "Western Tide Gauge",
+			"position": Vector3(-344.0, 0.0, 67.0),
+			"description": "A chalk line on the western gauge matches the night the passenger book was altered. At that tide, the low sea stairs were passable for one short interval—long enough for a small boat to land after the harbor bell."
+		},
+		{
+			"id": "stub",
+			"name": "Unfiled Ferry Dispatch",
+			"position": Vector3(-325.0, 0.0, 56.0),
+			"description": "A duplicate dispatch stub records a late crossing under the hand-count from the service slate. The passenger column is blank by choice; a note says the people aboard asked not to be entered under the Crown's roll."
+		}
+	]
+	for clue in evidence:
+		var clue_name := str(clue["name"])
+		var clue_position: Vector3 = clue["position"]
+		_make_interactable(clue_name, clue_position, "gullwatch_signal_evidence", str(clue["description"]))
+		var clue_target := get_node_or_null(NodePath(clue_name)) as Area3D
+		if clue_target != null:
+			clue_target.set_meta("signal_evidence_id", str(clue["id"]))
+			clue_target.add_to_group("gullwatch_signal_evidence_targets")
+			var clue_marker := Label3D.new()
+			clue_marker.name = "SignalEvidenceMarker"
+			clue_marker.text = "SIGNAL TRACE"
+			clue_marker.position = Vector3(0, 1.65, 0)
+			clue_marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			clue_marker.font_size = 24
+			clue_marker.outline_size = 6
+			clue_marker.modulate = Color(0.98, 0.79, 0.40)
+			clue_marker.visible = false
+			clue_target.add_child(clue_marker)
+	_refresh_gullwatch_signal_markers()
 
 func _build_field_flora() -> void:
 	# Three authored, region-specific gathering nodes establish a small but complete
@@ -1578,6 +1650,7 @@ func _play_crown_ending_epilogue(ending_id: String) -> void:
 	var cinematic_camera := Camera3D.new()
 	cinematic_camera.name = "EndingCamera"
 	cinematic_camera.fov = 55.0
+	cinematic_camera.far = CAMERA_FAR_DISTANCE
 	add_child(cinematic_camera)
 	cinematic_camera.make_current()
 	_ensure_opening_overlay()
@@ -2499,6 +2572,7 @@ func _build_village():
 	_make_lantern(Vector3(-18,2.4,4))
 	_make_lantern(Vector3(24,2.4,27))
 	_make_lantern(Vector3(-10,2.4,32))
+	_refresh_lantern_states()
 	_make_pickup("MemoryFragment_Well", Vector3(-4,0.2,-11), "memory_shard")
 	_make_pickup("MemoryFragment_Road", Vector3(20,0.2,22), "memory_shard")
 	_make_pickup("MemoryFragment_Mill", Vector3(-7,0.2,37), "memory_shard")
@@ -4758,6 +4832,51 @@ func _record_uncounted_evidence(evidence_id: String, account: String) -> String:
 	var evidence_count := _uncounted_evidence_count()
 	return "Evidence entered in the Chronicle: %d/3. The marks preserve a life, not a proven name." % evidence_count
 
+func _gullwatch_signal_evidence_count() -> int:
+	var count := 0
+	for evidence_id in ["drum", "tide", "stub"]:
+		if world_flags.has("gullwatch_signal_evidence_" + evidence_id):
+			count += 1
+	return count
+
+func _repair_gullwatch_signal_save() -> bool:
+	var has_gullwatch_progress := false
+	for evidence_id in ["drum", "tide", "stub"]:
+		has_gullwatch_progress = has_gullwatch_progress or world_flags.has("gullwatch_signal_evidence_" + evidence_id)
+	var repaired := false
+	if has_gullwatch_progress or world_flags.has("gullwatch_signal_resolved") or world_flags.has("gullwatch_signal_public") or world_flags.has("gullwatch_signal_sheltered") or world_flags.has("gullwatch_signal_reward_granted"):
+		if not world_flags.has("gullwatch_signal_started"):
+			world_flags.append("gullwatch_signal_started")
+			repaired = true
+	if world_flags.has("gullwatch_signal_public") or world_flags.has("gullwatch_signal_sheltered"):
+		if not world_flags.has("gullwatch_signal_resolved"):
+			world_flags.append("gullwatch_signal_resolved")
+			repaired = true
+	elif world_flags.has("gullwatch_signal_reward_granted") and not world_flags.has("gullwatch_signal_resolved"):
+		world_flags.append("gullwatch_signal_resolved")
+		repaired = true
+	_refresh_gullwatch_signal_markers()
+	return repaired
+
+func _refresh_gullwatch_signal_markers() -> void:
+	var started := world_flags.has("gullwatch_signal_started")
+	var resolved := _gullwatch_signal_resolved()
+	for clue in get_tree().get_nodes_in_group("gullwatch_signal_evidence_targets"):
+		var evidence_id := str(clue.get_meta("signal_evidence_id", ""))
+		var marker := clue.get_node_or_null("SignalEvidenceMarker") as Label3D
+		if marker != null:
+			marker.visible = started and not resolved and not world_flags.has("gullwatch_signal_evidence_" + evidence_id)
+
+func _gullwatch_signal_resolved() -> bool:
+	return world_flags.has("gullwatch_signal_resolved") or world_flags.has("gullwatch_signal_public") or world_flags.has("gullwatch_signal_sheltered")
+
+func _gullwatch_signal_aftermath() -> String:
+	if world_flags.has("gullwatch_signal_public"):
+		return "The register now carries the corrected crossing in public ink. Rook read the evidence aloud in the harbor square: a keeper sent a late boat through the western stairs, and its passengers refused the Crown's roll. The empty column remains empty; the harbor can no longer claim no crossing happened."
+	if world_flags.has("gullwatch_signal_sheltered"):
+		return "The duplicate dispatch is sealed with the ferry guild, not the Crown archive. Corin keeps the signal pattern and the fact of the crossing; the passengers' blank column stays private. The false harbor tally is challenged, but no names or route are exposed."
+	return "The register's corrected crossing is preserved in the Chronicle."
+
 func interact_with(target: Area3D) -> Variant:
 	if is_instance_valid(thatchmere_corridor) and bool(thatchmere_corridor.call("handles_interaction", target)):
 		thatchmere_corridor.call("interact", target)
@@ -5079,17 +5198,15 @@ func interact_with(target: Area3D) -> Variant:
 			if lantern_quest_state == 0:
 				return "The wick is cold. Nessa may know why the village lanterns were allowed to go dark."
 			var flag := "lit_" + str(target.name).to_lower().replace(" ", "_")
+			if world_flags.has("lanterns_sheltered_way") and target.name != "West Lantern":
+				return "Nessa keeps this wick banked. The west light marks a sheltered way for those who know it."
 			if not world_flags.has(flag):
 				world_flags.append(flag)
-				var index := world_flags.count("lit_west_lantern") + world_flags.count("lit_road_lantern") + world_flags.count("lit_mill_lantern")
-				if target.name == "West Lantern": index = 1
-				if target.name == "Road Lantern": index = 2
-				if target.name == "Mill Lantern": index = 3
-				if index <= lantern_lights.size():
-					lantern_lights[index - 1].light_energy = 0.8
-					lantern_flames[index - 1].visible = true
-				save_progress_silent()
-				return "You shield the flame from the wind. A name rises from memory. Lanterns restored: %d / 3." % [int(world_flags.has("lit_west_lantern")) + int(world_flags.has("lit_road_lantern")) + int(world_flags.has("lit_mill_lantern"))]
+				var evidence := _lantern_evidence_note(str(target.name))
+				_record_quest_event("Lanterns for the Lost evidence — " + evidence)
+				_refresh_lantern_states()
+				var lit_count := int(world_flags.has("lit_west_lantern")) + int(world_flags.has("lit_road_lantern")) + int(world_flags.has("lit_mill_lantern"))
+				return "You shield the flame from the wind. %s\nEvidence considered: %d / 3." % [evidence, lit_count]
 			return "The lantern burns steadily. Its light makes the ash look almost like snow."
 		"v68_landmark":
 			var landmark_id := str(target.get_meta("landmark_id", ""))
@@ -5171,6 +5288,45 @@ func interact_with(target: Area3D) -> Variant:
 				_update_hud()
 				return "The cut runs cleanly through the upper splice. This could only have been reached from the watch platform. Blue cloth is caught under the knot: a Crown clerk's sealing ribbon, not a sentry's uniform. Someone wanted the sentries blamed and the record to look official. The finding joins the Chronicle."
 			return "The upper splice is already recorded. The cut was made from the platform, and the blue scrap came from the Crown's records office."
+		"gullwatch_signal_register":
+			if _gullwatch_signal_resolved():
+				return _gullwatch_signal_aftermath()
+			if not world_flags.has("gullwatch_signal_started"):
+				world_flags.append("gullwatch_signal_started")
+				_record_quest_event("Gullwatch's Last Signal began: the Nine-Lantern register's warm counterweight points to an unrecorded harbor crossing.")
+				_discover_codex_entry("GULLWATCH'S LAST SIGNAL — The nine lantern housings are fixed. A keeper worked their shutters by hand from the counterweight drum; the register's warm drum and extra west-facing code point to a late crossing missing from the public passenger book.")
+				save_progress_silent()
+				_update_hud()
+				_refresh_gullwatch_signal_markers()
+				return "The register's extra west-facing code was entered on the night the passenger book changed. The lantern housings are static; a keeper worked their shutters from the drum. Compare the service slate, western tide gauge, and unfiled dispatch, then return here. The main road is unchanged."
+			var signal_evidence := _gullwatch_signal_evidence_count()
+			if signal_evidence < 3:
+				return "The register still needs three independent traces: the service slate, western tide gauge, and unfiled ferry dispatch. Recorded: %d/3." % signal_evidence
+			begin_dialogue_choice("The evidence proves a keeper sent a late ferry through the western stairs, and its passengers refused the Crown's roll. How should Gullwatch preserve the crossing?", [
+				{"id":"gullwatch_signal_public", "label":"Publish the corrected crossing and expose the altered harbor tally. Keep the passenger names blank."},
+				{"id":"gullwatch_signal_sheltered", "label":"Seal the duplicate with the ferry guild. Challenge the lie without exposing the route or passengers."}
+			])
+			set_dialogue_choice_line("Archive Keeper Linnet: The record can make the harbor answer for its lie. It can also tell the Crown exactly where to look. The blank column belongs to the people who chose it.")
+			return "Three independent traces agree. The register is ready for Gullwatch's answer."
+		"gullwatch_signal_evidence":
+			var evidence_id := str(target.get_meta("signal_evidence_id", ""))
+			var evidence_flag := "gullwatch_signal_evidence_" + evidence_id
+			var evidence_text := str(target.get_meta("description", "A trace of the late crossing."))
+			if evidence_id.is_empty():
+				return "The marks have weathered beyond reading."
+			if not world_flags.has("gullwatch_signal_started"):
+				return "This record belongs to the Nine-Lantern signal inquiry. Read the Shutter Register at the tower first."
+			if world_flags.has(evidence_flag):
+				return evidence_text + "\n\nThis evidence is already preserved in the Chronicle. Recorded: %d/3." % _gullwatch_signal_evidence_count()
+			if _gullwatch_signal_resolved():
+				return evidence_text + "\n\nThe crossing inquiry is complete; its evidence remains in the Chronicle."
+			world_flags.append(evidence_flag)
+			_discover_codex_entry("GULLWATCH'S LAST SIGNAL — " + str(target.name) + ": " + evidence_text)
+			_record_quest_event("Gullwatch's Last Signal evidence recorded: " + evidence_id + ".")
+			save_progress_silent()
+			_update_hud()
+			_refresh_gullwatch_signal_markers()
+			return evidence_text + "\n\nRecorded in the Chronicle: %d/3 traces." % _gullwatch_signal_evidence_count()
 		"inspect":
 			if str(target.name) == "Broken Cart" and side_quest_state == 1:
 				return "The mud holds two sets of prints; one trail ends where ash has drifted over it. It cannot say whether the traveler left or was taken. " + _record_uncounted_evidence("cart", "The broken cart's tracks end beneath ash. The interruption is physical evidence of a journey cut short, but proves neither a death nor a name.")
@@ -7199,6 +7355,27 @@ func _make_lantern(pos: Vector3) -> void:
 	add_child(glow)
 	lantern_lights.append(glow)
 
+func _refresh_lantern_states() -> void:
+	var lit_flags := ["lit_west_lantern", "lit_road_lantern", "lit_mill_lantern"]
+	var lantern_count := mini(3, mini(lantern_lights.size(), lantern_flames.size()))
+	for index in range(lantern_count):
+		var lit := world_flags.has(lit_flags[index])
+		if world_flags.has("lanterns_sheltered_way") and index > 0:
+			lit = false
+		lantern_lights[index].light_energy = 0.8 if lit else 0.0
+		lantern_flames[index].visible = lit
+
+func _lantern_evidence_note(lantern_name: String) -> String:
+	match lantern_name:
+		"West Lantern":
+			return "The name cut into the west post was scraped from the road-facing side. A first stroke remains under the grain, but it cannot safely identify anyone; it only proves this light marked a remembered place."
+		"Road Lantern":
+			return "The road wick was kept dry beneath its hood, not weather-rotted. Someone put the light out deliberately, perhaps to hide travelers or prevent a false signal."
+		"Mill Lantern":
+			return "Two different touches smudge the soot beneath the mill lamp. It may have guided people toward shelter or warned them away; no surviving tally tells us which."
+		_:
+			return "The flame is restored, but the marks do not identify who the light was meant for."
+
 func _make_pickup(pickup_name: String, pos: Vector3, pickup_type: String) -> void:
 	var pickup := Area3D.new()
 	pickup.name = pickup_name
@@ -7385,6 +7562,8 @@ func _build_player():
 	player_right_arm = player_rig.find_child("ArmRight", true, false) as Node3D
 	player_left_leg = player_rig.find_child("LegLeft", true, false) as Node3D
 	player_right_leg = player_rig.find_child("LegRight", true, false) as Node3D
+	player_left_foot_pivot = player_rig.find_child("FootPivot_Left", true, false) as Node3D
+	player_right_foot_pivot = player_rig.find_child("FootPivot_Right", true, false) as Node3D
 	var pivot = Node3D.new()
 	pivot.name = "CameraPivot"
 	pivot.position.y = 1.42
@@ -7405,6 +7584,7 @@ func _build_player():
 	camera.name = "Camera3D"
 	camera.position = Vector3(0, 0.30, 0)
 	camera.rotation_degrees.x = -12
+	camera.far = CAMERA_FAR_DISTANCE
 	camera.current = true
 	camera_arm.add_child(camera)
 	var col = CollisionShape3D.new()
@@ -7454,10 +7634,13 @@ func _build_hud():
 	add_child(canvas)
 	var viewport_size := get_viewport().get_visible_rect().size
 	var compact_hud: bool = viewport_size.x < 1150.0 or viewport_size.y < 650.0
+	var hud_margin := 12.0 if compact_hud else 22.0
+	var status_width := minf(392.0, viewport_size.x * 0.49)
 
 	var panel := PanelContainer.new()
-	panel.position = Vector2(22, 20)
-	panel.custom_minimum_size = Vector2(minf(392.0, viewport_size.x * 0.47), 0)
+	panel.name = "PrimaryStatusPlate"
+	panel.position = Vector2(hud_margin, hud_margin)
+	panel.custom_minimum_size = Vector2(status_width, 0)
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.025, 0.029, 0.031, 0.91)
 	panel_style.border_color = Color(0.54, 0.41, 0.24, 0.96)
@@ -7466,26 +7649,26 @@ func _build_hud():
 	panel_style.border_width_right = 1
 	panel_style.border_width_bottom = 2
 	panel_style.set_corner_radius_all(0)
-	panel_style.content_margin_left = 13
-	panel_style.content_margin_right = 13
-	panel_style.content_margin_top = 10
-	panel_style.content_margin_bottom = 10
+	panel_style.content_margin_left = 8 if compact_hud else 13
+	panel_style.content_margin_right = 8 if compact_hud else 13
+	panel_style.content_margin_top = 7 if compact_hud else 10
+	panel_style.content_margin_bottom = 7 if compact_hud else 10
 	panel.add_theme_stylebox_override("panel", panel_style)
 	canvas.add_child(panel)
-	panel.add_theme_stylebox_override("panel", panel_style)
 
 	var stack := VBoxContainer.new()
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stack.custom_minimum_size.x = maxf(180.0, panel.custom_minimum_size.x - 28.0)
-	stack.add_theme_constant_override("separation", 5)
+	stack.custom_minimum_size.x = maxf(0.0, status_width - (16.0 if compact_hud else 28.0))
+	stack.add_theme_constant_override("separation", 4 if compact_hud else 6)
 	panel.add_child(stack)
 
 	var hud_header := HBoxContainer.new()
-	hud_header.add_theme_constant_override("separation", 9)
+	hud_header.add_theme_constant_override("separation", 6 if compact_hud else 9)
 	stack.add_child(hud_header)
 	var hud_sigil := TextureRect.new()
 	hud_sigil.texture = load("res://textures/ui_ashen_sigil.svg") as Texture2D
-	hud_sigil.custom_minimum_size = Vector2(25,22)
+	hud_sigil.custom_minimum_size = Vector2(20,18) if compact_hud else Vector2(25,22)
+	hud_sigil.visible = status_width > 250.0
 	hud_sigil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	hud_sigil.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	hud_sigil.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -7493,7 +7676,7 @@ func _build_hud():
 	hud = Label.new()
 	hud.text = "THE ASHEN CROWN  /  VALDRIS"
 	hud.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hud.add_theme_font_size_override("font_size", 13 if compact_hud else 15)
+	hud.add_theme_font_size_override("font_size", 10 if compact_hud else 15)
 	hud.add_theme_color_override("font_color", Color(0.94, 0.82, 0.58))
 	hud_header.add_child(hud)
 	var hud_divider := HSeparator.new()
@@ -7516,9 +7699,10 @@ func _build_hud():
 	objective_label = Label.new()
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	objective_label.custom_minimum_size.x = maxf(160.0, panel.custom_minimum_size.x - 56.0)
+	objective_label.custom_minimum_size.x = maxf(0.0, status_width - (16.0 if compact_hud else 28.0))
 	objective_label.add_theme_font_size_override("font_size", 12 if compact_hud else 14)
-	objective_label.add_theme_color_override("font_color", Color(0.90, 0.88, 0.80))
+	objective_label.add_theme_color_override("font_color", Color(0.97, 0.94, 0.84))
+	objective_label.add_theme_constant_override("line_spacing", 2)
 	stack.add_child(objective_label)
 
 	inventory_label = Label.new()
@@ -7532,8 +7716,8 @@ func _build_hud():
 
 	equipment_label = Label.new()
 	equipment_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	equipment_label.add_theme_font_size_override("font_size", 10 if compact_hud else 11)
-	equipment_label.add_theme_color_override("font_color", Color(0.84, 0.78, 0.62))
+	equipment_label.add_theme_font_size_override("font_size", 10 if compact_hud else 12)
+	equipment_label.add_theme_color_override("font_color", Color(0.94, 0.84, 0.63))
 	stack.add_child(equipment_label)
 
 	status_label = Label.new()
@@ -7546,7 +7730,7 @@ func _build_hud():
 	status_label.add_theme_color_override("font_color", Color(0.72, 0.72, 0.68))
 	var status_plate := PanelContainer.new()
 	status_plate.name = "ControlLegendPlate"
-	status_plate.position = Vector2(22, 438)
+	status_plate.position = Vector2(hud_margin, maxf(hud_margin, viewport_size.y - 190.0))
 	status_plate.custom_minimum_size = Vector2(380, 52)
 	var status_style := StyleBoxFlat.new()
 	status_style.bg_color = Color(0.025,0.029,0.031,0.84)
@@ -7571,8 +7755,8 @@ func _build_hud():
 	var location_plate := PanelContainer.new()
 	location_plate.name = "LocationPlate"
 	location_plate.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	var location_width := minf(288.0, viewport_size.x * 0.44)
-	location_plate.position = Vector2(-(location_width + 18.0), 16)
+	var location_width := minf(288.0, viewport_size.x * 0.40)
+	location_plate.position = Vector2(-(location_width + hud_margin), hud_margin)
 	location_plate.custom_minimum_size = Vector2(location_width, 66)
 	var location_style := StyleBoxFlat.new()
 	location_style.bg_color = Color(0.025, 0.029, 0.031, 0.87)
@@ -7584,8 +7768,8 @@ func _build_hud():
 	location_style.set_corner_radius_all(0)
 	location_style.content_margin_left = 10
 	location_style.content_margin_right = 10
-	location_style.content_margin_top = 6
-	location_style.content_margin_bottom = 6
+	location_style.content_margin_top = 5 if compact_hud else 7
+	location_style.content_margin_bottom = 5 if compact_hud else 7
 	location_plate.add_theme_stylebox_override("panel", location_style)
 	canvas.add_child(location_plate)
 	var toast_panel := PanelContainer.new()
@@ -7613,28 +7797,52 @@ func _build_hud():
 	var location_stack := VBoxContainer.new()
 	location_stack.add_theme_constant_override("separation", 1)
 	location_plate.add_child(location_stack)
+	var location_heading := Label.new()
+	location_heading.text = "LOCATION"
+	location_heading.add_theme_font_size_override("font_size", 9 if compact_hud else 10)
+	location_heading.add_theme_color_override("font_color", Color(0.67, 0.78, 0.86))
+	location_stack.add_child(location_heading)
 	location_label = Label.new()
 	location_label.text = "VALDRIS  /  ASHEN VALE"
-	location_label.add_theme_font_size_override("font_size", 11 if compact_hud else 13)
-	location_label.add_theme_color_override("font_color", Color(0.94, 0.82, 0.61))
+	location_label.add_theme_font_size_override("font_size", 10 if compact_hud else 13)
+	location_label.add_theme_color_override("font_color", Color(0.97, 0.91, 0.77))
 	location_stack.add_child(location_label)
 	compass_label = Label.new()
-	compass_label.add_theme_font_size_override("font_size", 10 if compact_hud else 11)
-	compass_label.add_theme_color_override("font_color", Color(0.72, 0.75, 0.78))
+	compass_label.add_theme_font_size_override("font_size", 9 if compact_hud else 11)
+	compass_label.add_theme_color_override("font_color", Color(0.80, 0.84, 0.88))
 	location_stack.add_child(compass_label)
+	navigation_plate = PanelContainer.new()
+	navigation_plate.name = "ObjectiveNavigationPlate"
+	navigation_plate.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	var navigation_width := minf(440.0, maxf(0.0, viewport_size.x - hud_margin * 2.0))
+	navigation_plate.position = Vector2(-navigation_width * 0.5, -132.0 if not compact_hud else -120.0)
+	navigation_plate.custom_minimum_size = Vector2(navigation_width, 30)
+	var navigation_style := StyleBoxFlat.new()
+	navigation_style.bg_color = Color(0.018, 0.022, 0.028, 0.90)
+	navigation_style.border_color = Color(0.82, 0.66, 0.39, 0.94)
+	navigation_style.border_width_left = 3
+	navigation_style.border_width_top = 1
+	navigation_style.border_width_right = 1
+	navigation_style.border_width_bottom = 1
+	navigation_style.set_corner_radius_all(0)
+	navigation_style.content_margin_left = 8 if compact_hud else 12
+	navigation_style.content_margin_right = 8 if compact_hud else 12
+	navigation_style.content_margin_top = 3
+	navigation_style.content_margin_bottom = 3
+	navigation_plate.add_theme_stylebox_override("panel", navigation_style)
+	canvas.add_child(navigation_plate)
 	navigation_label = Label.new()
-	navigation_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	navigation_label.position = Vector2(-220, -132)
-	navigation_label.size = Vector2(440, 28)
 	navigation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	navigation_label.add_theme_font_size_override("font_size", 15)
-	navigation_label.add_theme_color_override("font_color", Color(0.98, 0.82, 0.48))
-	canvas.add_child(navigation_label)
+	navigation_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	navigation_label.add_theme_font_size_override("font_size", 12 if compact_hud else 14)
+	navigation_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.64))
+	navigation_plate.add_child(navigation_label)
 	interaction_prompt_panel = PanelContainer.new()
 	interaction_prompt_panel.name = "InteractionPrompt"
 	interaction_prompt_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	interaction_prompt_panel.position = Vector2(-190, -170)
-	interaction_prompt_panel.custom_minimum_size = Vector2(380, 30)
+	var prompt_width := minf(380.0, maxf(0.0, viewport_size.x - hud_margin * 2.0))
+	interaction_prompt_panel.position = Vector2(-prompt_width * 0.5, -170.0 if not compact_hud else -154.0)
+	interaction_prompt_panel.custom_minimum_size = Vector2(prompt_width, 32)
 	var interaction_style := StyleBoxFlat.new()
 	interaction_style.bg_color = Color(0.025, 0.030, 0.035, 0.92)
 	interaction_style.border_color = Color(0.68, 0.50, 0.27, 0.92)
@@ -7642,16 +7850,16 @@ func _build_hud():
 	interaction_style.border_width_top = 1
 	interaction_style.border_width_right = 1
 	interaction_style.border_width_bottom = 1
-	interaction_style.content_margin_left = 12
-	interaction_style.content_margin_right = 12
+	interaction_style.content_margin_left = 8 if compact_hud else 12
+	interaction_style.content_margin_right = 8 if compact_hud else 12
 	interaction_style.content_margin_top = 3
 	interaction_style.content_margin_bottom = 3
 	interaction_prompt_panel.add_theme_stylebox_override("panel", interaction_style)
 	canvas.add_child(interaction_prompt_panel)
 	interaction_prompt_label = Label.new()
 	interaction_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	interaction_prompt_label.add_theme_font_size_override("font_size", 13)
-	interaction_prompt_label.add_theme_color_override("font_color", Color(0.95, 0.82, 0.58))
+	interaction_prompt_label.add_theme_font_size_override("font_size", 11 if compact_hud else 13)
+	interaction_prompt_label.add_theme_color_override("font_color", Color(1.0, 0.91, 0.72))
 	interaction_prompt_panel.add_child(interaction_prompt_label)
 	interaction_prompt_panel.visible = false
 
@@ -7665,8 +7873,9 @@ func _build_hud():
 
 	message = Label.new()
 	message.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	message.position = Vector2(-310, -60)
-	message.size = Vector2(620, 52)
+	var subtitle_width := minf(620.0, viewport_size.x - hud_margin * 2.0)
+	message.position = Vector2(-subtitle_width * 0.5, -60)
+	message.size = Vector2(subtitle_width, 52)
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	message.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -7680,10 +7889,10 @@ func _build_hud():
 	subtitle_style.border_width_right = 2
 	subtitle_style.border_width_top = 1
 	subtitle_style.border_width_bottom = 1
-	subtitle_style.content_margin_left = 18
-	subtitle_style.content_margin_right = 18
-	subtitle_style.content_margin_top = 8
-	subtitle_style.content_margin_bottom = 8
+	subtitle_style.content_margin_left = 10 if compact_hud else 18
+	subtitle_style.content_margin_right = 10 if compact_hud else 18
+	subtitle_style.content_margin_top = 6 if compact_hud else 8
+	subtitle_style.content_margin_bottom = 6 if compact_hud else 8
 	message.add_theme_stylebox_override("normal", subtitle_style)
 	canvas.add_child(message)
 	message.visible = false
@@ -7759,6 +7968,8 @@ func _refresh_tutorial_competitors() -> void:
 		interaction_prompt_panel.visible = not lesson_visible and not interaction_prompt_label.text.is_empty()
 	if is_instance_valid(navigation_label):
 		navigation_label.visible = not lesson_visible and not navigation_label.text.is_empty()
+		if is_instance_valid(navigation_plate):
+			navigation_plate.visible = navigation_label.visible
 
 func _unhandled_input(event: InputEvent) -> void:
 	if opening_cinematic_running or ending_cinematic_running:
@@ -7784,6 +7995,8 @@ func _build_dialogue_choice_ui() -> void:
 	dialogue_choice_layer.layer = 30
 	dialogue_choice_layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(dialogue_choice_layer)
+	var viewport_size := get_viewport().get_visible_rect().size
+	var compact_dialogue := viewport_size.x < 760.0 or viewport_size.y < 560.0
 
 	var shade := ColorRect.new()
 	shade.name = "ChoiceShade"
@@ -7798,8 +8011,9 @@ func _build_dialogue_choice_ui() -> void:
 	dialogue_choice_panel.anchor_right = 0.5
 	dialogue_choice_panel.anchor_top = 1.0
 	dialogue_choice_panel.anchor_bottom = 1.0
-	dialogue_choice_panel.offset_left = -310
-	dialogue_choice_panel.offset_right = 310
+	var choice_width := minf(620.0, maxf(0.0, viewport_size.x - 24.0))
+	dialogue_choice_panel.offset_left = -choice_width * 0.5
+	dialogue_choice_panel.offset_right = choice_width * 0.5
 	dialogue_choice_panel.offset_top = -260
 	dialogue_choice_panel.offset_bottom = -28
 	var panel_style := StyleBoxFlat.new()
@@ -7807,10 +8021,10 @@ func _build_dialogue_choice_ui() -> void:
 	panel_style.border_color = Color(0.68, 0.50, 0.27, 0.96)
 	panel_style.set_border_width_all(2)
 	panel_style.set_corner_radius_all(0)
-	panel_style.content_margin_left = 22
-	panel_style.content_margin_right = 22
-	panel_style.content_margin_top = 16
-	panel_style.content_margin_bottom = 16
+	panel_style.content_margin_left = 12 if compact_dialogue else 22
+	panel_style.content_margin_right = 12 if compact_dialogue else 22
+	panel_style.content_margin_top = 10 if compact_dialogue else 16
+	panel_style.content_margin_bottom = 10 if compact_dialogue else 16
 	dialogue_choice_panel.add_theme_stylebox_override("panel", panel_style)
 	shade.add_child(dialogue_choice_panel)
 
@@ -7821,7 +8035,7 @@ func _build_dialogue_choice_ui() -> void:
 	var eyebrow := Label.new()
 	eyebrow.text = "A MOMENT THAT WILL BE REMEMBERED"
 	eyebrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	eyebrow.add_theme_font_size_override("font_size", 11)
+	eyebrow.add_theme_font_size_override("font_size", 9 if compact_dialogue else 11)
 	eyebrow.add_theme_color_override("font_color", Color(0.72, 0.56, 0.34))
 	stack.add_child(eyebrow)
 	var prompt := Label.new()
@@ -7829,14 +8043,14 @@ func _build_dialogue_choice_ui() -> void:
 	prompt.text = "Choose your words."
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	prompt.add_theme_font_size_override("font_size", 17)
+	prompt.add_theme_font_size_override("font_size", 15 if compact_dialogue else 17)
 	prompt.add_theme_color_override("font_color", Color(0.93, 0.87, 0.73))
 	stack.add_child(prompt)
 	dialogue_choice_line = Label.new()
 	dialogue_choice_line.name = "ChoiceLine"
 	dialogue_choice_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dialogue_choice_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dialogue_choice_line.add_theme_font_size_override("font_size", 14)
+	dialogue_choice_line.add_theme_font_size_override("font_size", 12 if compact_dialogue else 14)
 	dialogue_choice_line.add_theme_color_override("font_color", Color(0.78, 0.74, 0.65))
 	dialogue_choice_line.visible = false
 	stack.add_child(dialogue_choice_line)
@@ -7861,6 +8075,9 @@ func begin_dialogue_choice(prompt_text: String, choices: Array) -> void:
 	var prompt := shade.get_node("ChoicePanel/ChoiceStack/ChoicePrompt") as Label
 	var choice_scroll := shade.get_node("ChoicePanel/ChoiceStack/ChoiceScroll") as ScrollContainer
 	var buttons := shade.get_node("ChoicePanel/ChoiceStack/ChoiceScroll/ChoiceButtons") as VBoxContainer
+	var viewport_size := get_viewport().get_visible_rect().size
+	var viewport_height := viewport_size.y
+	var compact_dialogue := viewport_size.x < 760.0 or viewport_height < 560.0
 	prompt.text = prompt_text
 	dialogue_choice_line.text = ""
 	dialogue_choice_line.visible = false
@@ -7870,21 +8087,21 @@ func begin_dialogue_choice(prompt_text: String, choices: Array) -> void:
 	for choice in choices:
 		var button := Button.new()
 		button.text = str(choice.get("label", "Continue"))
-		button.custom_minimum_size.y = 40
+		button.custom_minimum_size.y = 36 if compact_dialogue else 40
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.add_theme_font_size_override("font_size", 15)
+		button.add_theme_font_size_override("font_size", 13 if compact_dialogue else 15)
 		button.disabled = bool(choice.get("disabled", false))
 		if not button.disabled:
 			button.pressed.connect(_resolve_dialogue_choice.bind(str(choice.get("id", ""))))
 			if first_enabled_button == null:
 				first_enabled_button = button
 		buttons.add_child(button)
-	var viewport_height := get_viewport().get_visible_rect().size.y
-	var max_panel_height := maxf(240.0, viewport_height - 36.0)
-	var desired_scroll_height := minf(float(choices.size()) * 47.0, maxf(116.0, max_panel_height - 208.0))
+	var max_panel_height := maxf(160.0, viewport_height - 24.0)
+	var fixed_panel_height := 160.0 if compact_dialogue else 208.0
+	var desired_scroll_height := minf(float(choices.size()) * (43.0 if compact_dialogue else 47.0), maxf(52.0 if compact_dialogue else 116.0, max_panel_height - fixed_panel_height))
 	choice_scroll.custom_minimum_size = Vector2(0.0, desired_scroll_height)
 	choice_scroll.size = Vector2(0.0, desired_scroll_height)
-	var panel_height := minf(max_panel_height, 208.0 + desired_scroll_height)
+	var panel_height := minf(max_panel_height, fixed_panel_height + desired_scroll_height)
 	dialogue_choice_panel.offset_top = -panel_height - 28.0
 	choice_scroll.scroll_vertical = 0
 	dialogue_choice_active = true
@@ -7934,6 +8151,27 @@ func _resolve_dialogue_choice(choice_id: String) -> void:
 	if choice_id.begins_with("orin_forge_"):
 		_craft_orin_forge_weapon(choice_id)
 	match choice_id:
+		"gullwatch_signal_public", "gullwatch_signal_sheltered":
+			if world_flags.has("gullwatch_signal_started") and _gullwatch_signal_evidence_count() >= 3 and not _gullwatch_signal_resolved():
+				world_flags.append("gullwatch_signal_resolved")
+				world_flags.append(choice_id)
+				if choice_id == "gullwatch_signal_public":
+					_discover_codex_entry("GULLWATCH'S LAST SIGNAL — A Crossing Restored to the Public Record: Rook read the corrected crossing in the harbor square. The passengers' names remain blank by their choice, but Gullwatch can no longer claim no late ferry landed.")
+					_record_quest_event("Gullwatch's Last Signal: the harbor chose to publish the corrected crossing without claiming the passengers' names.")
+					show_message("Rook reads the corrected crossing in the harbor square. The altered tally is exposed; the passengers' names stay blank.")
+				else:
+					_discover_codex_entry("GULLWATCH'S LAST SIGNAL — A Crossing Kept in Trust: Corin and the ferry guild keep the duplicate dispatch. Gullwatch challenges the false tally without exposing the passengers or their route.")
+					_record_quest_event("Gullwatch's Last Signal: the ferry guild sheltered the duplicate dispatch and challenged the false tally without exposing the passengers.")
+					show_message("Corin seals the duplicate with the ferry guild. The false tally is challenged, but the passengers' blank column and route stay private.")
+				if not world_flags.has("gullwatch_signal_reward_granted"):
+					world_flags.append("gullwatch_signal_reward_granted")
+					var signal_expansion := get_node_or_null("V40OpenWorldExpansion")
+					if signal_expansion != null:
+						signal_expansion.call("award_coins", 45, "Gullwatch's Last Signal")
+					if is_instance_valid(player):
+						player.call("grant_experience_once", 100, "gullwatch_signal", "Gullwatch's Last Signal")
+				_update_hud()
+				_refresh_gullwatch_signal_markers()
 		"uncounted_public_record", "uncounted_private_record":
 			if side_quest_state == 1 and not world_flags.has("uncounted_choice_made"):
 				side_quest_state = 2
@@ -7957,6 +8195,30 @@ func _resolve_dialogue_choice(choice_id: String) -> void:
 						player.set("armor_defense", mini(4, int(player.get("armor_defense")) + 1))
 						player.set("equipped_armor", "Elowen's Ward")
 						player.set("health", mini(100, int(player.get("health")) + 25))
+				_update_hud()
+		"lanterns_public_way", "lanterns_sheltered_way":
+			if lantern_quest_state == 1 and not world_flags.has("lantern_choice_made"):
+				lantern_quest_state = 2
+				world_flags.append("lantern_choice_made")
+				world_flags.append(choice_id)
+				if not world_flags.has("lanterns_restored"):
+					world_flags.append("lanterns_restored")
+				if not world_flags.has("lantern_reward_granted"):
+					world_flags.append("lantern_reward_granted")
+					var lantern_expansion := get_node_or_null("V40OpenWorldExpansion")
+					if lantern_expansion != null:
+						lantern_expansion.call("award_coins", 20, "Bellkeeper's reward")
+					if is_instance_valid(player):
+						player.call("grant_catalog_item", "keepsake_03", 1, false)
+						player.set("mana", mini(60, int(player.get("mana")) + 15))
+						player.set("health", mini(100, int(player.get("health")) + 15))
+				_refresh_lantern_states()
+				if choice_id == "lanterns_public_way":
+					_record_quest_event("Lanterns for the Lost: Kael kept all three lights burning as a public way home; the marks remain uncertain.")
+					show_message("The three lamps remain lit along the road. Nessa gives you her mother's kitchen spoon, the Bellkeeper's Token.")
+				else:
+					_record_quest_event("Lanterns for the Lost: Kael kept the west lamp as a sheltered mark and banked the road and mill lights.")
+					show_message("The west lamp remains as a sheltered mark; the road and mill lamps go dark. Nessa gives you her mother's kitchen spoon, the Bellkeeper's Token.")
 				_update_hud()
 		"vaelor_frostspine_accountability":
 			if not world_flags.has("vaelor_frostspine_choice_made"):
@@ -8059,12 +8321,14 @@ func _resolve_dialogue_choice(choice_id: String) -> void:
 					objective = "The watch names are safe with the families. Sable is keeping the forest path."
 					show_message("Cael folds the names into the ledger and closes its cover. No bell calls the Crown back through the forest. The families keep the story in their own voices.")
 				_record_quest_event("The Last Watch: the valley chose how the sentries' warning and names would be carried.")
-				if is_instance_valid(player):
-					player.call("unlock_armor", "watchkeepers_mantle", false)
-					player.call("grant_experience", 170, "The Last Watch")
-				var watch_expansion := get_node_or_null("V40OpenWorldExpansion")
-				if watch_expansion != null:
-					watch_expansion.call("award_coins", 35, "The Last Watch")
+				if not world_flags.has("blackpine_watch_reward_granted"):
+					world_flags.append("blackpine_watch_reward_granted")
+					if is_instance_valid(player):
+						player.call("unlock_armor", "watchkeepers_mantle", false)
+						player.call("grant_experience", 170, "The Last Watch")
+					var watch_expansion := get_node_or_null("V40OpenWorldExpansion")
+					if watch_expansion != null:
+						watch_expansion.call("award_coins", 35, "The Last Watch")
 				unlock_achievement("last_watch_signal")
 		"discipline_vanguard":
 			player.call("select_archetype", "Vanguard")
@@ -8219,11 +8483,13 @@ func _build_inventory_panel():
 	var canvas := get_node("HUD") as CanvasLayer
 	var viewport_size := get_viewport().get_visible_rect().size
 	var compact_journal: bool = viewport_size.x < 900.0 or viewport_size.y < 580.0
+	var narrow_journal: bool = viewport_size.x < 560.0
 	inventory_panel = PanelContainer.new()
 	inventory_panel.name = "InventoryPanel"
 	inventory_panel.set_anchors_preset(Control.PRESET_CENTER)
-	var journal_width := minf(780.0, viewport_size.x - 24.0)
-	var journal_height := minf(570.0, viewport_size.y - 24.0)
+	var journal_margin := 10.0 if compact_journal else 24.0
+	var journal_width := minf(780.0, maxf(0.0, viewport_size.x - journal_margin * 2.0))
+	var journal_height := minf(570.0, maxf(0.0, viewport_size.y - journal_margin * 2.0))
 	inventory_panel.position = Vector2(-journal_width * 0.5, -journal_height * 0.5)
 	inventory_panel.custom_minimum_size = Vector2(journal_width, journal_height)
 	inventory_panel.visible = false
@@ -8235,14 +8501,14 @@ func _build_inventory_panel():
 	style.border_width_right = 1
 	style.border_width_bottom = 3
 	style.set_corner_radius_all(0)
-	style.content_margin_left = 14 if compact_journal else 30
-	style.content_margin_right = 14 if compact_journal else 30
-	style.content_margin_top = 12 if compact_journal else 26
-	style.content_margin_bottom = 12 if compact_journal else 26
+	style.content_margin_left = 8 if narrow_journal else (14 if compact_journal else 30)
+	style.content_margin_right = 8 if narrow_journal else (14 if compact_journal else 30)
+	style.content_margin_top = 8 if narrow_journal else (12 if compact_journal else 26)
+	style.content_margin_bottom = 8 if narrow_journal else (12 if compact_journal else 26)
 	inventory_panel.add_theme_stylebox_override("panel", style)
 	canvas.add_child(inventory_panel)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 6 if compact_journal else 12)
+	column.add_theme_constant_override("separation", 4 if narrow_journal else (6 if compact_journal else 12))
 	inventory_panel.add_child(column)
 	var compendium_heading := HBoxContainer.new()
 	compendium_heading.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -8250,47 +8516,54 @@ func _build_inventory_panel():
 	column.add_child(compendium_heading)
 	var compendium_sigil := TextureRect.new()
 	compendium_sigil.texture = load("res://textures/ui_ashen_sigil.svg") as Texture2D
-	compendium_sigil.custom_minimum_size = Vector2(32,28)
+	compendium_sigil.custom_minimum_size = Vector2(26 if narrow_journal else 32, 24 if narrow_journal else 28)
 	compendium_sigil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	compendium_sigil.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	compendium_sigil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	compendium_heading.add_child(compendium_sigil)
 	var title := Label.new()
 	title.name = "CompendiumTitle"
-	title.text = "THE ASHEN CROWN  /  FIELD COMPENDIUM"
+	title.text = "FIELD COMPENDIUM" if narrow_journal else "THE ASHEN CROWN  /  FIELD COMPENDIUM"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 17 if compact_journal else 22)
+	title.add_theme_font_size_override("font_size", 13 if narrow_journal else (17 if compact_journal else 22))
 	title.add_theme_color_override("font_color", Color(0.91, 0.76, 0.48))
 	compendium_heading.add_child(title)
 	var hint := Label.new()
 	hint.name = "CompendiumSubtitle"
-	hint.text = "CHARACTER RECORD  •  EQUIPMENT  •  SUPPLIES  •  ACTIVE CHRONICLES"
+	hint.text = "CHARACTER  ·  GEAR  ·  SUPPLIES  ·  CHRONICLES"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_font_size_override("font_size", 9 if compact_journal else 11)
 	hint.add_theme_color_override("font_color", Color(0.68, 0.69, 0.68))
 	column.add_child(hint)
 	var divider := HSeparator.new()
 	divider.modulate = Color(0.78,0.63,0.40,0.82)
 	column.add_child(divider)
 	inventory_tabs = HBoxContainer.new()
-	inventory_tabs.add_theme_constant_override("separation", 4 if compact_journal else 8)
+	inventory_tabs.add_theme_constant_override("separation", 2 if narrow_journal else (4 if compact_journal else 8))
 	column.add_child(inventory_tabs)
 	for page in ["CHARACTER", "EQUIPMENT", "SUPPLIES", "JOURNAL", "CODEX"]:
 		var tab := Button.new()
-		tab.text = page
+		tab.name = "JournalTab_" + page
+		tab.text = _journal_tab_title(page) if narrow_journal else page
+		tab.tooltip_text = page.capitalize()
 		tab.toggle_mode = true
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tab.custom_minimum_size.y = 34 if compact_journal else 42
+		tab.custom_minimum_size.y = 30 if narrow_journal else (34 if compact_journal else 42)
+		tab.add_theme_font_size_override("font_size", 10 if narrow_journal else (12 if compact_journal else 14))
 		tab.pressed.connect(_set_inventory_page.bind(page))
 		inventory_tabs.add_child(tab)
 	inventory_tabs_secondary = HBoxContainer.new()
-	inventory_tabs_secondary.add_theme_constant_override("separation", 4 if compact_journal else 8)
+	inventory_tabs_secondary.add_theme_constant_override("separation", 2 if narrow_journal else (4 if compact_journal else 8))
 	column.add_child(inventory_tabs_secondary)
 	for page in ["SKILLS", "RELICS", "ITEMS", "BESTIARY", "MILESTONES"]:
 		var tab := Button.new()
-		tab.text = page
+		tab.name = "JournalTab_" + page
+		tab.text = _journal_tab_title(page) if narrow_journal else page
+		tab.tooltip_text = page.capitalize()
 		tab.toggle_mode = true
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tab.custom_minimum_size.y = 32 if compact_journal else 38
+		tab.custom_minimum_size.y = 30 if narrow_journal else (32 if compact_journal else 38)
+		tab.add_theme_font_size_override("font_size", 10 if narrow_journal else (12 if compact_journal else 14))
 		tab.pressed.connect(_set_inventory_page.bind(page))
 		inventory_tabs_secondary.add_child(tab)
 	var page_rule := HSeparator.new()
@@ -8301,25 +8574,64 @@ func _build_inventory_panel():
 	details_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	details_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	column.add_child(details_scroll)
+	var details_frame := PanelContainer.new()
+	details_frame.name = "CompendiumPageFrame"
+	details_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	details_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var details_style := StyleBoxFlat.new()
+	details_style.bg_color = Color(0.018, 0.022, 0.025, 0.82)
+	details_style.border_color = Color(0.38, 0.42, 0.44, 0.82)
+	details_style.border_width_left = 2
+	details_style.border_width_top = 1
+	details_style.border_width_right = 1
+	details_style.border_width_bottom = 2
+	details_style.set_corner_radius_all(0)
+	details_style.content_margin_left = 10 if compact_journal else 16
+	details_style.content_margin_right = 10 if compact_journal else 16
+	details_style.content_margin_top = 8 if compact_journal else 12
+	details_style.content_margin_bottom = 8 if compact_journal else 12
+	details_frame.add_theme_stylebox_override("panel", details_style)
+	column.add_child(details_frame)
+	details_frame.add_child(details_scroll)
 	inventory_details = Label.new()
 	inventory_details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inventory_details.custom_minimum_size.y = 130 if compact_journal else 210
+	inventory_details.custom_minimum_size.y = 90 if narrow_journal else (130 if compact_journal else 210)
 	inventory_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	inventory_details.add_theme_font_size_override("font_size", 14 if compact_journal else 17)
-	inventory_details.add_theme_color_override("font_color", Color(0.88, 0.86, 0.79))
+	inventory_details.add_theme_font_size_override("font_size", 12 if narrow_journal else (14 if compact_journal else 17))
+	inventory_details.add_theme_color_override("font_color", Color(0.94, 0.92, 0.85))
 	details_scroll.add_child(inventory_details)
+	equipment_panel = PanelContainer.new()
+	equipment_panel.name = "EquipmentLoadoutPanel"
+	var equipment_style := StyleBoxFlat.new()
+	equipment_style.bg_color = Color(0.030, 0.034, 0.036, 0.94)
+	equipment_style.border_color = Color(0.72, 0.56, 0.32, 0.88)
+	equipment_style.border_width_left = 3
+	equipment_style.border_width_top = 1
+	equipment_style.border_width_right = 1
+	equipment_style.border_width_bottom = 2
+	equipment_style.set_corner_radius_all(0)
+	equipment_style.content_margin_left = 8 if compact_journal else 12
+	equipment_style.content_margin_right = 8 if compact_journal else 12
+	equipment_style.content_margin_top = 5 if compact_journal else 8
+	equipment_style.content_margin_bottom = 5 if compact_journal else 8
+	equipment_panel.add_theme_stylebox_override("panel", equipment_style)
+	equipment_panel.visible = false
+	column.add_child(equipment_panel)
 	equipment_loadout_controls = VBoxContainer.new()
 	equipment_loadout_controls.name = "EquipmentLoadoutControls"
-	equipment_loadout_controls.add_theme_constant_override("separation", 5)
-	equipment_loadout_controls.visible = false
-	column.add_child(equipment_loadout_controls)
+	equipment_loadout_controls.add_theme_constant_override("separation", 4 if compact_journal else 6)
+	equipment_panel.add_child(equipment_loadout_controls)
+	var loadout_heading := Label.new()
+	loadout_heading.text = "LOADOUT  ·  OWNED GEAR"
+	loadout_heading.add_theme_font_size_override("font_size", 10 if compact_journal else 12)
+	loadout_heading.add_theme_color_override("font_color", Color(0.89, 0.72, 0.45))
+	equipment_loadout_controls.add_child(loadout_heading)
 	var weapon_row := HBoxContainer.new()
 	weapon_row.add_theme_constant_override("separation", 8)
 	equipment_loadout_controls.add_child(weapon_row)
 	var weapon_label := Label.new()
 	weapon_label.text = "WEAPON"
-	weapon_label.custom_minimum_size.x = 82
+	weapon_label.custom_minimum_size.x = 66 if compact_journal else 82
 	weapon_row.add_child(weapon_label)
 	equipment_weapon_select = OptionButton.new()
 	equipment_weapon_select.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -8334,7 +8646,7 @@ func _build_inventory_panel():
 	equipment_loadout_controls.add_child(armor_row)
 	var armor_label := Label.new()
 	armor_label.text = "ARMOR"
-	armor_label.custom_minimum_size.x = 82
+	armor_label.custom_minimum_size.x = 66 if compact_journal else 82
 	armor_row.add_child(armor_label)
 	equipment_armor_select = OptionButton.new()
 	equipment_armor_select.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -8347,15 +8659,23 @@ func _build_inventory_panel():
 	field_supply_actions = HBoxContainer.new()
 	field_supply_actions.name = "FieldSupplyActions"
 	field_supply_actions.add_theme_constant_override("separation", 5 if compact_journal else 8)
-	field_supply_actions.visible = false
-	column.add_child(field_supply_actions)
-	for supply in [["waybread_ration", "WAYBREAD  ×0"], ["clean_water_flask", "CLEAN WATER  ×0"], ["warming_broth", "WARM BROTH  ×0"], ["windbreak_wrap", "WIND WRAP  ×0"]]:
+	field_supply_panel = PanelContainer.new()
+	field_supply_panel.name = "FieldSupplyPanel"
+	var supply_style := equipment_style.duplicate() as StyleBoxFlat
+	supply_style.border_color = Color(0.42, 0.62, 0.70, 0.88)
+	field_supply_panel.add_theme_stylebox_override("panel", supply_style)
+	field_supply_panel.visible = false
+	column.add_child(field_supply_panel)
+	field_supply_panel.add_child(field_supply_actions)
+	for supply in [["waybread_ration", "WAYBREAD", "WAYBREAD"], ["clean_water_flask", "WATER", "CLEAN WATER"], ["warming_broth", "BROTH", "WARM BROTH"], ["windbreak_wrap", "WIND", "WIND WRAP"]]:
 		var item_id := str(supply[0])
 		var use_button := Button.new()
 		use_button.name = "UseFieldSupply_" + item_id
-		use_button.text = str(supply[1])
+		use_button.text = "%s  ×0" % str(supply[1] if narrow_journal else supply[2])
+		use_button.tooltip_text = str(supply[2])
 		use_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		use_button.custom_minimum_size.y = 34 if compact_journal else 38
+		use_button.custom_minimum_size.y = 30 if narrow_journal else (34 if compact_journal else 38)
+		use_button.add_theme_font_size_override("font_size", 9 if narrow_journal else (11 if compact_journal else 13))
 		use_button.focus_mode = Control.FOCUS_ALL
 		use_button.pressed.connect(_use_field_supply.bind(item_id))
 		field_supply_actions.add_child(use_button)
@@ -8379,13 +8699,13 @@ func _build_inventory_panel():
 	larger.pressed.connect(_adjust_subtitle_size.bind(2))
 	accessibility_row.add_child(larger)
 	var background_button := Button.new()
-	background_button.text = "SUBTITLE BACKGROUND"
+	background_button.text = "BG" if narrow_journal else "SUBTITLE BACKGROUND"
 	background_button.tooltip_text = "Cycle subtitle background opacity"
 	background_button.pressed.connect(_cycle_subtitle_background)
 	accessibility_row.add_child(background_button)
 	var close_hint := Label.new()
 	close_hint.name = "CompendiumFooter"
-	close_hint.text = "I  /  ESC  —  CLOSE COMPENDIUM                         FIELD NOTES ARE SAVED WITH YOUR JOURNEY"
+	close_hint.text = "I / ESC CLOSE  ·  NOTES SAVED WITH YOUR JOURNEY" if narrow_journal else "I  /  ESC  —  CLOSE COMPENDIUM                         FIELD NOTES ARE SAVED WITH YOUR JOURNEY"
 	close_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	close_hint.add_theme_color_override("font_color", Color(0.77, 0.65, 0.43))
 	column.add_child(close_hint)
@@ -8398,29 +8718,49 @@ func _set_inventory_page(page: String) -> void:
 	if is_instance_valid(inventory_tabs):
 		for child in inventory_tabs.get_children():
 			if child is Button:
-				child.button_pressed = child.text == page
+				child.button_pressed = child.name == "JournalTab_" + page
 	if is_instance_valid(inventory_tabs_secondary):
 		for child in inventory_tabs_secondary.get_children():
 			if child is Button:
-				child.button_pressed = child.text == page
+				child.button_pressed = child.name == "JournalTab_" + page
 	if is_instance_valid(equipment_loadout_controls):
-		equipment_loadout_controls.visible = page == "EQUIPMENT"
+		equipment_loadout_controls.visible = true
+	if is_instance_valid(equipment_panel):
+		equipment_panel.visible = page == "EQUIPMENT"
 	if is_instance_valid(field_supply_actions):
-		field_supply_actions.visible = page == "SUPPLIES"
+		field_supply_actions.visible = true
+	if is_instance_valid(field_supply_panel):
+		field_supply_panel.visible = page == "SUPPLIES"
 	if page == "EQUIPMENT":
 		_refresh_equipment_choices()
 	if page == "SUPPLIES":
 		_refresh_field_supply_actions()
 
+func _journal_tab_title(page: String) -> String:
+	var short_titles := {
+		"CHARACTER": "HERO",
+		"EQUIPMENT": "GEAR",
+		"SUPPLIES": "SUPPLY",
+		"JOURNAL": "QUESTS",
+		"CODEX": "CODEX",
+		"SKILLS": "SKILL",
+		"RELICS": "RELIC",
+		"ITEMS": "ITEMS",
+		"BESTIARY": "BEASTS",
+		"MILESTONES": "RECORD"
+	}
+	return str(short_titles.get(page, page))
+
 func _refresh_field_supply_actions() -> void:
 	if not is_instance_valid(player):
 		return
 	var counts: Dictionary = player.get("item_stacks")
+	var compact_supplies := get_viewport().get_visible_rect().size.x < 560.0
 	var supplies := [
-		["waybread_ration", "WAYBREAD"],
-		["clean_water_flask", "CLEAN WATER"],
-		["warming_broth", "WARM BROTH"],
-		["windbreak_wrap", "WIND WRAP"]
+		["waybread_ration", "WAYBREAD", "WAYBREAD"],
+		["clean_water_flask", "WATER", "CLEAN WATER"],
+		["warming_broth", "BROTH", "WARM BROTH"],
+		["windbreak_wrap", "WIND", "WIND WRAP"]
 	]
 	for supply in supplies:
 		var item_id := str(supply[0])
@@ -8428,7 +8768,7 @@ func _refresh_field_supply_actions() -> void:
 		if not is_instance_valid(button):
 			continue
 		var count := int(counts.get(item_id, 0))
-		button.text = "%s  ×%d" % [str(supply[1]), count]
+		button.text = "%s  ×%d" % [str(supply[1] if compact_supplies else supply[2]), count]
 		button.disabled = count <= 0
 
 func _use_field_supply(item_id: String) -> void:
@@ -8666,6 +9006,25 @@ func _inventory_page_text() -> String:
 				elif not world_flags.has("thatchmere_parish_choice=community"):
 					parish_status = "Choose the road record" if world_flags.has("thatchmere_route_signal_set") else ("Restore the return signal" if world_flags.has("thatchmere_testimony_sella") else "Compare the ledger, lintel and ferrymaster's account")
 				side_notes.append("The Parish Road — " + parish_status)
+			if world_flags.has("gullwatch_signal_started"):
+				var signal_status := "Compare three records (%d/3)" % _gullwatch_signal_evidence_count()
+				if _gullwatch_signal_resolved():
+					signal_status = "Complete — public crossing" if world_flags.has("gullwatch_signal_public") else "Complete — crossing held in trust"
+				elif _gullwatch_signal_evidence_count() >= 3:
+					signal_status = "Choose how Gullwatch preserves the crossing"
+				side_notes.append("Gullwatch's Last Signal — " + signal_status)
+				if not _gullwatch_signal_resolved():
+					var signal_evidence_notes: Array[String] = []
+					for evidence_id in ["drum", "tide", "stub"]:
+						var evidence_name := str({"drum":"service slate", "tide":"western tide gauge", "stub":"ferry dispatch"}[evidence_id])
+						signal_evidence_notes.append(("✓ " if world_flags.has("gullwatch_signal_evidence_" + evidence_id) else "○ ") + evidence_name)
+					side_notes.append("  Gullwatch traces  ·  " + "  /  ".join(signal_evidence_notes))
+				elif world_flags.has("gullwatch_signal_public"):
+					side_notes.append("  Rook corrected the public tally; passenger names remain blank.")
+				elif world_flags.has("gullwatch_signal_sheltered"):
+					side_notes.append("  Ferry guild holds the duplicate; route and passengers remain private.")
+				else:
+					side_notes.append("  The crossing is recorded; its local aftermath is not known.")
 			var testimony_count := 0
 			for region_id in ["greyfen_silt_cathedral", "cinderwatch_underfurnace", "blackpine_root_hollow", "highcrown_starless_vault", "westreach_gull_king_grave", "sunmere_buried_granary", "southwatch_salt_grotto"]:
 				if world_flags.has("regional_testimony_shared_" + region_id):
@@ -8673,7 +9032,12 @@ func _inventory_page_text() -> String:
 			side_notes.append("REGIONAL TESTIMONIES  •  %d / 7 shared with survivors" % testimony_count)
 			var main_state := "Not yet begun" if quest_stage == 0 else ("Chapter I complete" if quest_stage >= 4 else "In progress")
 			var main_lines := "CHAPTER I — NAMES IN THE ASH\n%s\n\nCURRENT OBJECTIVE\n%s" % [main_state, objective]
-			var chapter_archive := "\n\nRECORDED EVENTS\n%s" % ("\n".join(quest_history) if not quest_history.is_empty() else "No major events recorded yet.")
+			var recent_events: Array[String] = []
+			for event_index in range(maxi(0, quest_history.size() - 3), quest_history.size()):
+				recent_events.append(quest_history[event_index])
+			var recent_recap := "\n".join(recent_events) if not recent_events.is_empty() else "No earlier events recorded yet."
+			var full_chronicle := "\n".join(quest_history) if not quest_history.is_empty() else "No major events recorded yet."
+			var chapter_archive := "\n\nPREVIOUSLY · RECENT EVENTS\n%s\n\nFULL CHRONICLE\n%s" % [recent_recap, full_chronicle]
 			if side_quest_state > 0:
 				var uncounted_status := "Investigate the three accounts"
 				if side_quest_state == 2:
@@ -8692,8 +9056,23 @@ func _inventory_page_text() -> String:
 				side_notes.append("A Debt in Iron — %s (%d/3 tallies, %d/2 witnesses heard)" % [debt_status, iron_tallies, cinder_witness_count])
 			if watch_quest_state > 0:
 				var watch_evidence := int(world_flags.has("blackpine_rope_examined")) + int(world_flags.has("blackpine_ledger_examined")) + int(world_flags.has("blackpine_sable_testimony"))
-				var watch_status := "Complete" if watch_quest_state == 2 else ("Make the choice" if watch_relics >= 3 and watch_evidence >= 3 else "Investigate the order")
+				var watch_status := "Investigate the order"
+				if watch_quest_state == 2:
+					watch_status = "Complete — warning carried to the valley" if world_flags.has("blackpine_watch_rung") else ("Complete — names kept with families" if world_flags.has("blackpine_watch_silent") else "Complete — legacy signal")
+				elif watch_relics >= 3 and watch_evidence >= 3:
+					watch_status = "Choose how the warning is carried"
 				side_notes.append("The Last Watch — %s (%d/3 sigils, %d/3 accounts)" % [watch_status, watch_relics, watch_evidence])
+				var watch_traces: Array[String] = []
+				for watch_trace in [
+					["watch_sigil_post", "fallen-post sigil"],
+					["watch_sigil_roots", "root-hollow sigil"],
+					["watch_sigil_bell", "bell-tree sigil"],
+					["blackpine_rope_examined", "cut signal rope"],
+					["blackpine_ledger_examined", "crossed-out ledger"],
+					["blackpine_sable_testimony", "Sable's track account"]
+				]:
+					watch_traces.append(("✓ " if world_flags.has(str(watch_trace[0])) else "○ ") + str(watch_trace[1]))
+				side_notes.append("  Watch evidence  ·  " + "  /  ".join(watch_traces))
 			if buried_chime_state > 0:
 				var bell_progress := "Seeking the dusk tone"
 				if buried_chime_state == 2:
@@ -8776,26 +9155,27 @@ func toggle_inventory():
 
 
 func _make_hud_bar(caption: String, tint: Color, parent: VBoxContainer) -> ProgressBar:
+	var compact_bar := get_viewport().get_visible_rect().size.x < 1150.0 or get_viewport().get_visible_rect().size.y < 650.0
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	row.add_theme_constant_override("separation", 5 if compact_bar else 8)
 	parent.add_child(row)
 	var label := Label.new()
 	label.text = caption
-	label.custom_minimum_size.x = 82
-	label.add_theme_font_size_override("font_size", 12)
-	label.add_theme_color_override("font_color", Color(0.72, 0.72, 0.68))
+	label.custom_minimum_size.x = 66 if compact_bar else 82
+	label.add_theme_font_size_override("font_size", 10 if compact_bar else 12)
+	label.add_theme_color_override("font_color", Color(0.89, 0.88, 0.82))
 	row.add_child(label)
 	var bar := ProgressBar.new()
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bar.custom_minimum_size.y = 17
+	bar.custom_minimum_size.y = 18 if compact_bar else 20
 	bar.show_percentage = true
-	bar.add_theme_font_size_override("font_size", 10)
-	bar.add_theme_color_override("font_color", Color(0.94, 0.90, 0.78))
+	bar.add_theme_font_size_override("font_size", 9 if compact_bar else 10)
+	bar.add_theme_color_override("font_color", Color(1.0, 0.97, 0.88))
 	bar.add_theme_color_override("font_outline_color", Color(0.015, 0.018, 0.02, 0.95))
-	bar.add_theme_constant_override("outline_size", 1)
+	bar.add_theme_constant_override("outline_size", 2)
 	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0.08, 0.09, 0.095)
-	bg.border_color = Color(0.22,0.20,0.16)
+	bg.bg_color = Color(0.018, 0.022, 0.026, 1.0)
+	bg.border_color = Color(0.44, 0.39, 0.30, 0.95)
 	bg.set_border_width_all(1)
 	bg.set_corner_radius_all(0)
 	bar.add_theme_stylebox_override("background", bg)
@@ -8865,7 +9245,14 @@ func _player_is_in_authored_sublevel() -> bool:
 
 func _animate_echo_shrines(delta: float) -> void:
 	var clock := float(Time.get_ticks_msec()) * 0.001
-	for visual in get_tree().get_nodes_in_group("echo_shrine_visuals"):
+	echo_shrine_refresh_timer -= delta
+	if echo_shrine_refresh_timer <= 0.0:
+		echo_shrine_refresh_timer = 0.25
+		echo_shrine_visuals.clear()
+		for candidate in get_tree().get_nodes_in_group("echo_shrine_visuals"):
+			if candidate is Node3D:
+				echo_shrine_visuals.append(candidate as Node3D)
+	for visual in echo_shrine_visuals:
 		if not is_instance_valid(visual):
 			continue
 		visual.rotation.y += delta * 0.42
@@ -8930,8 +9317,29 @@ func _update_footstep_audio(delta: float) -> void:
 
 func _animate_world_characters(delta: float) -> void:
 	character_anim_clock += delta
+	character_animation_refresh_timer -= delta
+	var player_position := player.global_position if is_instance_valid(player) else Vector3.ZERO
+	var player_moved_far := Vector2(player_position.x - character_animation_sort_origin.x, player_position.z - character_animation_sort_origin.z).length_squared() >= 64.0
+	if character_animation_refresh_timer <= 0.0 or player_moved_far:
+		character_animation_refresh_timer = CHARACTER_ANIMATION_REFRESH_INTERVAL
+		character_animation_sort_origin = player_position
+		for rig_index in range(character_rigs.size() - 1, -1, -1):
+			if not is_instance_valid(character_rigs[rig_index]):
+				character_rigs.remove_at(rig_index)
+		character_rigs.sort_custom(func(a: Node3D, b: Node3D) -> bool:
+			return a.global_position.distance_squared_to(player_position) < b.global_position.distance_squared_to(player_position)
+		)
+		active_character_rigs.clear()
+		for rig in character_rigs:
+			if not is_instance_valid(rig):
+				continue
+			if rig.global_position.distance_squared_to(player_position) > CHARACTER_ANIMATION_RADIUS_SQUARED:
+				break
+			active_character_rigs.append(rig)
+			if active_character_rigs.size() >= CHARACTER_ANIMATION_ACTIVE_CAP:
+				break
 	var blend := minf(1.0, delta * 4.5)
-	for rig in character_rigs:
+	for rig in active_character_rigs:
 		if not is_instance_valid(rig):
 			continue
 		var animation_parts: Dictionary = rig.get_meta("animation_parts", {})
@@ -9077,7 +9485,8 @@ func _animate_named_boss_details(creature: Node3D, creature_name: String, phase:
 			var pulse := 1.0 + (0.08 if winding_up else 0.035 * sin(phase * 3.1))
 			core.scale = core.scale.lerp(Vector3(1.0,1.08,0.52) * pulse, blend)
 	elif "root-eater" in creature_name:
-		for side in [-1.0,1.0]:
+		for side_index in range(2):
+			var side := -1.0 if side_index == 0 else 1.0
 			var antler := creature.get_node_or_null("RootAntler_%s" % str(side)) as Node3D
 			if antler != null:
 				antler.rotation.z = lerpf(antler.rotation.z, side * (0.26 + sin(phase * 1.2) * 0.035 + (0.18 if winding_up else 0.0)), blend)
@@ -9150,8 +9559,8 @@ func _animate_player(delta: float) -> void:
 	if is_instance_valid(player_right_leg):
 		player_right_leg.rotation.x = lerpf(player_right_leg.rotation.x, -leg_swing, blend)
 		player_right_leg.position.y = lerpf(player_right_leg.position.y, right_foot_lift, blend)
-	var left_foot_pivot := player_model.find_child("FootPivot_Left", true, false) as Node3D
-	var right_foot_pivot := player_model.find_child("FootPivot_Right", true, false) as Node3D
+	var left_foot_pivot := player_left_foot_pivot
+	var right_foot_pivot := player_right_foot_pivot
 	if left_foot_pivot != null:
 		left_foot_pivot.rotation.x = lerpf(left_foot_pivot.rotation.x, -maxf(0.0, stride) * 0.12, blend)
 	if right_foot_pivot != null:
@@ -9674,9 +10083,15 @@ func _update_daylight():
 		if i >= lantern_flag_names.size() or i >= lantern_flames.size():
 			continue
 		var lit_flag: String = lantern_flag_names[i]
-		if world_flags.has(lit_flag):
+		var lantern_lit := world_flags.has(lit_flag)
+		if world_flags.has("lanterns_sheltered_way") and i > 0:
+			lantern_lit = false
+		if lantern_lit:
 			lantern_lights[i].light_energy = 0.72 + 0.05 * sin(Time.get_ticks_msec() * 0.004 + float(i))
 			lantern_flames[i].visible = true
+		else:
+			lantern_lights[i].light_energy = 0.0
+			lantern_flames[i].visible = false
 	var settlement_night := 1.0 - smoothstep(0.18, 0.48, daylight)
 	for settlement_light in v91_settlement_lights:
 		if is_instance_valid(settlement_light):
@@ -10215,30 +10630,33 @@ func _attach_authored_fauna(animal: Area3D, fauna_name: String, fauna_scale: flo
 func _update_ambient_ecology(delta: float) -> void:
 	var player_pos := player.global_position if is_instance_valid(player) else Vector3(9999, 0, 9999)
 	var clock := float(Time.get_ticks_msec()) * 0.001
-	var fauna_nodes: Array[Node] = []
-	for candidate in get_tree().get_nodes_in_group("ambient_fauna"):
-		if not is_instance_valid(candidate) or not candidate is Node3D:
-			continue
-		var observed := candidate as Node3D
-		var sight_distance := observed.global_position.distance_to(player_pos)
-		if sight_distance < 18.0:
-			var observed_id := str(observed.get_meta("fauna_id", str(observed.get_meta("fauna_name", "")).to_snake_case()))
-			var seen_flag := "bestiary_fauna_seen_" + observed_id
-			if not observed_id.is_empty() and not world_flags.has(seen_flag):
-				world_flags.append(seen_flag)
-				_record_quest_event("Field notes recorded: " + str(observed.get_meta("fauna_name", "regional wildlife")))
-		fauna_nodes.append(candidate)
-	fauna_nodes.sort_custom(func(a: Node, b: Node) -> bool:
-		return (a as Node3D).global_position.distance_squared_to(player_pos) < (b as Node3D).global_position.distance_squared_to(player_pos)
-	)
-	for animal_index in range(fauna_nodes.size()):
-		var animal := fauna_nodes[animal_index]
-		if not is_instance_valid(animal):
-			continue
-		if animal_index >= AMBIENT_FAUNA_ACTIVE_CAP:
-			var distant_animation := animal.find_child("FaunaAnimationPlayer", true, false) as AnimationPlayer
+	ambient_fauna_refresh_timer -= delta
+	var player_moved_far := Vector2(player_pos.x - ambient_fauna_sort_origin.x, player_pos.z - ambient_fauna_sort_origin.z).length_squared() >= 64.0
+	if ambient_fauna_refresh_timer <= 0.0 or player_moved_far:
+		ambient_fauna_refresh_timer = AMBIENT_FAUNA_REFRESH_INTERVAL
+		ambient_fauna_sort_origin = player_pos
+		ambient_fauna_nodes.clear()
+		for candidate in get_tree().get_nodes_in_group("ambient_fauna"):
+			if not is_instance_valid(candidate) or not candidate is Node3D:
+				continue
+			var observed := candidate as Node3D
+			if observed.global_position.distance_to(player_pos) < 18.0:
+				var observed_id := str(observed.get_meta("fauna_id", str(observed.get_meta("fauna_name", "")).to_snake_case()))
+				var seen_flag := "bestiary_fauna_seen_" + observed_id
+				if not observed_id.is_empty() and not world_flags.has(seen_flag):
+					world_flags.append(seen_flag)
+					_record_quest_event("Field notes recorded: " + str(observed.get_meta("fauna_name", "regional wildlife")))
+			ambient_fauna_nodes.append(observed)
+		ambient_fauna_nodes.sort_custom(func(a: Node3D, b: Node3D) -> bool:
+			return a.global_position.distance_squared_to(player_pos) < b.global_position.distance_squared_to(player_pos)
+		)
+		for animal_index in range(AMBIENT_FAUNA_ACTIVE_CAP, ambient_fauna_nodes.size()):
+			var distant_animation := ambient_fauna_nodes[animal_index].find_child("FaunaAnimationPlayer", true, false) as AnimationPlayer
 			if distant_animation != null and distant_animation.is_playing():
 				distant_animation.stop()
+	for animal_index in range(mini(AMBIENT_FAUNA_ACTIVE_CAP, ambient_fauna_nodes.size())):
+		var animal := ambient_fauna_nodes[animal_index]
+		if not is_instance_valid(animal):
 			continue
 		var home: Vector3 = animal.get_meta("home_position", animal.global_position)
 		var target: Vector3 = animal.get_meta("roam_target", home)
@@ -10397,6 +10815,8 @@ func _update_objective_navigation() -> void:
 	if not is_instance_valid(player) or not is_instance_valid(navigation_label):
 		return
 	navigation_label.visible = not (is_instance_valid(tutorial_panel) and tutorial_panel.visible)
+	if is_instance_valid(navigation_plate):
+		navigation_plate.visible = navigation_label.visible
 	if buried_chime_state == 3:
 		navigation_label.text = "✦  A BELL WITHOUT A HAND  ·  COMPLETE"
 		return
@@ -10946,6 +11366,7 @@ func load_game(slot: int = -1):
 	memory_fragments = clampi(int(config.get_value("world", "memory_fragments", 0)), 0, 3)
 	var saved_flags = config.get_value("world", "world_flags", [])
 	world_flags = _sanitize_saved_string_array(saved_flags)
+	var repaired_gullwatch_signal_save := _repair_gullwatch_signal_save()
 	_repair_equipped_gear_ownership(config)
 	if is_instance_valid(thatchmere_corridor):
 		thatchmere_corridor.call("restore_saved_state")
@@ -10963,6 +11384,7 @@ func load_game(slot: int = -1):
 	if loaded_noll_marker != null:
 		loaded_noll_marker.visible = world_flags.has("vesper_refrain_started") and world_flags.has("vesper_clue_chamber") and world_flags.has("vesper_clue_saltglass") and not world_flags.has("vesper_refrain_resolved")
 	lantern_quest_state = clampi(int(config.get_value("world", "lantern_quest_state", 0)), 0, 2)
+	_refresh_lantern_states()
 	drowned_ledger_state = clampi(int(config.get_value("world", "drowned_ledger_state", 0)), 0, 2)
 	ledger_pages = clampi(int(config.get_value("world", "ledger_pages", 0)), 0, 3)
 	iron_debt_state = clampi(int(config.get_value("world", "iron_debt_state", 0)), 0, 2)
@@ -11134,6 +11556,8 @@ func load_game(slot: int = -1):
 		var ending_id := _resolved_crown_ending_id()
 		if not ending_id.is_empty() and not world_flags.has("ending_epilogue_seen_" + ending_id):
 			call_deferred("_play_crown_ending_epilogue", ending_id)
+	if repaired_gullwatch_signal_save:
+		save_progress_silent()
 	show_message("Save loaded. The village remembers what you have changed.")
 
 func _discipline_display_name(discipline: String) -> String:
@@ -11671,27 +12095,29 @@ func advance_quest(npc_name: String) -> String:
 			return "Nessa: The cellar is waiting. I heard the wax crack when the second tone passed under the house."
 		if buried_chime_state == 3:
 			return "Nessa: I heard the reliquary open. Your family left more than a name in this village, Kael. Do not let the Crown decide what it means."
+		if world_flags.has("lanterns_public_way"):
+			return "Nessa: The three lights stay on. Anyone can follow them home, though I cannot promise every traveler will understand what the marks mean."
+		if world_flags.has("lanterns_sheltered_way"):
+			return "Nessa: The west lamp is enough for those who know the mark. The road and mill stay dark; no stranger needs to follow the mourners."
 		if lantern_quest_state == 0:
 			lantern_quest_state = 1
 			save_progress_silent()
 			_update_hud()
-			return "Nessa: The lamps marked the way home for the dead. Three went dark after the mill fell silent. Light them again, will you? I don't want the lost to wander."
+			return "Nessa: The lamps once marked the way home for the dead. Three went dark after the mill fell silent. Their posts carry different marks. Relight them, and tell me whether they were meant for every traveler or only those who knew the way."
 		if lantern_quest_state == 1:
 			var lit_count := int(world_flags.has("lit_west_lantern")) + int(world_flags.has("lit_road_lantern")) + int(world_flags.has("lit_mill_lantern"))
 			if lit_count < 3:
-				return "Nessa: Three lights. One for the road, one for the village, one for the mill. Bring the warmth back. (%d/3)" % lit_count
-			lantern_quest_state = 2
-			_record_quest_event("Lanterns for the Lost: all three village lights were relit.")
-			world_flags.append("lanterns_restored")
-			if expansion != null:
-				expansion.call("award_coins", 20, "Bellkeeper's reward")
-			if is_instance_valid(player):
-				player.call("grant_catalog_item", "keepsake_03", 1, false)
-				player.set("mana", mini(60, int(player.get("mana")) + 15))
-				player.set("health", mini(100, int(player.get("health")) + 15))
-			save_progress_silent()
-			_update_hud()
-			return "Nessa watches the three lights from the hill. 'There. Now they can find the way home.' She gives you her mother's kitchen spoon, the Bellkeeper's Token. The village feels less cold."
+				return "Nessa: The three lamps do not tell the same story. Bring me the marks from the road, the west post, and the mill; then we can decide who should be able to follow them. (%d/3)" % lit_count
+			begin_dialogue_choice("The lamps were deliberately darkened, but their marks do not identify everyone they once served. Who should be able to follow the restored lights?", [
+				{"id":"lanterns_public_way", "label":"Keep all three shining as a public way home for any traveler."},
+				{"id":"lanterns_sheltered_way", "label":"Keep only the west lamp as a sheltered mark; bank the road and mill lights."}
+			])
+			set_dialogue_choice_line("Nessa: Light can welcome someone home, or tell the wrong person where to look. The marks cannot choose for us.")
+			return "Nessa waits while you decide what the three lights should mean."
+		if lantern_quest_state == 2 and world_flags.has("lanterns_restored"):
+			if world_flags.has("lantern_choice_made"):
+				return "Nessa: The lamps have been set as you chose. The marks remain uncertain, but the village knows what kind of way it means to keep."
+			return "Nessa: The earlier Chronicle records all three lamps restored. It never settled what their marks meant, so I will not claim we chose more than we did."
 		return "Nessa: I saw a light moving beyond the eastern road last night. It stopped when I called its name."
 	if npc_name == "Elowen":
 		if side_quest_state == 0:
@@ -12188,10 +12614,34 @@ func _v130_apply_saved_mechanism_state() -> void:
 		_v130_play_mechanism_action("Watchpost Signal Rope/BlackpineSignalBeacon_Authored", "signal_open")
 		if signal_light != null:
 			signal_light.light_energy = 1.35
+		var lit_lens := get_node_or_null("Watchpost Signal Rope/WatchBeaconLens") as MeshInstance3D
+		if lit_lens != null and lit_lens.material_override is StandardMaterial3D:
+			var lit_material := lit_lens.material_override as StandardMaterial3D
+			lit_material.albedo_color = Color(0.24, 0.18, 0.10)
+			lit_material.emission_energy_multiplier = 1.35
 	elif world_flags.has("blackpine_watch_silent"):
 		_v130_play_mechanism_action("Watchpost Signal Rope/BlackpineSignalBeacon_Authored", "signal_close")
 		if signal_light != null:
 			signal_light.light_energy = 0.0
+		var dark_lens := get_node_or_null("Watchpost Signal Rope/WatchBeaconLens") as MeshInstance3D
+		if dark_lens != null and dark_lens.material_override is StandardMaterial3D:
+			var dark_material := dark_lens.material_override as StandardMaterial3D
+			dark_material.albedo_color = Color(0.15, 0.11, 0.08)
+			dark_material.emission_energy_multiplier = 0.0
+	else:
+		_reset_blackpine_watch_aftermath()
+
+
+func _reset_blackpine_watch_aftermath() -> void:
+	_v130_play_mechanism_action("Watchpost Signal Rope/BlackpineSignalBeacon_Authored", "signal_close")
+	var signal_light := get_node_or_null("Watchpost Signal Rope/WatchBeaconLight") as OmniLight3D
+	if signal_light != null:
+		signal_light.light_energy = 0.0
+	var signal_lens := get_node_or_null("Watchpost Signal Rope/WatchBeaconLens") as MeshInstance3D
+	if signal_lens != null and signal_lens.material_override is StandardMaterial3D:
+		var material := signal_lens.material_override as StandardMaterial3D
+		material.albedo_color = Color(0.24, 0.18, 0.10)
+		material.emission_energy_multiplier = 0.18
 
 
 func _v130_hide_static_box(target_position: Vector3, target_size: Vector3) -> void:

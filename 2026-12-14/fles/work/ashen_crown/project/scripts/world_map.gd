@@ -1,6 +1,8 @@
 extends CanvasLayer
 
 const CHART_SCENE := preload("res://scripts/region_chart.gd")
+# Player-bound traversal tweens can continue while the map pauses the tree.
+const PLAYER_MARKER_POLL_INTERVAL := 0.25
 const REGIONS: Array[Dictionary] = [
 	{"id":"westreach", "name":"Westreach", "subtitle":"BROKEN COAST", "position":Vector2(0.15,0.50), "description":"Salt roads and harbor wards. A missing ferry list has become a dangerous public record."},
 	{"id":"greyfen", "name":"Greyfen", "subtitle":"DROWNED MARSH", "position":Vector2(0.31,0.58), "description":"Raised walks cross the peatwater. Its archive asks who has the right to preserve a name."},
@@ -44,6 +46,9 @@ var selected_region := "valdris"
 var is_open := false
 var discovery_check := 0.0
 var was_paused_before_open := false
+var has_cached_player_position := false
+var cached_player_position := Vector2(-1,-1)
+var player_marker_check := 0.0
 
 func _ready() -> void:
 	layer = 55
@@ -61,7 +66,10 @@ func _process(delta: float) -> void:
 		discovery_check = 0.45
 		_refresh_discovery()
 	if is_open and is_instance_valid(chart):
-		chart.call("set_player_position", _player_map_position())
+		player_marker_check -= delta
+		if player_marker_check <= 0.0:
+			player_marker_check = PLAYER_MARKER_POLL_INTERVAL
+			_update_player_marker(_player_map_position())
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("world_map"):
@@ -100,7 +108,10 @@ func _open_map() -> void:
 	get_tree().paused = true
 	is_open = true
 	overlay.visible = true
+	_reset_player_position_cache()
 	_refresh_discovery()
+	_update_player_marker(_player_map_position())
+	player_marker_check = PLAYER_MARKER_POLL_INTERVAL
 	_refresh_selection()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if region_list.get_child_count() > 0:
@@ -529,3 +540,16 @@ func _player_map_position() -> Vector2:
 		if str(entry.id) == region_id:
 			return entry.position
 	return Vector2(-1,-1)
+
+func _update_player_marker(position: Vector2) -> bool:
+	if not is_instance_valid(chart):
+		return false
+	if has_cached_player_position and position == cached_player_position:
+		return false
+	chart.call("set_player_position", position)
+	cached_player_position = position
+	has_cached_player_position = true
+	return true
+
+func _reset_player_position_cache() -> void:
+	has_cached_player_position = false

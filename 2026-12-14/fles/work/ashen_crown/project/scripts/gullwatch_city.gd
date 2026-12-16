@@ -20,6 +20,7 @@ func initialize(owner_world: Node3D, owner_expansion: Node3D) -> void:
 	_build_seawatch_climb_route()
 	_build_harbor_interiors()
 	_build_harbor_cast_and_props()
+	_build_nine_lantern_signal_station()
 
 
 func _ground_y(x: float, z: float) -> float:
@@ -583,3 +584,136 @@ func _build_harbor_cast_and_props() -> void:
 	world.call("_make_interactable", "Gullwatch Ferry Manifest", Vector3(-358.0, 0.0, 38.0), "noticeboard", "A slate-framed harbor board listing tide tables, grain shipments, and one scratched-out passenger column.")
 	world.call("_make_interactable", "Harbor Tide Bell", Vector3(-363.0, 0.0, 46.5), "bell", "A weathered brass tide bell hung on timber posts to guide ferries through western fog.")
 	world.call("_make_interactable", "Bonded Salt Crates", Vector3(-354.0, 0.0, 50.0), "inspect", "Wax-sealed salt crates bearing a Crown customs stamp—yet the crates smell faintly of dry paper and ink.")
+
+
+func _build_nine_lantern_signal_station() -> void:
+	var center := Vector3(-333.0, _ground_y(-333.0, 70.0), 70.0)
+	var tower := Node3D.new()
+	tower.name = "GullwatchNineLanternSignalTower"
+	tower.position = center
+	add_child(tower)
+
+	var stone := _tex("res://textures/dungeon_stone.png", Color(0.53, 0.57, 0.59), 1.5)
+	var timber := _tex("res://textures/timber_dark.png", Color(0.56, 0.40, 0.27), 1.2)
+	var iron := _tex("res://textures/iron_aged.png", Color(0.48, 0.49, 0.47), 1.0)
+	var brass := _mat(Color(0.63, 0.43, 0.21), 0.54)
+	var amber_glass := _mat(Color(0.83, 0.60, 0.29), 0.42) as StandardMaterial3D
+	amber_glass.emission_enabled = true
+	amber_glass.emission = Color(0.48, 0.23, 0.07)
+	amber_glass.emission_energy_multiplier = 0.55
+	var shutter_mat := _mat(Color(0.25, 0.28, 0.29), 0.76)
+
+	# An open counterweight frame keeps the working mechanism visible from the
+	# harbor approach instead of turning the signal tower into a solid landmark.
+	_solid(tower, Vector3(7.8, 0.38, 7.8), Vector3(0.0, 0.19, 0.0), stone).name = "SignalTowerFooting"
+	for sx in [-3.35, 3.35]:
+		for sz in [-3.35, 3.35]:
+			_solid(tower, Vector3(0.38, 5.9, 0.38), Vector3(sx, 2.95, sz), timber)
+			_solid(tower, Vector3(0.72, 0.48, 0.72), Vector3(sx, 0.24, sz), stone)
+	for level in [1.9, 4.1]:
+		for side in [-1.0, 1.0]:
+			var brace := _decor(tower, Vector3(6.1, 0.18, 0.20), Vector3(0.0, level, side * 3.05), timber)
+			brace.rotation.z = 0.20 * side
+			var crossbrace := _decor(tower, Vector3(6.1, 0.14, 0.18), Vector3(side * 3.05, level, 0.0), iron)
+			crossbrace.rotation.x = 0.20 * side
+
+	var platform_surface_y := 6.18
+	var platform := _solid(tower, Vector3(7.8, 0.36, 7.8), Vector3(0.0, 6.0, 0.0), timber)
+	platform.name = "GullwatchNineLanternPlatform"
+	# The east rail stays open for the ladder landing; the other three rails
+	# protect the small work deck without closing its view of the harbor.
+	_decor(tower, Vector3(7.3, 0.14, 0.14), Vector3(0.0, 6.78, -3.72), iron)
+	_decor(tower, Vector3(7.3, 0.14, 0.14), Vector3(0.0, 6.78, 3.72), iron)
+	_decor(tower, Vector3(0.14, 0.14, 7.3), Vector3(-3.72, 6.78, 0.0), iron)
+	for sx in [-3.45, 3.45]:
+		for sz in [-3.45, 3.45]:
+			_decor(tower, Vector3(0.18, 1.15, 0.18), Vector3(sx, 6.55, sz), timber)
+
+	# The paired guide ropes, suspended counterweight, and hand drum show what
+	# a keeper actually services here. They add no moving actor or dynamic light.
+	for rx in [-1.65, -0.55]:
+		_decor(tower, Vector3(0.10, 5.1, 0.10), Vector3(rx, 3.25, 0.0), iron)
+	_decor(tower, Vector3(1.0, 1.35, 0.82), Vector3(-1.1, 3.05, 0.0), stone)
+	var winch := TorusMesh.new()
+	winch.inner_radius = 0.52
+	winch.outer_radius = 0.64
+	winch.rings = 3
+	winch.ring_segments = 12
+	var winch_mesh := MeshInstance3D.new()
+	winch_mesh.name = "SignalShutterHandDrum"
+	winch_mesh.mesh = winch
+	winch_mesh.position = Vector3(3.12, 1.55, -1.8)
+	winch_mesh.rotation.z = -PI * 0.5
+	winch_mesh.material_override = brass
+	tower.add_child(winch_mesh)
+	_decor(tower, Vector3(1.4, 0.14, 0.14), Vector3(3.12, 1.55, -1.8), iron)
+
+	# Nine shuttered lamp housings face the western sea. Their fixed, low-cost
+	# geometry makes the signal legible without nine real-time light sources.
+	var lantern_array := Node3D.new()
+	lantern_array.name = "NineLanternArray"
+	lantern_array.position = Vector3(0.0, platform_surface_y, 0.0)
+	tower.add_child(lantern_array)
+	for lantern_index in range(9):
+		var lantern := Node3D.new()
+		lantern.name = "SignalLantern%02d" % (lantern_index + 1)
+		lantern.add_to_group("gullwatch_nine_lanterns")
+		lantern.position = Vector3(-3.44, 0.0, -2.8 + float(lantern_index) * 0.7)
+		lantern_array.add_child(lantern)
+		_decor(lantern, Vector3(0.48, 0.62, 0.42), Vector3(0.0, 0.34, 0.0), brass)
+		var lens := _decor(lantern, Vector3(0.10, 0.40, 0.28), Vector3(-0.29, 0.34, 0.0), amber_glass)
+		lens.name = "SignalLens"
+		_decor(lantern, Vector3(0.12, 0.50, 0.48), Vector3(-0.33, 0.34, 0.0), shutter_mat)
+
+	var tower_title := Label3D.new()
+	tower_title.text = "NINE-LANTERN SIGNAL CROWN"
+	tower_title.position = Vector3(0.0, 7.18, -3.78)
+	tower_title.font_size = 18
+	tower_title.outline_size = 5
+	tower_title.modulate = Color(0.91, 0.77, 0.50)
+	tower.add_child(tower_title)
+
+	var lower_rung := Vector3(center.x + 4.0, _ground_y(center.x + 4.0, center.z) + 0.08, center.z)
+	var upper_rung := center + Vector3(2.4, platform_surface_y + 0.08, 0.0)
+	for rail_z in [-0.55, 0.55]:
+		_decor(tower, Vector3(0.12, 6.1, 0.12), Vector3(3.95, 3.05, rail_z), timber)
+	for rung_index in range(12):
+		_decor(tower, Vector3(0.14, 0.11, 1.02), Vector3(3.95, 0.35 + float(rung_index) * 0.49, 0.0), iron)
+	_add_signal_route_anchor(tower, "GullwatchSignalCrownLadder", lower_rung, upper_rung, "NINE-LANTERN SIGNAL CROWN", Vector3(-1.0, 0.0, 0.0), 0.82, 0.95)
+	_add_signal_route_anchor(tower, "GullwatchSignalCrownLanding", upper_rung, lower_rung, "GULLWATCH LOWER HARBOR", Vector3(-1.0, 0.0, 0.0), 0.74, 0.9)
+
+	world.call(
+		"_make_interactable",
+		"Nine-Lantern Shutter Register",
+		Vector3(center.x + 2.4, 0.0, center.z - 5.1),
+		"noticeboard",
+		"Nine shutters carry the harbor code. The log records an extra west-facing lamp on the night the passenger book changed; no keeper signed the order, though the counterweight was warm after use."
+	)
+
+
+func _add_signal_route_anchor(
+	parent: Node3D,
+	anchor_name: String,
+	start: Vector3,
+	destination: Vector3,
+	label: String,
+	facing: Vector3,
+	radius: float,
+	shape_height: float
+) -> void:
+	var anchor := Area3D.new()
+	anchor.name = anchor_name
+	anchor.add_to_group("player_interaction_targets")
+	anchor.position = start - parent.global_position
+	anchor.set_meta("interactable", "traversal_route")
+	anchor.set_meta("traversal_start", start)
+	anchor.set_meta("traversal_destination", destination)
+	anchor.set_meta("traversal_label", label)
+	anchor.set_meta("traversal_facing", facing)
+	var collision := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = radius
+	collision.shape = sphere
+	collision.position.y = shape_height
+	anchor.add_child(collision)
+	parent.add_child(anchor)

@@ -86,6 +86,10 @@ func _run() -> void:
 
 	# Saltglass arms one discount on leaving a settlement and consumes it on cast.
 	player.set("equipped_armor_id", "saltglass_wayfarer_wrap")
+	player.global_position = Vector3(42.0, 0.08, 15.0)
+	assert(bool(player.call("_is_near_settlement")), "Settlement radius should include its exact 42-unit boundary.")
+	player.global_position = Vector3(42.01, 0.08, 15.0)
+	assert(not bool(player.call("_is_near_settlement")), "Settlement radius should exclude positions beyond 42 units.")
 	player.global_position = Vector3(0.0, 0.08, 15.0)
 	player.set("settlement_context_initialized", false)
 	player.set("saltglass_departure_ready", false)
