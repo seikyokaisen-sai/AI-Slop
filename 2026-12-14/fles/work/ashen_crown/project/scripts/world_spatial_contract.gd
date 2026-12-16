@@ -19,7 +19,10 @@ const WESTERN_DRAINAGE := [
 	Vector2(-260.0, -120.0),
 	Vector2(-520.0, 100.0),
 	Vector2(-700.0, 430.0),
-	Vector2(-920.0, 720.0)
+	Vector2(-920.0, 720.0),
+	Vector2(-1240.0, 800.0),
+	Vector2(-1550.0, 760.0),
+	Vector2(-1770.0, 680.0)
 ]
 
 const EASTERN_DRAINAGE := [
@@ -30,7 +33,8 @@ const EASTERN_DRAINAGE := [
 	Vector2(1080.0, 500.0),
 	Vector2(790.0, 760.0),
 	Vector2(570.0, 1040.0),
-	Vector2(430.0, 1370.0)
+	Vector2(430.0, 1370.0),
+	Vector2(500.0, 1510.0)
 ]
 
 const SPINE_HEIGHT_METERS := 46.0

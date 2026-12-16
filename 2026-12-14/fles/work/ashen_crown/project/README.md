@@ -1,4 +1,4 @@
-# The Ashen Crown — v150
+# The Ashen Crown — v151
 
 **Before continuing development, read [`data/production_handoff_v142.md`](data/production_handoff_v142.md), then the linked production baseline and current readiness/gap audit.** It preserves the active vision, user commitments, no-fast-travel rule, design guardrails, and next dependency-first work.
 
@@ -20,6 +20,7 @@ This is a Godot project for editor playtesting, not a standalone Windows `.exe`.
 Read [`data/production_handoff_v142.md`](data/production_handoff_v142.md) before changing the project; it lists the required design documents, verified scope, open risks, and next work. On Windows, run `tools\\validate_godot.bat` to check editor import/script parsing and a bounded main-scene startup; logs are written to `validation_logs/`.
 
 ## Current build
+- **v151 streamed watershed rivers:** generated mainland sectors now carry animated water surfaces along the two authored drainage profiles, following terrain and stopping at the coastline and preserved terrain footprints. They unload with their terrain sector and add no collision. The legacy island still uses its existing local rivers, so joining them visually to the larger watersheds and reviewing the banks/coast in-game remain open. See [`CHANGELOG_v151.md`](CHANGELOG_v151.md).
 - **v150 watershed and coastline foundation:** generated mainland terrain now combines an authored northern spine and drainage profiles with an irregular coastline mask, land-only terrain/collision, and a gradual shore profile. The field chart adds a restrained ridge-and-watershed overlay beneath its existing labels and routes. These are world/map foundations, not complete rivers or authored regional content; walkability and target-laptop review remain outstanding. See [`CHANGELOG_v150.md`](CHANGELOG_v150.md) for scope and checks.
 - **v150 quest and archive reliability:** The Uncounted is now a three-part investigation with a meaningful record-keeping choice and save-compatible outcomes. Settings parse/write failures and manual Chronicle write failures now show clear recovery notices instead of silently appearing to succeed.
 - **v149 natural terrain foundation:** the topology QA samples 5,041 points, checks preserved legacy/Thatchmere heights, stable region and sector IDs, and a bounded 4 m elevation delta.

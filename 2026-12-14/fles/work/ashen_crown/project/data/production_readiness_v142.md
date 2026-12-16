@@ -1,4 +1,4 @@
-# Production readiness snapshot — v142 baseline, updated v150
+# Production readiness snapshot — v142 baseline, updated v151
 
 **Readiness definition:** The intended first deliverable is an English-only, single-player Windows PC build that the user can play and share with friends. "Production-ready" here does not mean commercial certification, multiplayer, mobile/console support, or localization. The current prototype is not yet share-ready; the estimates below track progress toward the larger game, not a claim that the full target is nearly complete.
 
@@ -15,6 +15,7 @@ The game remains a prototype, not a production build. The legacy authored play a
 ## Work completed or in progress
 
 - **Natural topology/coast v150:** generated mainland terrain combines the curved northern spine and two drainage/floodplain paths with an irregular coastline mask, land-only terrain/collision, and a gradual shore profile. The legacy terrain and Thatchmere corridor stay unchanged, region/sector IDs are preserved, and focused topology/coast-collision QA passes. This does not establish human-reviewed walkability, visible in-world rivers, unique land acreage, or complete playable world content.
+- **Streamed rivers v151:** generated mainland sectors now render animated ribbons along both drainage profiles. They follow sampled terrain, respect the coast mask and preserved footprints, stream with their owning sector, and add no collision. Focused geometry and terrain regression QA pass; visual review and connection to legacy waterways remain open.
 - **Field chart v150:** the chart now places a restrained northern-spine and two-watershed overlay beneath its existing labels and routes. Focused QA confirms undiscovered state, route behavior, and player-marker independence are preserved. The overlay is a navigation illustration, not proof that the corresponding waterways are authored in the world.
 - **The Uncounted v150:** the former three-memory-fragment task is now a three-part investigation at the memorial, nameless grave, and broken cart, followed by a choice about public correction or preserving witness accounts with Elowen. Both outcomes retain name ambiguity, the one-time reward, Chronicle consequence, old-save compatibility, idempotency, and main-objective independence in focused QA.
 - **Settings/archive reliability v150:** malformed settings now fall back to in-memory defaults with an on-screen notice instead of being silently overwritten on startup; write failures show session-only guidance. Failed manual Chronicle writes keep the archive open and explain the failure. Focused QA covers malformed/missing/unwritable settings, successful recovery, and a rejected save attempt.

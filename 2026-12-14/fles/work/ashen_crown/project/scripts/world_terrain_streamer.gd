@@ -14,12 +14,15 @@ const LEGACY_BOUNDS := WorldSectorCatalog.CURRENT_TERRAIN_ENVELOPE
 const EDGE_BLEND_METERS := 180.0
 const LEGACY_CLIP_GUARD_METERS := 6.0
 const COASTLINE := preload("res://scripts/world_spatial_contract.gd")
+const RIVER_SAMPLE_SPACING := 6.0
+const RIVER_SURFACE_OFFSET := 0.12
 
 var world: Node3D
 var active_sectors: Dictionary = {}
 var requested_center := Vector2i(999999, 999999)
 var pending: Array[Vector2i] = []
 var terrain_material: Material
+var river_material: ShaderMaterial
 var noise_low := FastNoiseLite.new()
 var noise_high := FastNoiseLite.new()
 var noise_ridge := FastNoiseLite.new()
@@ -29,6 +32,7 @@ var _legacy_sector_nodes: Array[Node3D] = []
 func configure(target_world: Node3D, material: Material) -> void:
 	world = target_world
 	terrain_material = material
+	river_material = _create_river_material()
 	noise_low.seed = 470219
 	noise_low.frequency = 0.0018
 	noise_low.fractal_octaves = 4
@@ -153,7 +157,149 @@ func _build_sector(coords: Vector2i) -> Node3D:
 	if not has_land:
 		sector.queue_free()
 		return null
+	_add_river_surfaces(sector, sector_bounds)
 	return sector
+
+
+func _add_river_surfaces(parent: Node3D, sector_bounds: Rect2) -> void:
+	var rivers: Array[Dictionary] = [
+		{"id": "western_river", "points": COASTLINE.WESTERN_DRAINAGE, "width": 18.0},
+		{"id": "eastern_river", "points": COASTLINE.EASTERN_DRAINAGE, "width": 16.0}
+	]
+	for river in rivers:
+		var river_id: String = river["id"]
+		var points: Array = river["points"]
+		var half_width: float = float(river["width"]) * 0.5
+		var vertices := PackedVector3Array()
+		var normals := PackedVector3Array()
+		var uvs := PackedVector2Array()
+		var indices := PackedInt32Array()
+		var distance_along := 0.0
+		for segment_index in range(points.size() - 1):
+			var segment_start: Vector2 = points[segment_index]
+			var segment_end: Vector2 = points[segment_index + 1]
+			var segment := segment_end - segment_start
+			var segment_length := segment.length()
+			if segment_length <= 0.001:
+				continue
+			var segment_bounds := Rect2(
+				Vector2(minf(segment_start.x, segment_end.x), minf(segment_start.y, segment_end.y)),
+				Vector2(absf(segment.x), absf(segment.y))
+			)
+			if not segment_bounds.grow(half_width + RIVER_SAMPLE_SPACING).intersects(sector_bounds):
+				distance_along += segment_length
+				continue
+			var sample_count := maxi(1, ceili(segment_length / RIVER_SAMPLE_SPACING))
+			var direction := segment / segment_length
+			for sample_index in range(sample_count):
+				var start_distance := segment_length * float(sample_index) / float(sample_count)
+				var end_distance := segment_length * float(sample_index + 1) / float(sample_count)
+				var start_center := segment_start + direction * start_distance
+				var end_center := segment_start + direction * end_distance
+				var midpoint := start_center.lerp(end_center, 0.5)
+				if not sector_bounds.has_point(midpoint):
+					continue
+				var start_bank_offset := _river_bank_offset(points, segment_index, start_distance, segment_length, half_width)
+				var end_bank_offset := _river_bank_offset(points, segment_index, end_distance, segment_length, half_width)
+				var start_left := start_center + start_bank_offset
+				var start_right := start_center - start_bank_offset
+				var end_left := end_center + end_bank_offset
+				var end_right := end_center - end_bank_offset
+				if not _is_open_river_point(start_left) \
+					or not _is_open_river_point(start_right) \
+					or not _is_open_river_point(end_left) \
+					or not _is_open_river_point(end_right):
+					continue
+				var start_surface_y := height_at(start_center.x, start_center.y) + RIVER_SURFACE_OFFSET
+				var end_surface_y := height_at(end_center.x, end_center.y) + RIVER_SURFACE_OFFSET
+				var start_uv := (distance_along + start_distance) / 14.0
+				var end_uv := (distance_along + end_distance) / 14.0
+				var first_index := vertices.size()
+				for sample in [
+					[start_left, start_surface_y, Vector2(0.0, start_uv)],
+					[end_left, end_surface_y, Vector2(0.0, end_uv)],
+					[start_right, start_surface_y, Vector2(1.0, start_uv)],
+					[end_right, end_surface_y, Vector2(1.0, end_uv)]
+				]:
+					var point: Vector2 = sample[0]
+					vertices.append(Vector3(point.x, sample[1], point.y))
+					normals.append(Vector3.UP)
+					uvs.append(sample[2])
+				indices.append_array(PackedInt32Array([
+					first_index, first_index + 1, first_index + 2,
+					first_index + 1, first_index + 3, first_index + 2
+				]))
+			distance_along += segment_length
+		if indices.is_empty():
+			continue
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = vertices
+		arrays[Mesh.ARRAY_NORMAL] = normals
+		arrays[Mesh.ARRAY_TEX_UV] = uvs
+		arrays[Mesh.ARRAY_INDEX] = indices
+		var river_mesh := ArrayMesh.new()
+		river_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var surface := MeshInstance3D.new()
+		surface.name = "RiverSurface_" + river_id
+		surface.mesh = river_mesh
+		surface.material_override = river_material
+		surface.add_to_group("streamed_water")
+		surface.set_meta("river_id", river_id)
+		surface.set_meta("water_visual_only", true)
+		surface.set_meta("water_vertex_count", vertices.size())
+		parent.add_child(surface)
+
+
+func _river_bank_offset(points: Array, segment_index: int, distance: float, segment_length: float, half_width: float) -> Vector2:
+	var current_direction: Vector2 = (points[segment_index + 1] - points[segment_index]).normalized()
+	var incoming_direction := current_direction
+	var outgoing_direction := current_direction
+	if distance <= 0.001 and segment_index > 0:
+		incoming_direction = (points[segment_index] - points[segment_index - 1]).normalized()
+	if distance >= segment_length - 0.001 and segment_index + 2 < points.size():
+		outgoing_direction = (points[segment_index + 2] - points[segment_index + 1]).normalized()
+	var incoming_normal := Vector2(-incoming_direction.y, incoming_direction.x)
+	var outgoing_normal := Vector2(-outgoing_direction.y, outgoing_direction.x)
+	var miter_normal := (incoming_normal + outgoing_normal).normalized()
+	if miter_normal.length_squared() <= 0.001:
+		return Vector2(-current_direction.y, current_direction.x) * half_width
+	var miter_scale := minf(half_width / maxf(absf(miter_normal.dot(outgoing_normal)), 0.5), half_width * 2.0)
+	return miter_normal * miter_scale
+
+
+func _is_open_river_point(point: Vector2) -> bool:
+	if not COASTLINE.is_mainland_land(point):
+		return false
+	for preserved_area in COASTLINE.PRESERVED_AREAS:
+		if preserved_area.has_point(point):
+			return false
+	return true
+
+
+func _create_river_material() -> ShaderMaterial:
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode cull_disabled, blend_mix, depth_prepass_alpha;
+uniform vec4 water_color : source_color = vec4(0.10, 0.28, 0.34, 0.86);
+varying vec2 flow_uv;
+void vertex() {
+	flow_uv = UV;
+	flow_uv.y -= TIME * 0.045;
+}
+void fragment() {
+	float bands = sin(flow_uv.y * 48.0 + sin(flow_uv.x * 6.283) * 1.7);
+	float glint = smoothstep(0.56, 0.96, bands);
+	ALBEDO = water_color.rgb + vec3(0.08, 0.10, 0.10) * glint;
+	ALPHA = water_color.a;
+	ROUGHNESS = 0.28;
+	METALLIC = 0.05;
+}
+"""
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	return material
 
 
 func _subtract_legacy_envelope(rect: Rect2) -> Array[Rect2]:
