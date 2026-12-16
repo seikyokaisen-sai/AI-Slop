@@ -7,6 +7,8 @@
 - Added defined slider thumbs/tracks and clearer check-button states for Settings.
 - Framed HUD plates and meters consistently and improved label contrast with a subtle shadow.
 - Adjusted title and pause-menu sizing for compact viewports without changing menu actions or settings behavior.
+- Fixed horizontal and vertical separator themes so dividers render in the correct orientation.
+- Added visible evidence markers and clearer Journal trace progress for Gullwatch's Last Signal, plus legacy-save recovery that preserves reward idempotency.
 
 ## Verification
 

@@ -27,6 +27,8 @@ func _run() -> void:
 	var objective_before := str(game.get("objective"))
 	var flags: Array = game.get("world_flags")
 	var service_slate := game.get_node("Signal Crown Service Slate") as Area3D
+	var service_marker := service_slate.get_node("SignalEvidenceMarker") as Label3D
+	assert(not service_marker.visible, "Evidence markers should not reveal the optional story before it starts.")
 	var early_evidence := str(game.call("interact_with", service_slate))
 	assert(early_evidence.contains("Read the Shutter Register"), "Evidence must not be collected before the story starts.")
 	assert(not flags.has("gullwatch_signal_evidence_drum"))
@@ -35,6 +37,10 @@ func _run() -> void:
 	assert(opening.contains("Compare the service slate"), "The register should explain the next steps.")
 	assert(flags.has("gullwatch_signal_started"))
 	assert(str(game.get("objective")) == objective_before, "The side story must not overwrite the main objective.")
+	assert(service_marker.visible, "Starting the story should make unrecorded traces easier to spot.")
+	game.set("inventory_page", "JOURNAL")
+	var started_journal := str(game.call("_inventory_page_text"))
+	assert(started_journal.contains("○ service slate") and started_journal.contains("○ western tide gauge") and started_journal.contains("○ ferry dispatch"))
 
 	var clue_names := [
 		"Signal Crown Service Slate",
@@ -43,8 +49,10 @@ func _run() -> void:
 	]
 	for clue_name in clue_names:
 		var clue := game.get_node(clue_name) as Area3D
+		assert((clue.get_node("SignalEvidenceMarker") as Label3D).visible)
 		var clue_result := str(game.call("interact_with", clue))
 		assert(clue_result.contains("Recorded in the Chronicle"))
+		assert(not (clue.get_node("SignalEvidenceMarker") as Label3D).visible, "Recorded traces should stop drawing attention.")
 	var evidence_flags := [
 		"gullwatch_signal_evidence_drum",
 		"gullwatch_signal_evidence_tide",
@@ -119,6 +127,21 @@ func _run() -> void:
 	await process_frame
 	game.set("opening_cinematic_running", false)
 
+	flags.clear()
+	flags.append("gullwatch_signal_evidence_drum")
+	assert(bool(game.call("_repair_gullwatch_signal_save")), "Legacy evidence should recover the missing started marker.")
+	assert(flags.has("gullwatch_signal_started"))
+	assert(int(game.call("_gullwatch_signal_evidence_count")) == 1)
+	flags.clear()
+	flags.append("gullwatch_signal_started")
+	for invalid_index in range(3):
+		flags.append("gullwatch_signal_evidence_unknown_%d" % invalid_index)
+	var invalid_progress := str(game.call("interact_with", register))
+	assert(invalid_progress.contains("Recorded: 0/3"), "Unknown legacy flags must not satisfy the three distinct trace requirement.")
+	assert(not bool(game.get("dialogue_choice_active")))
+	flags.clear()
+	game.call("_refresh_gullwatch_signal_markers")
+
 	var second_objective := str(game.get("objective"))
 	var second_start := str(game.call("interact_with", register))
 	assert(second_start.contains("Compare the service slate"))
@@ -168,3 +191,7 @@ func _assert_journal_outcome(game: Node, expected_status: String) -> void:
 	game.set("inventory_page", "JOURNAL")
 	var journal := str(game.call("_inventory_page_text"))
 	assert(journal.contains("Gullwatch's Last Signal — " + expected_status), "The Journal should show: " + expected_status)
+	if expected_status == "Complete — public crossing":
+		assert(journal.contains("Rook corrected the public tally; passenger names remain blank."))
+	elif expected_status == "Complete — crossing held in trust":
+		assert(journal.contains("Ferry guild holds the duplicate; route and passengers remain private."))

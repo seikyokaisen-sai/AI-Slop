@@ -67,6 +67,11 @@ func _verify() -> void:
 	assert(panel_style.border_width_bottom > panel_style.border_width_top, "Menu panels should have a visibly weighted lower edge.")
 	assert(panel_style.content_margin_left >= 20, "Menu panels should retain generous readable spacing.")
 	assert(theme.get_stylebox("grabber", "HSlider") != null, "Settings sliders should have a visible brass thumb.")
+	var horizontal_separator := theme.get_stylebox("separator", "HSeparator") as StyleBoxLine
+	var vertical_separator := theme.get_stylebox("separator", "VSeparator") as StyleBoxLine
+	assert(horizontal_separator != null and not horizontal_separator.vertical, "Horizontal separators must use a horizontal line style.")
+	assert(vertical_separator != null and vertical_separator.vertical, "Vertical separators must use a vertical line style.")
+	assert(horizontal_separator != vertical_separator, "Horizontal and vertical separators must have independent style instances.")
 
 	var hud: CanvasLayer = game.get_node("HUD")
 	var primary_plate := hud.get_node("PrimaryStatusPlate") as PanelContainer

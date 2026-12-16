@@ -719,11 +719,16 @@ func _apply_global_theme() -> void:
     theme.set_stylebox("focus", "HSlider", _focus_style())
     theme.set_color("font_color", "HSlider", PARCHMENT)
     theme.set_color("font_color", "ProgressBar", PARCHMENT)
-    var separator := StyleBoxLine.new()
-    separator.color = Color(BRASS.r, BRASS.g, BRASS.b, 0.82)
-    separator.thickness = 1
-    theme.set_stylebox("separator", "HSeparator", separator)
-    theme.set_stylebox("separator", "VSeparator", separator)
+    var horizontal_separator := StyleBoxLine.new()
+    horizontal_separator.color = Color(BRASS.r, BRASS.g, BRASS.b, 0.82)
+    horizontal_separator.thickness = 1
+    horizontal_separator.vertical = false
+    theme.set_stylebox("separator", "HSeparator", horizontal_separator)
+    var vertical_separator := StyleBoxLine.new()
+    vertical_separator.color = Color(BRASS.r, BRASS.g, BRASS.b, 0.82)
+    vertical_separator.thickness = 1
+    vertical_separator.vertical = true
+    theme.set_stylebox("separator", "VSeparator", vertical_separator)
     get_tree().root.theme = theme
 
 func _add_crown_sigil(parent: Container, icon_size: Vector2) -> TextureRect:
@@ -902,8 +907,8 @@ func _build_pause_menu() -> void:
     pause_panel.name = "PauseMenu"
     pause_panel.set_anchors_preset(Control.PRESET_CENTER)
     var viewport_size: Vector2 = get_viewport().get_visible_rect().size
-    var panel_width := minf(760.0, viewport_size.x - 40.0)
-    var panel_height := minf(560.0, viewport_size.y - 32.0)
+    var panel_width := maxf(0.0, minf(760.0, viewport_size.x - 40.0))
+    var panel_height := maxf(0.0, minf(560.0, viewport_size.y - 32.0))
     pause_panel.position = Vector2(-panel_width * 0.5, -panel_height * 0.5)
     pause_panel.custom_minimum_size = Vector2(panel_width, panel_height)
     pause_panel.add_theme_stylebox_override("panel", _panel_style())
@@ -912,7 +917,7 @@ func _build_pause_menu() -> void:
     row.add_theme_constant_override("separation", 16 if compact_layout else 28)
     pause_panel.add_child(row)
     var sigil_rail := VBoxContainer.new()
-    sigil_rail.custom_minimum_size.x = minf(176.0, maxf(128.0, viewport_size.x * 0.34)) if compact_layout else 230
+    sigil_rail.custom_minimum_size.x = minf(176.0, maxf(100.0, viewport_size.x * 0.28)) if compact_layout else 230
     sigil_rail.add_theme_constant_override("separation", 7)
     row.add_child(sigil_rail)
     var sigil := _add_crown_sigil(sigil_rail, Vector2(68, 58) if compact_layout else Vector2(82, 70))
@@ -1012,8 +1017,8 @@ func _build_title_screen() -> void:
     panel.name = "TitlePanel"
     panel.set_anchors_preset(Control.PRESET_CENTER)
     var viewport_size: Vector2 = get_viewport().get_visible_rect().size
-    var panel_width := minf(940.0, viewport_size.x - 40.0)
-    var panel_height := minf(530.0, viewport_size.y - 28.0)
+    var panel_width := maxf(0.0, minf(940.0, viewport_size.x - 40.0))
+    var panel_height := maxf(0.0, minf(530.0, viewport_size.y - 28.0))
     panel.position = Vector2(-panel_width * 0.5, -panel_height * 0.5)
     panel.custom_minimum_size = Vector2(panel_width, panel_height)
     title_shade.add_child(panel)
@@ -1021,7 +1026,7 @@ func _build_title_screen() -> void:
     composition.add_theme_constant_override("separation", 24 if compact_layout else 34)
     panel.add_child(composition)
     var identity := VBoxContainer.new()
-    identity.custom_minimum_size.x = minf(300.0, maxf(175.0, viewport_size.x * 0.42)) if compact_layout else 330
+    identity.custom_minimum_size.x = minf(300.0, maxf(120.0, viewport_size.x * 0.34)) if compact_layout else 330
     identity.size_flags_vertical = Control.SIZE_EXPAND_FILL
     identity.add_theme_constant_override("separation", 6 if compact_layout else 10)
     composition.add_child(identity)
@@ -1115,8 +1120,8 @@ func _build_settings_screen() -> void:
     var panel := PanelContainer.new()
     panel.set_anchors_preset(Control.PRESET_CENTER)
     var viewport_size: Vector2 = get_viewport().get_visible_rect().size
-    var panel_width := minf(920.0, viewport_size.x - 40.0)
-    var panel_height := minf(420.0 if compact_layout else 480.0, viewport_size.y - 28.0)
+    var panel_width := maxf(0.0, minf(920.0, viewport_size.x - 40.0))
+    var panel_height := maxf(0.0, minf(420.0 if compact_layout else 480.0, viewport_size.y - 28.0))
     panel.position = Vector2(-panel_width * 0.5, -panel_height * 0.5)
     panel.custom_minimum_size = Vector2(panel_width, panel_height)
     panel.name = "SettingsPanel"
@@ -1411,7 +1416,7 @@ func _add_slider(parent: VBoxContainer, caption: String, setting_id: String, min
     heading.add_child(label)
     var readout := Label.new()
     readout.name = "SettingValue_" + setting_id
-    readout.custom_minimum_size.x = 104
+    readout.custom_minimum_size.x = 80 if compact_layout else 104
     readout.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
     readout.add_theme_color_override("font_color", Color(0.91, 0.77, 0.53))
     readout.add_theme_font_size_override("font_size", 11 if compact_layout else 13)

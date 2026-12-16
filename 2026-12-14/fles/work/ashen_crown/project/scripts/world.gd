@@ -260,6 +260,7 @@ func start_new_journey() -> void:
 	quest_history.clear()
 	codex_entries.clear()
 	world_flags.clear()
+	_refresh_gullwatch_signal_markers()
 	if is_instance_valid(thatchmere_corridor):
 		thatchmere_corridor.call("restore_saved_state")
 	_refresh_tomas_memory_marker()
@@ -662,6 +663,18 @@ func _build_gullwatch_signal_story() -> void:
 		var clue_target := get_node_or_null(NodePath(clue_name)) as Area3D
 		if clue_target != null:
 			clue_target.set_meta("signal_evidence_id", str(clue["id"]))
+			clue_target.add_to_group("gullwatch_signal_evidence_targets")
+			var clue_marker := Label3D.new()
+			clue_marker.name = "SignalEvidenceMarker"
+			clue_marker.text = "SIGNAL TRACE"
+			clue_marker.position = Vector3(0, 1.65, 0)
+			clue_marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			clue_marker.font_size = 24
+			clue_marker.outline_size = 6
+			clue_marker.modulate = Color(0.98, 0.79, 0.40)
+			clue_marker.visible = false
+			clue_target.add_child(clue_marker)
+	_refresh_gullwatch_signal_markers()
 
 func _build_field_flora() -> void:
 	# Three authored, region-specific gathering nodes establish a small but complete
@@ -4803,7 +4816,39 @@ func _record_uncounted_evidence(evidence_id: String, account: String) -> String:
 	return "Evidence entered in the Chronicle: %d/3. The marks preserve a life, not a proven name." % evidence_count
 
 func _gullwatch_signal_evidence_count() -> int:
-	return mini(3, _count_world_flags_with_prefix("gullwatch_signal_evidence_"))
+	var count := 0
+	for evidence_id in ["drum", "tide", "stub"]:
+		if world_flags.has("gullwatch_signal_evidence_" + evidence_id):
+			count += 1
+	return count
+
+func _repair_gullwatch_signal_save() -> bool:
+	var has_gullwatch_progress := false
+	for evidence_id in ["drum", "tide", "stub"]:
+		has_gullwatch_progress = has_gullwatch_progress or world_flags.has("gullwatch_signal_evidence_" + evidence_id)
+	var repaired := false
+	if has_gullwatch_progress or world_flags.has("gullwatch_signal_resolved") or world_flags.has("gullwatch_signal_public") or world_flags.has("gullwatch_signal_sheltered") or world_flags.has("gullwatch_signal_reward_granted"):
+		if not world_flags.has("gullwatch_signal_started"):
+			world_flags.append("gullwatch_signal_started")
+			repaired = true
+	if world_flags.has("gullwatch_signal_public") or world_flags.has("gullwatch_signal_sheltered"):
+		if not world_flags.has("gullwatch_signal_resolved"):
+			world_flags.append("gullwatch_signal_resolved")
+			repaired = true
+	elif world_flags.has("gullwatch_signal_reward_granted") and not world_flags.has("gullwatch_signal_resolved"):
+		world_flags.append("gullwatch_signal_resolved")
+		repaired = true
+	_refresh_gullwatch_signal_markers()
+	return repaired
+
+func _refresh_gullwatch_signal_markers() -> void:
+	var started := world_flags.has("gullwatch_signal_started")
+	var resolved := _gullwatch_signal_resolved()
+	for clue in get_tree().get_nodes_in_group("gullwatch_signal_evidence_targets"):
+		var evidence_id := str(clue.get_meta("signal_evidence_id", ""))
+		var marker := clue.get_node_or_null("SignalEvidenceMarker") as Label3D
+		if marker != null:
+			marker.visible = started and not resolved and not world_flags.has("gullwatch_signal_evidence_" + evidence_id)
 
 func _gullwatch_signal_resolved() -> bool:
 	return world_flags.has("gullwatch_signal_resolved") or world_flags.has("gullwatch_signal_public") or world_flags.has("gullwatch_signal_sheltered")
@@ -5235,6 +5280,7 @@ func interact_with(target: Area3D) -> Variant:
 				_discover_codex_entry("GULLWATCH'S LAST SIGNAL — The nine lantern housings are fixed. A keeper worked their shutters by hand from the counterweight drum; the register's warm drum and extra west-facing code point to a late crossing missing from the public passenger book.")
 				save_progress_silent()
 				_update_hud()
+				_refresh_gullwatch_signal_markers()
 				return "The register's extra west-facing code was entered on the night the passenger book changed. The lantern housings are static; a keeper worked their shutters from the drum. Compare the service slate, western tide gauge, and unfiled dispatch, then return here. The main road is unchanged."
 			var signal_evidence := _gullwatch_signal_evidence_count()
 			if signal_evidence < 3:
@@ -5262,6 +5308,7 @@ func interact_with(target: Area3D) -> Variant:
 			_record_quest_event("Gullwatch's Last Signal evidence recorded: " + evidence_id + ".")
 			save_progress_silent()
 			_update_hud()
+			_refresh_gullwatch_signal_markers()
 			return evidence_text + "\n\nRecorded in the Chronicle: %d/3 traces." % _gullwatch_signal_evidence_count()
 		"inspect":
 			if str(target.name) == "Broken Cart" and side_quest_state == 1:
@@ -8068,6 +8115,7 @@ func _resolve_dialogue_choice(choice_id: String) -> void:
 					if is_instance_valid(player):
 						player.call("grant_experience_once", 100, "gullwatch_signal", "Gullwatch's Last Signal")
 				_update_hud()
+				_refresh_gullwatch_signal_markers()
 		"uncounted_public_record", "uncounted_private_record":
 			if side_quest_state == 1 and not world_flags.has("uncounted_choice_made"):
 				side_quest_state = 2
@@ -8831,6 +8879,18 @@ func _inventory_page_text() -> String:
 				elif _gullwatch_signal_evidence_count() >= 3:
 					signal_status = "Choose how Gullwatch preserves the crossing"
 				side_notes.append("Gullwatch's Last Signal — " + signal_status)
+				if not _gullwatch_signal_resolved():
+					var signal_evidence_notes: Array[String] = []
+					for evidence_id in ["drum", "tide", "stub"]:
+						var evidence_name := str({"drum":"service slate", "tide":"western tide gauge", "stub":"ferry dispatch"}[evidence_id])
+						signal_evidence_notes.append(("✓ " if world_flags.has("gullwatch_signal_evidence_" + evidence_id) else "○ ") + evidence_name)
+					side_notes.append("  Gullwatch traces  ·  " + "  /  ".join(signal_evidence_notes))
+				elif world_flags.has("gullwatch_signal_public"):
+					side_notes.append("  Rook corrected the public tally; passenger names remain blank.")
+				elif world_flags.has("gullwatch_signal_sheltered"):
+					side_notes.append("  Ferry guild holds the duplicate; route and passengers remain private.")
+				else:
+					side_notes.append("  The crossing is recorded; its local aftermath is not known.")
 			var testimony_count := 0
 			for region_id in ["greyfen_silt_cathedral", "cinderwatch_underfurnace", "blackpine_root_hollow", "highcrown_starless_vault", "westreach_gull_king_grave", "sunmere_buried_granary", "southwatch_salt_grotto"]:
 				if world_flags.has("regional_testimony_shared_" + region_id):
@@ -11120,6 +11180,7 @@ func load_game(slot: int = -1):
 	memory_fragments = clampi(int(config.get_value("world", "memory_fragments", 0)), 0, 3)
 	var saved_flags = config.get_value("world", "world_flags", [])
 	world_flags = _sanitize_saved_string_array(saved_flags)
+	var repaired_gullwatch_signal_save := _repair_gullwatch_signal_save()
 	_repair_equipped_gear_ownership(config)
 	if is_instance_valid(thatchmere_corridor):
 		thatchmere_corridor.call("restore_saved_state")
@@ -11309,6 +11370,8 @@ func load_game(slot: int = -1):
 		var ending_id := _resolved_crown_ending_id()
 		if not ending_id.is_empty() and not world_flags.has("ending_epilogue_seen_" + ending_id):
 			call_deferred("_play_crown_ending_epilogue", ending_id)
+	if repaired_gullwatch_signal_save:
+		save_progress_silent()
 	show_message("Save loaded. The village remembers what you have changed.")
 
 func _discipline_display_name(discipline: String) -> String:
