@@ -1,0 +1,49 @@
+THE ASHEN CROWN — GODOT VALIDATION
+Engine: C:\Users\aaron\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe
+Project: C:\Users\aaron\Documents\Codex\2026-12-14\fles\work\ashen_crown\project
+Started: 2026-12-15T07:35:40.7984356+08:00
+
+===== EDITOR IMPORT + SCRIPT PARSE =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ERROR: Could not create ObjectDB Snapshots directory: user://
+   at: _get_and_create_snapshot_storage_dir (modules/objectdb_profiler/editor/objectdb_profiler_panel.cpp:162)
+ERROR: Safe save failed. This may be a permissions problem, but also may happen because you are running a paranoid antivirus. If this is the case, please switch to Windows Defender or disable the 'safe save' option in editor settings. This makes it work, but increases the risk of file corruption in a crash.
+   at: _close (drivers/windows/file_access_windows.cpp:277)
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[  33% ] [90m[1mloading_editor_layout[22m | Reopening scenes...[39m[0m
+[  50% ] [90m[1mloading_editor_layout[22m | Loading central editor layout...[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | Loading plugin window layout...[39m[0m
+[  83% ] [90m[1mloading_editor_layout[22m | Editor layout ready.[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+While attempting to print an error, another error was printed:
+ERROR: Condition "p_image.is_null()" is true.
+   at: add_image (scene/gui/rich_text_label.cpp:4565)
+RESULT: PASS (exit=0; no recognized script errors in output)
+
+===== HEADLESS GAME STARTUP (300 FRAMES) =====
+ERROR: Failed to open 'user://logs/godot2026-12-15T07.35.54.log'.
+   at: copy (core/io/dir_access.cpp:426)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+RESULT: PASS (exit=0; no recognized script errors in output)
+
+Finished: 2026-12-15T07:36:01.3454578+08:00

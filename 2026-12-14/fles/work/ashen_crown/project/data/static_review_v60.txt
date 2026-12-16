@@ -1,0 +1,16 @@
+STATIC REVIEW — v60
+
+Reviewed source files: scripts/world.gd, scripts/player.gd, project.godot.
+
+Changes inspected:
+- Boss-only attack reach and wind-up duration.
+- Telegraph visibility and scale during guardian wind-up.
+- Lunge movement and post-lunge strike-radius check.
+- Stronger second-phase lunge and stamina pressure.
+- Winterbind interruption of guardian wind-up and timer reset.
+- Ordinary hostile short-range attack path retained.
+- No new save fields or save-schema migration introduced.
+
+Validation limits:
+- Godot executable/editor is not installed in this environment; GDScript parsing, scene import and runtime playtesting were not performed.
+- Manual source review and ZIP integrity check are required before handoff.

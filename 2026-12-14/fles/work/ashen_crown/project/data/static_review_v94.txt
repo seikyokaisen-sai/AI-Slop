@@ -1,0 +1,17 @@
+THE ASHEN CROWN — v94 SOURCE REVIEW
+
+Baseline: v93 project archive
+Milestone: hostile locomotion animation + player death/fall pose
+
+PASS — scripts/world.gd delimiter/string structural scan
+PASS — scripts/player.gd delimiter/string structural scan
+PASS — browser_demo.html inline JavaScript syntax check via Node.js --check
+PASS — existing project save format and ConfigFile keys left unchanged by this patch
+PASS — existing eight-region world builder and scene entry point retained
+
+NOT RUN — Godot 4.3 editor import / GDScript parser
+NOT RUN — Godot 4.3 runtime animation and visual review
+NOT RUN — full save/load gameplay regression
+NOT RUN — controller/input and performance QA
+
+Important: this is source-level validation only. The game must still be opened and tested in Godot 4.3 before this milestone can be marked engine-verified.

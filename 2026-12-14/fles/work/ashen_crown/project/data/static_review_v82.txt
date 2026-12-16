@@ -1,0 +1,17 @@
+THE ASHEN CROWN — v82 STATIC REVIEW
+
+Source review only; no Godot executable was available for engine import, parse, runtime, collision or visual testing.
+
+Changes inspected:
+- _add_creature_identity_details adds profile-specific and species-name-specific details.
+- Aquatic profile now has dorsal fin, gill plates and paired fins; paired fins and dorsal fin receive secondary motion.
+- Root/burrow quadrupeds gain dorsal thorns; other quadrupeds gain mane plates.
+- Wraiths gain halo and trailing ribbons.
+- Armored brutes gain chest crest and rib plates.
+- Existing profile metadata and v81 combat/AI logic remain intact.
+
+Outstanding:
+- Import and parse in Godot 4.3.
+- Inspect silhouettes, scale, material readability and clipping at gameplay camera distance.
+- Verify aquatic fin motion and all hostile attack ranges/collisions.
+- Replace blockout geometry with authored models and weighted rigs in a later asset milestone.

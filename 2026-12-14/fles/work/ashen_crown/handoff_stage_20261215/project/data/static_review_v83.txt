@@ -1,0 +1,19 @@
+THE ASHEN CROWN — v83 STATIC REVIEW
+
+Scope: source-level inspection of v83 changes. Godot 4.3 was not available; no editor import, GDScript parser, physics, or gameplay runtime result is claimed.
+
+Player traversal:
+- _ready configures grounded CharacterBody3D motion, a 50-degree floor limit, 0.62 floor snap, constant floor speed, floor stopping, wall blocking, safe margin, and eight slide iterations.
+- Existing acceleration, sprint, dodge, jump, combat, and stamina logic are retained.
+
+Overworld actor traversal:
+- _terrain_safe_actor_step checks the irregular island edge and compares sampled origin/destination terrain heights.
+- Abrupt changes attempt two short lateral alternatives; if neither is safe, the actor holds its current position.
+- NPC and overworld hostile incremental movement use this helper.
+- Dungeon hostiles retain their explicit dungeon_floor_y handling.
+
+Risks / manual QA:
+- Verify property availability and behavior in the target Godot 4.3 build.
+- Test player uphill/downhill movement, jumping, dodge, bridges, steep ridge edges, and collision recovery.
+- Test NPC/hostile steering around cliffs, coastlines, bridges, narrow roads, and dungeon entrances; the helper is not full pathfinding.
+- Inspect actor grounding and animation alignment in-game.

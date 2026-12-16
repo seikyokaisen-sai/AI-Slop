@@ -1,0 +1,14 @@
+The Ashen Crown v72 static review
+
+- Extended the existing 20-bone humanoid Skeleton3D with separate BoneAttachment3D nodes for forearms, hands, calves and feet.
+- Kept upper-arm and thigh pivot attachment paths intact for existing AnimationPlayer clips.
+- Moved Bracer/BracerRim to forearm pivots; Hand and OccupationProp now follow the hand bone.
+- Moved Shin/Greave to calf pivots and Boot/BootCuff to foot pivots.
+- All hostile actors created through _make_npc receive the same 20-bone rig.
+- Added distinct low-poly silhouettes for Hollowborn, Ashbound Stalker, Wailer, dungeon Seal Sentinels and seven regional guardians.
+- Added a rig-ready Prince Vaelor visual design hook; final antagonist encounter is not yet implemented.
+- Added enemy wind-up elbow/hand poses and boss-specific idle sway.
+- Preserved save schema, quest flags, combat damage/cooldowns, legacy walk/run animation paths and existing external dependencies.
+- Five GDScript files checked for balanced delimiters, unterminated strings and duplicate function declarations: no issues found.
+- Explicit res:// resource references checked: no missing paths found.
+- Godot 4.3 is not installed in the packaging environment. Engine parsing/import, rig pose evaluation, animation playback, visual clipping, gameplay and save/load tests remain pending.

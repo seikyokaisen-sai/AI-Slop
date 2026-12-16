@@ -1,0 +1,7 @@
+The Ashen Crown v73 static review
+
+Changed: scripts/world.gd, README.md, project.godot, CHANGELOG_v73.md, data/production_roadmap_v73.md.
+
+World additions: regional environment dressing helper called during _ready after the existing settlement dressing pass. Added coastal, harvest, alpine, maritime, forest, quarry and marsh prop clusters. Secondary meshes are non-colliding. Existing save state is untouched.
+
+Known limitations: no walkable interior conversion in this milestone; no new 50-mob roster has been implemented yet. Both are explicitly scheduled. Engine parsing, editor import, visual fit and runtime performance must be checked in Godot 4.3.

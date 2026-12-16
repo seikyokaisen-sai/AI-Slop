@@ -1,0 +1,7 @@
+Static review v77
+- Shared character AnimationLibrary expanded with 12 one-shot scenario clips.
+- Actor animation dispatch helper added.
+- Player action dispatcher now requests corresponding rig clip when present.
+- Removed an invalid proposed chest animation track before packaging; only known arm attachment paths are used by the new action clips.
+- Existing locomotion code retained.
+- Godot 4.3 executable unavailable: parser/import/runtime and animation-path validation remain pending.

@@ -1,0 +1,13 @@
+THE ASHEN CROWN — v85 STATIC REVIEW
+
+Scope: Kael-specific tapered cloth geometry and secondary motion.
+
+PASS: cloth helper defined once
+PASS: scarf pivot created
+PASS: coat tails created
+PASS: cloth sway integrated
+PASS: existing rig retained
+PASS: hand attachment retained
+PASS: v85 project label
+
+Not verified: Godot import/parser, renderer output, cloth intersections during all animations, runtime performance, gameplay and save/load.

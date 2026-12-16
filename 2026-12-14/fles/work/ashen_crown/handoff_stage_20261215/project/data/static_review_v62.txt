@@ -1,0 +1,24 @@
+STATIC REVIEW — v62
+
+Reviewed: scripts/world.gd, scripts/expansion_v40.gd, project.godot, README.md, CHANGELOG_v62.md, data/production_roadmap_v62.md, and dungeon texture resources.
+
+Changes inspected:
+- Added six 256x256 tileable albedo textures and six matching normal maps.
+- Integrated stone, ash-brick, moss-stone, salt-stone and iron textures into the seven-dungeon shared architecture.
+- Integrated aged-wood material into the Westreach ship-rib dressing.
+- Added static region-specific dungeon dressing without additional collision bodies or real-time shadow lights.
+- Corrected save-position precedence so canonical progress/player_position wins; legacy expansion return position is only a fallback when the canonical key is absent.
+- Made rune progress validation contiguous and self-repairing for malformed progress flags.
+- Corrected region HUD priority for High Crown, Westreach, Sunmere and Southwatch.
+- Kept save schema version and existing dungeon world_flags unchanged.
+
+Static validation:
+- Duplicate top-level GDScript function scan passed.
+- res:// resource-path scan passed before final packaging; new referenced texture paths verified present.
+- All new texture files are 256x256.
+- ZIP integrity test passed.
+
+Validation limits:
+- Godot 4.3 executable/editor is not installed in this environment.
+- GDScript parser validation, Godot resource import, visual inspection in-engine and gameplay/save regression tests were not performed.
+- In-Godot tuning is still required for texture scale, material response, collision and lighting.

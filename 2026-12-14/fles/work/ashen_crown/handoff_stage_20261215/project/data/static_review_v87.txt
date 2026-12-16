@@ -1,0 +1,8 @@
+Static review v87
+- Baseline: v86 archive extracted and modified in place.
+- Added _build_v87_world_navigation_landmarks() and _v87_make_route_marker().
+- _ready() invokes the new landmark builder after existing v68 traversal landmarks.
+- Added 6 causeway deck segments with collision and 12 non-colliding timber edge posts.
+- Added 4 route markers and 1 Ashenspire beacon.
+- No new external assets or plugins required.
+- Not verified in Godot: executable unavailable in this environment.

@@ -1,0 +1,16 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCRIPT ERROR: Invalid assignment of property or key 'backface_collision_enabled' with value of type 'bool' on a base object of type 'ConcavePolygonShape3D'.
+   at: _build_ground (res://scripts/world.gd:1261)
+   GDScript backtrace (most recent call first):
+       [0] _build_ground (res://scripts/world.gd:1261)
+       [1] _ready (res://scripts/world.gd:138)
+       [2] _run_probe (res://tools/collision_probe.gd:9)
+ERROR: Node not found: "IslandTerrainCollision/TerrainConcaveShape" (relative to "/root/Main").
+   at: get_node (scene/main/node.cpp:1993)
+   GDScript backtrace (most recent call first):
+       [0] _run_probe (res://tools/collision_probe.gd:12)
+SCRIPT ERROR: Invalid access to property or key 'shape' on a base object of type 'null instance'.
+   at: _run_probe (res://tools/collision_probe.gd:13)
+   GDScript backtrace (most recent call first):
+       [0] _run_probe (res://tools/collision_probe.gd:13)

@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PROBE terrain_faces=120882 heightfield=257x193 disabled=false
+PROBE terrain point=(0.0, 15.0) expected_y=0.0 hit=(0.0, 0.000003, 15.0) collider=ValdrisStartingApron:<StaticBody3D#29762782786>
+PROBE terrain point=(-105.0, 3.0) expected_y=0.29234218259905 hit=(-105.0, 0.265121, 3.0) collider=IslandTerrainCollision:<StaticBody3D#29645342263>
+PROBE terrain point=(135.0, -12.0) expected_y=6.57681011527243 hit=(135.0, 6.567627, -12.0) collider=IslandTerrainCollision:<StaticBody3D#29645342263>
+PROBE terrain point=(-285.0, -175.0) expected_y=32.1186045472989 hit=(-285.0, -2.1, -175.0) collider=WorldSafetyFloor:<StaticBody3D#29712451135>
+PROBE terrain point=(280.0, 0.0) expected_y=7.52192723892762 hit=(280.0, 7.517853, 0.0) collider=IslandTerrainCollision:<StaticBody3D#29645342263>
+PROBE building_wall_hit=(-20.0, 1.2, -28.5) collider=@StaticBody3D@341:<StaticBody3D#46640663084>
+PROBE player_y=0.00113758444786 grounded=true

@@ -1,0 +1,9 @@
+The Ashen Crown v56 static review
+
+- ZIP integrity: passed (unzip -t).
+- Duplicate function-name scan across world.gd, player.gd, retro_ui.gd and expansion_v40.gd: none found.
+- Statically discoverable res:// references in project.godot, scenes and scripts: no missing paths.
+- Quest-history save/load hooks: present in both save paths and the load path.
+- Journal chapter/regional sections and subtitle panel styling: present.
+- Godot executable: unavailable in this environment; GDScript import/parser/runtime validation not performed.
+- Player response choices, codex, subtitle accessibility controls and illustrated regional map remain open v56 tasks.

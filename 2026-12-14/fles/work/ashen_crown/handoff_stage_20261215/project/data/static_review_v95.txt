@@ -1,0 +1,20 @@
+THE ASHEN CROWN — v95 SOURCE REVIEW
+
+Baseline: v94 project archive
+Milestone: regional testimony consequences
+
+PASS — GDScript lexical delimiter/string scan for scripts/world.gd
+PASS — hidden dungeon testimony triggers regional consequence event
+PASS — regional reliquary testimony triggers regional consequence event
+PASS — one-time survivor dialogue is gated by persistent event flags
+PASS — Journal displays regional testimony progress (0–7)
+PASS — legacy world_flags array remains the persistence mechanism
+PASS — save schema remains at version 16; no migration required
+PASS — ZIP archive integrity check
+
+NOT RUN — Godot 4.3 editor import / GDScript parser
+NOT RUN — Godot 4.3 runtime dialogue, disposition, and visual review
+NOT RUN — full save/load gameplay regression
+NOT RUN — controller/input and performance QA
+
+Important: source-level checks are not a substitute for opening and testing the project in Godot 4.3.

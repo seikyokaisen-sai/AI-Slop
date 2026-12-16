@@ -1,0 +1,12 @@
+THE ASHEN CROWN v52 — STATIC REVIEW
+
+PASS: no duplicate GDScript function declarations in scripts/world.gd.
+PASS: save writers emit version 16 and load guard accepts version 16.
+PASS: new NPC schedule and disposition fields are saved and restored with safe dictionary defaults.
+PASS: animation clip builder declares idle/walk/run clips and is attached to NPC and player model rigs.
+PASS: referenced res:// paths in world.gd resolve within the project.
+PASS: archive contains project.godot, scenes/main.tscn, scripts/player.gd, scripts/world.gd, textures, audio, and roadmap documents.
+
+LIMITATION: Godot executable is not installed in this environment. Engine import, GDScript parsing, AnimationPlayer runtime behavior, physics, and end-to-end gameplay have NOT been verified.
+
+RIG SCOPE: existing low-poly segmented mesh parts use articulated Node3D pivots with simple AnimationPlayer clips. This is a deliberately modest old-console rigid-pivot setup, not weighted Skeleton3D skinning or motion capture.

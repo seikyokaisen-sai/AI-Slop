@@ -1,0 +1,16 @@
+THE ASHEN CROWN v44 — STATIC SOURCE REVIEW
+
+Checked:
+- Project source files and resource tree are present.
+- v44 horse leg pivots are created and stored for procedural animation.
+- Horse gait updates use the current mount speed and reset vertical position to sampled terrain height plus a bounded gait offset (no cumulative bob drift).
+- Player action recovery blends both arm rotations back toward locomotion/idle poses.
+- Existing mount controls and v43 spell code remain present.
+- README and production roadmap distinguish implemented features from future work.
+
+Not checked in this environment:
+- Godot editor import or GDScript parser.
+- Runtime behavior, physics, animation appearance, collision, save/load, or quest completion.
+- Frame rate, memory use, or compatibility on target hardware.
+
+This report is a source inspection only, not a runtime test certification.

@@ -1,0 +1,12 @@
+The Ashen Crown v76 static review
+
+Confirmed by source inspection:
+- _make_character_model() calls _build_skeletal_character_rig(parent).
+- _make_npc() calls _make_character_model() for both hostile and non-hostile NPCs.
+- _build_player() calls _make_character_model() for Kael.
+- _build_skeletal_character_rig() creates 20 named bones and binds modular limb/body groups with BoneAttachment3D.
+- Player sword now mounts to the right hand pivot path created by the rig.
+
+Limitations:
+- Rig is modular rigid-segment geometry, not skin-weighted mesh deformation.
+- Godot 4.3 executable is not available in this environment; parser/import/runtime/visual tests have not been run.

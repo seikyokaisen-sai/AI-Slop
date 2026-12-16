@@ -1,0 +1,6 @@
+Static review v32
+- Required terrain height helper is implemented and used by player placement, NPCs, pickups, interactables, and save restoration.
+- Irregular island mesh, collision generation, sea plane, terrain-following roads, and objective markers are present.
+- Resource path scan: 0 missing references.
+- Delimiter-balance scan completed for GDScript files.
+- Godot executable unavailable in the build environment; engine parsing, import, and gameplay tests remain outstanding.

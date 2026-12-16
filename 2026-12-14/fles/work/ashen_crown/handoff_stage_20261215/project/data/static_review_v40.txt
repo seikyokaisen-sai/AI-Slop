@@ -1,0 +1,10 @@
+Static review v40
+- Island bounds expanded to x=-510..510 and z=-390..390 with a 250 x 190 terrain grid.
+- New regions, road links, waterways, waterfall dressing, bridge crossings, hamlets, forts, farms, observatory and lighthouse are authored in expansion_v40.gd.
+- Six enterable buildings create separate furnished interior spaces and return triggers.
+- Added wildlife wandering/fleeing behavior and regional NPC faction-standing responses.
+- Added merchant supply purchases, persistent currency, faction reputation, region discoveries, minimap and island chart.
+- Save metadata upgraded to v10; legacy save loading path retained.
+- `_box()` helper remains explicitly typed with Color as argument four; expansion uses the typed helper and supplies Color arguments.
+- Resource path scan: 0 missing references.
+- Godot executable is unavailable in the build environment; GDScript parser/import/physics/gameplay validation remains outstanding.

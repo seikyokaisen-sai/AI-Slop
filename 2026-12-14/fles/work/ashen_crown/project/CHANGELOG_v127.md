@@ -1,0 +1,7 @@
+# v127 — Grounded cast and clear interaction feedback
+
+- Raised the procedural character leg pivots so boots meet the model origin. This addresses the shared rig’s old geometry extending below the root and clipping through flat floors. Reduced ordinary resident visuals to a more human-sized scale; Kael keeps his slender, slightly shorter silhouette. Hostile humanoids retain a modest size distinction.
+- Added a contextual E prompt in the game HUD. The prompt names the nearby resident, marked object, or pickup and describes whether E will talk, examine/interact, or take it. It uses the same center-ray-first / nearby-view selection as the action itself, so the hint matches what the key will affect. It hides while paused, during the opening cinematic, and when no valid target is in view.
+- Kept the ink-and-brass look and placed the prompt between the objective navigation and subtitle plate. This makes the first tutorial’s “press E” instruction actionable without adding another permanent control panel.
+- Godot 4.8 headless editor import/script parsing and 300-frame startup completed with no recognized script errors. The environment still reports user:// write and headless shutdown warnings.
+- The map/terrain presentation still has not been reviewed in a normal game window. This batch improves ground contact and interaction clarity; it does not claim to resolve the reported missing-looking map or prove terrain/building collision everywhere.

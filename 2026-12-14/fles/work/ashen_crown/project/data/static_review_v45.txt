@@ -1,0 +1,15 @@
+THE ASHEN CROWN v45 — STATIC SOURCE REVIEW
+
+Checked:
+- Third-person camera is parented to SpringArm3D with a finite spring length and collision margin.
+- Spring arm explicitly excludes the player CharacterBody3D RID.
+- Existing CameraPivot mouse-look path remains intact; the camera remains a descendant of CameraPivot.
+- Sword combo state is advanced only on a valid attack input, has a bounded follow-up timer, and resets after timeout.
+- Combo damage indexes are clamped to the supported three-step range.
+- Stamina recovery now depends on actual sprinting state rather than the raw sprint key state.
+- Save metadata remains at version 12 because no new persistent fields were introduced.
+- v44 story/world/save structures and backward-compatible load path are retained.
+
+Not checked:
+- Godot parser/editor import, runtime camera collision, physical attack feel, combat balance, save/load playthrough, performance, or target-hardware behavior.
+- This is a static source review, not runtime QA or a bug-free certification.

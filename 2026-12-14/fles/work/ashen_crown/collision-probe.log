@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PROBE player_y=0.00113758444786 grounded=true target_ground_y=0.0
+PROBE ground_ray_hit=(0.0, 1.801137, 15.0) collider=Player:<CharacterBody3D#197534951575>

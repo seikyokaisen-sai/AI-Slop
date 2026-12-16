@@ -1,0 +1,7 @@
+The Ashen Crown v74 static review
+
+Changes reviewed: scripts/world.gd; README.md; project.godot; CHANGELOG_v74.md; data/production_roadmap_v74.md.
+Scope: first walk-in interior slice for eight regional houses in Greyfen and Cinderwatch.
+Checks: balanced delimiters, no unterminated quoted strings, no duplicate function declarations, explicit res:// references exist, ZIP integrity.
+Runtime status: NOT TESTED. Godot 4.3 is not installed in this environment.
+Known visual risks to inspect: roof/camera occlusion while indoors, front door clearance, collision removal timing, interior furniture placement on sloped terrain.

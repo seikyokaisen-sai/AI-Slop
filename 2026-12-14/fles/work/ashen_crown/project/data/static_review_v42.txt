@@ -1,0 +1,12 @@
+The Ashen Crown v42 static review
+Scripts scanned: 3
+Missing res:// references: 0
+Duplicate function names: {"player.gd": [], "world.gd": [], "expansion_v40.gd": []}
+
+Runtime validation: NOT RUN (Godot executable unavailable).
+Open project.godot in Godot 4.3+ and run the project before release.
+
+Review notes:
+- v42 adds low-cost world dressing and character silhouette details.
+- Existing v41 quest/save systems are retained.
+- The 25-mission campaign is design scope; existing gameplay quests remain the implemented content.

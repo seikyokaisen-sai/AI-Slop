@@ -1,0 +1,17 @@
+The Ashen Crown v80 source review
+
+Implemented by source patch:
+- Broad invisible safety collision beneath the island.
+- Dedicated Valdris starting apron collision and visual surface.
+- Initial spawn raised above the apron for clean physics settling.
+- Runtime recovery if the player falls below the world.
+- Smaller left-side HUD panel and typography.
+- Unified compact top-right location/compass plate.
+- Existing world, quest, save, combat, inventory and animation systems retained.
+
+Not verified:
+- Godot 4.3 executable is not installed in this environment; no parser, import or runtime test was performed.
+- Terrain collision continuity, input movement, camera collision, HUD scaling and all gameplay regression require an actual Godot playtest.
+- Existing character rigs remain rigid modular mesh rigs; no skin-weighted deformation or new external production character models were added in this milestone.
+- Existing bestiary register documents four common hostile archetypes and seven regional guardians; the 50+ distinct enemy target remains a future content task, not a completed feature.
+- Added a burgundy scarf collar and layered scarf tail to Kael's existing modular character model.

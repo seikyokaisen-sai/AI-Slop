@@ -1,0 +1,25 @@
+STATIC REVIEW — v67
+
+Scope:
+- scripts/world.gd
+- project.godot
+- README.md
+- CHANGELOG_v67.md
+- data/production_roadmap_v67.md
+
+Changes:
+- Added eight optional Echo Shrine interactions, one per major region.
+- Added persistent witness flags, codex/Chronicle recording and one-time completion rewards using existing save systems.
+- Added restrained animated emissive memory-stones.
+- Kept the save schema, renderer, combat values and external asset dependencies unchanged.
+
+Validation performed:
+- Source-level delimiter/string/comment scan.
+- Duplicate top-level function scan.
+- Explicit resource reference audit.
+- Island-boundary check for all shrine positions.
+- Archive integrity check.
+
+Not performed:
+- Godot executable unavailable; no claim of engine parsing or runtime success.
+- No in-engine visual inspection, gameplay, save/load or performance test.

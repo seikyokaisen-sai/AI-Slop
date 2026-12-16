@@ -1,0 +1,11 @@
+The Ashen Crown v41 static review
+Scripts scanned: 3
+Missing res:// references: 0
+Duplicate function names within scripts: 0
+
+Runtime validation: NOT RUN (Godot executable unavailable).
+Import with Godot 4.3+ and run the project before release.
+
+Review notes:
+- Added mount travel, coin rewards, and merchant safeguards.
+- Save metadata is version 11; v40 currency is used as a fallback.

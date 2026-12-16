@@ -1,0 +1,129 @@
+THE ASHEN CROWN — GODOT VALIDATION
+Engine: C:\Users\aaron\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe
+Project: C:\Users\aaron\Documents\Codex\2026-12-14\fles\work\ashen_crown\project
+Started: 2026-12-15T09:47:18.2794576+08:00
+
+===== EDITOR IMPORT + SCRIPT PARSE =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ERROR: Could not create ObjectDB Snapshots directory: user://
+   at: _get_and_create_snapshot_storage_dir (modules/objectdb_profiler/editor/objectdb_profiler_panel.cpp:162)
+ERROR: Safe save failed. This may be a permissions problem, but also may happen because you are running a paranoid antivirus. If this is the case, please switch to Windows Defender or disable the 'safe save' option in editor settings. This makes it work, but increases the risk of file corruption in a crash.
+   at: _close (drivers/windows/file_access_windows.cpp:277)
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (2 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (21 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | v112.wav[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | v11200000000.png[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | v11200000001.png[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | v11200000002.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | v11200000003.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | v11200000004.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | v11200000005.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | v11200000006.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | v11200000007.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | v11200000008.png[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | v11200000009.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | v11200000010.png[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | v11200000011.png[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | v11200000012.png[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | v11200000013.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | v11200000014.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | v11200000015.png[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | v11200000016.png[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | v11200000017.png[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | v11200000018.png[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | v11200000019.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (21 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  13% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  36% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  45% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  59% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  63% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  90% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | v11200000019.png[39m[0m
+[   4% ] [90m[1mreimport[22m | v11200000018.png[39m[0m
+[   9% ] [90m[1mreimport[22m | v11200000017.png[39m[0m
+[  13% ] [90m[1mreimport[22m | v11200000016.png[39m[0m
+[  18% ] [90m[1mreimport[22m | v11200000015.png[39m[0m
+[  22% ] [90m[1mreimport[22m | v11200000014.png[39m[0m
+[  27% ] [90m[1mreimport[22m | v11200000013.png[39m[0m
+[  31% ] [90m[1mreimport[22m | v11200000012.png[39m[0m
+[  36% ] [90m[1mreimport[22m | v11200000011.png[39m[0m
+[  40% ] [90m[1mreimport[22m | v11200000010.png[39m[0m
+[  45% ] [90m[1mreimport[22m | v11200000009.png[39m[0m
+[  50% ] [90m[1mreimport[22m | v11200000008.png[39m[0m
+[  54% ] [90m[1mreimport[22m | v11200000007.png[39m[0m
+[  59% ] [90m[1mreimport[22m | v11200000006.png[39m[0m
+[  63% ] [90m[1mreimport[22m | v11200000005.png[39m[0m
+[  68% ] [90m[1mreimport[22m | v11200000004.png[39m[0m
+[  72% ] [90m[1mreimport[22m | v11200000003.png[39m[0m
+[  77% ] [90m[1mreimport[22m | v11200000002.png[39m[0m
+[  81% ] [90m[1mreimport[22m | v11200000001.png[39m[0m
+[  86% ] [90m[1mreimport[22m | v11200000000.png[39m[0m
+[  90% ] [90m[1mreimport[22m | v112.wav[39m[0m
+[  95% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (21 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[  33% ] [90m[1mloading_editor_layout[22m | Reopening scenes...[39m[0m
+[  50% ] [90m[1mloading_editor_layout[22m | Loading central editor layout...[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | Loading plugin window layout...[39m[0m
+[  83% ] [90m[1mloading_editor_layout[22m | Editor layout ready.[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+While attempting to print an error, another error was printed:
+ERROR: Condition "p_image.is_null()" is true.
+   at: add_image (scene/gui/rich_text_label.cpp:4565)
+RESULT: PASS (exit=0; no recognized script errors in output)
+
+===== HEADLESS GAME STARTUP (300 FRAMES) =====
+ERROR: Failed to open 'user://logs/godot2026-12-15T09.47.34.log'.
+   at: copy (core/io/dir_access.cpp:426)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+RESULT: PASS (exit=0; no recognized script errors in output)
+
+Finished: 2026-12-15T09:47:40.1465335+08:00

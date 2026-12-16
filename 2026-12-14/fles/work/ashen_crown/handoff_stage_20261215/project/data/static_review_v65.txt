@@ -1,0 +1,24 @@
+STATIC REVIEW — v65
+
+Scope:
+- project.godot
+- README.md
+- tools/validate_godot.ps1
+- tools/validate_godot.bat
+- CHANGELOG_v65.md
+- data/production_roadmap_v65.md
+
+Changes:
+- Corrected project display name to v65.
+- Added Windows automation for Godot 4.3 headless editor import/script parsing and bounded headless main-scene startup.
+- Validation output is timestamped and retained under validation_logs/.
+
+Validation performed in packaging environment:
+- PowerShell script source reviewed for stage ordering, exit-code handling, executable discovery and log capture.
+- Project metadata and documentation consistency checked.
+- Archive integrity and source-level checks run during packaging.
+
+Not performed:
+- Godot executable is not installed in this environment; therefore the new launcher was not run here.
+- No claim is made that GDScript parsing, resource import or game startup has passed under Godot.
+- Visual inspection, combat, quest, save/load, performance and full campaign playthrough remain outstanding.

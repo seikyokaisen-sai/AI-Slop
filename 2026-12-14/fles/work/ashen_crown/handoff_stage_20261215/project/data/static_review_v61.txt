@@ -1,0 +1,20 @@
+STATIC REVIEW — v61
+
+Reviewed source files: scripts/world.gd, scripts/player.gd, project.godot, README.md, data/production_roadmap_v61.md.
+
+Changes inspected:
+- Seven dungeon interior roots and three-room geometry per region.
+- Floors, walls, door openings, ceiling slabs, pillars/ribs and low-cost regional lighting.
+- Rune labels and region-specific sequences; incorrect inputs reset the sequence.
+- Puzzle completion, seal-sentinel escalation, guardian activation, reliquary reward and exit interactions.
+- Seven region-specific witness testimonies and distinct guardian dialogue lines.
+- Existing world_flags persistence reused for dungeon open/progress/solved/cache state.
+- Existing save version/schema retained; underground player position and orientation are preserved on load.
+- Expansion save restoration now reads v41 keys first and retains v40 fallbacks.
+- Guardian chase/lunge elevation remains on the dungeon floor.
+- Guardian restoration now requires a solved puzzle flag rather than merely an opened entrance.
+
+Validation limits:
+- Godot executable/editor is not installed in this environment.
+- GDScript parser validation, scene import, visual inspection and runtime playtesting were not performed.
+- Archive integrity and static source checks are required before handoff.

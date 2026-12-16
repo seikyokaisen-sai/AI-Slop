@@ -1,0 +1,21 @@
+The Ashen Crown v70 static review
+
+Base: v69 project archive
+Milestone: A Living World / occupation-specific resident props
+
+Checks performed:
+- GDScript delimiter balance scan on scripts/world.gd: passed.
+- Duplicate top-level function name scan on scripts/world.gd: passed.
+- Unterminated quoted-string scan on scripts/world.gd: passed.
+- Explicit res:// resource reference scan: passed (no missing paths).
+- New role-prop builder exists exactly once.
+- Props attach to the existing ArmRight pivot and use existing character material/mesh helpers.
+- Existing save fields and save/load routines were not changed.
+- ZIP archive integrity: to be checked after packaging.
+
+Not performed:
+- Godot 4.3 editor import or GDScript parser run (Godot executable unavailable).
+- In-engine visual review of hand alignment, prop clipping, animation and performance.
+- Full gameplay, save/load or regression test.
+
+Do not treat this static review as runtime certification.

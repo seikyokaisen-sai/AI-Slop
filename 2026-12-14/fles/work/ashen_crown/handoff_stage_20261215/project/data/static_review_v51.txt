@@ -1,0 +1,17 @@
+THE ASHEN CROWN v51 — STATIC SOURCE REVIEW
+
+Reviewed:
+- v50 project retained as the base; the 25-mission story bible and prior side quests remain present.
+- Added the post-Chapter-I A Bell Without a Hand state machine: unavailable -> dusk bell -> cellar -> relic recovered.
+- Mission state is written by both manual and silent save paths and loaded with clamping/defaults.
+- Existing v14 and earlier saves remain accepted; old bell_secret saves are reconciled to the cellar stage after Chapter I.
+- Stamina is saved/restored; older saves default to 100.
+- Objective text and navigation update for the mission's bell and cellar stages.
+- Veyron Heirloom pickup completes the mission and remains governed by the existing collected-pickup persistence.
+
+Not verified:
+- Godot editor import, GDScript parser, rendering, physics, sound, or runtime mission completion.
+- Runtime save migration and compatibility playthrough.
+- Frame rate, memory use, and target-hardware performance.
+
+Godot 4.x is unavailable in this environment. This is a static source review, not runtime QA or bug-free certification.

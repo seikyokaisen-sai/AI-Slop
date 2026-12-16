@@ -1,0 +1,29 @@
+THE ASHEN CROWN v86 — STATIC REVIEW
+
+Baseline: v85 archive supplied in the current conversation.
+Project target: Godot 4.3 Compatibility renderer.
+
+Implemented source changes:
+- Resident costume helper called only for non-hostile, non-Kael named residents.
+- Work aprons for Bram, Orin, Hesta, Dain and Pella.
+- Healer stoles/seals for Nessa and Brother Cael.
+- Noble mantle/clasp for Elowen.
+- Tracker shoulder wrap/feather for Sable.
+- Creature anatomy helper applied after existing species identity details.
+- Quadruped claws/ears/brow, wraith spectral shards, armored-brute layered plates/rivets.
+- Spectral shards and brute plates receive secondary animation.
+- Existing collision, combat profile selection, rig creation, save data and player controls were not intentionally modified.
+
+Checks performed:
+- world.gd delimiter balance: passed.
+- New helper definitions: one each.
+- New helper call sites: one each.
+- Referenced tapered cloth helper exists.
+- ZIP integrity checked after packaging.
+
+Not verified:
+- Godot 4.3 executable is unavailable in this environment.
+- GDScript parser/import/runtime not executed.
+- In-engine character appearance, clipping, animation deformation, frame-time and visual quality not reviewed.
+
+This is an incremental source implementation, not a claim that the game is production complete. The next meaningful gate is in-engine inspection and correction, followed by world navigation and ecology work.

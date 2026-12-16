@@ -1,0 +1,64 @@
+THE ASHEN CROWN — GODOT VALIDATION
+Engine: C:\Users\aaron\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe
+Project: C:\Users\aaron\Documents\Codex\2026-12-14\fles\work\ashen_crown\project
+Started: 2026-12-15T18:18:00.3688964+08:00
+
+===== EDITOR IMPORT + SCRIPT PARSE =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (2 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | GullwatchCity[39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[  33% ] [90m[1mloading_editor_layout[22m | Reopening scenes...[39m[0m
+[  50% ] [90m[1mloading_editor_layout[22m | Loading central editor layout...[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | Loading plugin window layout...[39m[0m
+[  83% ] [90m[1mloading_editor_layout[22m | Editor layout ready.[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+RESULT: PASS (exit=0; no recognized script errors in output)
+
+===== HEADLESS GAME STARTUP (300 FRAMES) =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "lx" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/gullwatch_city.gd:68)
+   GDScript backtrace (most recent call first):
+       [0] _build_gullwatch_city (res://scripts/expansion_v40.gd:122)
+       [1] initialize (res://scripts/expansion_v40.gd:115)
+       [2] _build_v40_expansion (res://scripts/world.gd:576)
+       [3] _ready (res://scripts/world.gd:183)
+ERROR: Failed to load script "res://scripts/gullwatch_city.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+   GDScript backtrace (most recent call first):
+       [0] _build_gullwatch_city (res://scripts/expansion_v40.gd:122)
+       [1] initialize (res://scripts/expansion_v40.gd:115)
+       [2] _build_v40_expansion (res://scripts/world.gd:576)
+       [3] _ready (res://scripts/world.gd:183)
+SCRIPT ERROR: Invalid call. Nonexistent function 'initialize (via call)' in base 'Node3D'.
+   at: _build_gullwatch_city (res://scripts/expansion_v40.gd:129)
+   GDScript backtrace (most recent call first):
+       [0] _build_gullwatch_city (res://scripts/expansion_v40.gd:129)
+       [1] initialize (res://scripts/expansion_v40.gd:115)
+       [2] _build_v40_expansion (res://scripts/world.gd:576)
+       [3] _ready (res://scripts/world.gd:183)
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+RESULT: FAIL (exit=0, script_error=True)
+
+Finished: 2026-12-15T18:18:24.4535459+08:00

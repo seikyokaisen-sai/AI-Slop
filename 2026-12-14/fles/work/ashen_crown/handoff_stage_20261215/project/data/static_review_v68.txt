@@ -1,0 +1,18 @@
+THE ASHEN CROWN — v68 STATIC REVIEW
+
+Implemented:
+- Three terrain-following traversal routes: Ashenspire Switchback, Drowned Causeway, Sunmere High Path.
+- Route slabs use the shared _terrain_height() function and have matching static-body collision from _box().
+- Each destination is an Area3D interactable with a unique persistent world_flags key.
+- First discovery writes a codex entry, Chronicle event, awards 25 crowns through the existing expansion economy and saves progress.
+- Repeat interaction does not grant duplicate rewards.
+
+Static checks:
+- Route samples checked against _island_edge_factor(): all inside island.
+- GDScript delimiter scan: passed.
+- Duplicate function declaration scan: passed.
+- ZIP integrity: pending packaging check.
+
+Not verified:
+- Godot 4.3 parser/import/startup (Godot executable unavailable).
+- Actual player traversal, slab collision, jump clearance, save/load, visual quality or performance.

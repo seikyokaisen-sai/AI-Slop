@@ -1,0 +1,20 @@
+THE ASHEN CROWN — v84 STATIC REVIEW
+
+Scope: source-level inspection of the v84 settlement architecture finish pass.
+
+Implemented:
+- _v84_add_architectural_finish() is defined once and invoked for the eight starter-village houses and for _build_town_house() shells.
+- Uses existing textures/timber_dark.png and textures/dungeon_stone.png.
+- Adds only MeshInstance3D details through the existing _box() helper with collision disabled.
+- Existing house interiors, door openings, collision shells, schedules, combat and save logic were not changed.
+- project.godot application name and description updated to v84.
+
+Static checks:
+- GDScript delimiter counts are balanced.
+- Required texture files exist.
+- ZIP integrity check passed after packaging.
+
+Not verified:
+- Godot 4.3 import or parser output.
+- Actual material appearance, geometry alignment across rotated/variant houses, lighting response, frame time or gameplay.
+- The art is still procedural low-poly source geometry; bespoke final hero/NPC/creature assets remain future production work.

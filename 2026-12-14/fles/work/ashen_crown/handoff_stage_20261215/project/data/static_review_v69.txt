@@ -1,0 +1,13 @@
+The Ashen Crown v69 — static review
+
+Reviewed changes:
+- Player procedural gait now uses alternating swing-foot lift and stance timing.
+- Player upper-body counter-sway is tied to locomotion stride.
+- NPC rigs receive secondary torso breathing and head-settle motion on axes separate from existing walk/run animation tracks and NPC gaze yaw.
+- Existing player action animation branches and save pipeline were not intentionally changed.
+
+Checks:
+- GDScript delimiter/string scan: passed (lightweight static scan, not a Godot parser).
+- Duplicate top-level function scan: passed.
+- Godot executable: unavailable in packaging environment; editor import, parser and runtime checks remain pending.
+- Visual review: pending in Godot.

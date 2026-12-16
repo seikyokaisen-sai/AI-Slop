@@ -1,0 +1,37 @@
+STATIC REVIEW — v64
+
+Reviewed:
+- scripts/player.gd
+- scripts/world.gd
+- scripts/campaign_director.gd
+- scripts/expansion_v40.gd
+- scripts/retro_ui.gd
+- project.godot
+- scenes/main.tscn
+- v63 and v64 roadmaps/changelogs
+
+Changes:
+- Added a pulsing target-lock marker for the currently selected hostile.
+- Regional guardians use an amber marker; standard hostiles use a cool blue-green marker.
+- Marker is removed on manual unlock, target invalidation/death, or lock-range exit.
+- Existing combat damage, enemy AI, save data and resource dependencies are unchanged.
+
+Static checks:
+- Lexical delimiter/string scan: see packaging validation report.
+- Duplicate top-level function scan: see packaging validation report.
+- Explicit res:// path audit: see packaging validation report.
+- ZIP integrity: see packaging validation report.
+
+Limitations:
+- Godot 4.3 is not installed in this environment.
+- GDScript parser/import, runtime launch, combat playtesting, visual placement, and save/load regression are not certified.
+- This is a development build, not a release candidate.
+
+Validation output:
+- 5 GDScript files checked.
+- PASS: lexical delimiter/string scan.
+- PASS: duplicate top-level function scan.
+- PASS: explicit res:// path audit across scripts and scenes.
+- PASS: ZIP integrity test (155 entries).
+
+Important: these static checks are not a substitute for Godot's own parser. The new TorusMesh reticle and combat behavior still require an actual Godot 4.3 editor/runtime test.

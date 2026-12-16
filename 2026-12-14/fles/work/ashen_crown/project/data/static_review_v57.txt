@@ -1,0 +1,19 @@
+THE ASHEN CROWN — v57 STATIC REVIEW
+
+Checked:
+- Project main-scene and ext-resource paths resolve within the archive.
+- ZIP integrity passes `unzip -t`.
+- v57 adds a separate lore codex page and keeps journal history distinct.
+- Subtitle size and background-opacity preferences are stored in ConfigFile and default safely for older v16 saves.
+- Regional chart now draws an illustrated island silhouette, central settlement route spokes, region labels, discovered/current region highlighting and a live status footer.
+- F remains heavy attack; H is now horse mount/dismount, removing the existing F/F conflict.
+- Existing save metadata remains v16 to preserve backward compatibility.
+
+Not verified:
+- Godot editor import, GDScript parser, runtime behavior, save/load playthrough, collision traversal, frame rate or memory use.
+- No production-readiness or GTA San Andreas parity claim is made.
+
+Next priorities:
+- Author player dialogue choices with branch state and persistence.
+- Perform a systematic world collision/traversal audit in Godot.
+- Continue character animation, combat and environment validation.

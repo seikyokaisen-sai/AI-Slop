@@ -1,0 +1,14 @@
+PACKAGING VALIDATION — v65
+
+- GDScript source files scanned: 5
+- PASS: lexical string and delimiter balance
+- PASS: duplicate top-level function-name scan
+- PASS: explicit res:// references in scripts/scenes resolve
+- PASS: project display name matches v65
+- PASS: validation launcher includes editor-import and bounded runtime stages
+- PASS: Windows launcher and PowerShell script are present
+
+NOT TESTED:
+- Godot 4.3 executable is not installed in this environment.
+- PowerShell is not installed in this environment, so the Windows launcher could not be executed here.
+- These source-level checks do not establish GDScript parser correctness or runtime behavior.

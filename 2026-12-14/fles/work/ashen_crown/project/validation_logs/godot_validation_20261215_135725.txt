@@ -1,0 +1,6 @@
+THE ASHEN CROWN — GODOT VALIDATION
+Engine: C:\Users\aaron\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe
+Project: C:\Users\aaron\Documents\Codex\2026-12-14\fles\work\ashen_crown\project
+Started: 2026-12-15T13:57:25.9735177+08:00
+
+===== EDITOR IMPORT + SCRIPT PARSE =====

@@ -1,0 +1,9 @@
+# v125 — Complete the Veyron cellar story slice
+
+- Finished the post-Chapter-I **A Bell Without a Hand** arc as a compact, authored story dungeon. Ringing the bell at dusk opens an actual hatch transition into a new below-ground room rather than spawning the blade outdoors.
+- Built a low-ceilinged family chamber with textured ash stone and timber, a descending stair, collision-backed walls and steps, bronze household marks, candle pools, three keepsakes, a reliquary, and a distinct slow Veyron score. Its ambience remains interior-specific while the score crossfades into the cellar motif.
+- Added the inscription and three-part environmental rite: Hearth → Bell → Blank Name. The clue is recorded in the Chronicle; the sequence saves between sessions; mistakes reset only the sequence; completion reveals the unique Veyron Heirloom pickup.
+- Connected the discovery to the founding census and ninth-household refusal while preserving canon: Kael's ancestry explains why the record reaches him, not a right to rule. The reward now follows the player's investigation and puzzle solution.
+- Updated quest objective text, compass target inside the room, side-story status, Chronicle event, XP rewards, save/load state, and legacy pickup placement. Existing saves with the cellar already open enter the new room and retain the expected reward path.
+- The intended island remains larger in scope: separated cities and towns, with biomes, roads, ruins, wildlife, threats, and optional finds making travel purposeful. This build is still a compact prototype and does not represent the full map.
+- Godot 4.8 headless editor import/script parsing and 300-frame startup pass. Environment-level `user://` write and shutdown cleanup warnings persist; interactive playthrough, save/load, and visual layout review remain needed.

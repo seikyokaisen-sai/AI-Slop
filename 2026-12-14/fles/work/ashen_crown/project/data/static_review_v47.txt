@@ -1,0 +1,16 @@
+THE ASHEN CROWN v47 — STATIC SOURCE REVIEW
+
+Reviewed:
+- v46 project assets and source retained; project display version updated to v47.
+- Added a player-following GPUParticles3D precipitation emitter with a bounded visibility AABB.
+- Added Clear / Overcast / Rain state selection and gradual intensity transitions.
+- Added weather-responsive fog and ambient/directional lighting adjustments.
+- Added weather and day-phase status text.
+- Save metadata version advanced to 13 in both normal and silent save paths.
+- Added persistent time_of_day, weather_state, and weather_change_timer values.
+- Load path accepts versions <=13, validates weather state, clamps transition timer, and supplies defaults for older saves.
+- Existing save fields and expansion save hooks retained.
+
+Not checked:
+- Godot editor import / parser, runtime particle rendering, weather visuals, light/fog appearance, save/load migration in a running game, performance, or target-hardware behavior.
+- Authored rigged character assets and full animation sets are not included; these remain production tasks.

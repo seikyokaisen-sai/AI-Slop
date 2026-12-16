@@ -1,0 +1,1033 @@
+[] THE ASHEN CROWN
+[] MASTER VISION, WORLD BIBLE & PRODUCTION ROADMAP
+[] A dark-fantasy open-world action RPG with the atmosphere of a remembered age.
+[] PURPOSE  This is the project's single, expansive north-star document: vision, story, world geography, art direction, mechanics, characters, creatures, UI, audio, technical standards, production priorities, future features and known gaps. It distinguishes what exists in the current source from what is only designed or proposed.
+[] Baseline reviewed: The Ashen Crown v80  |  Engine target: Godot 4.3  |  Renderer: Compatibility
+[] Living document • Version 1.0 • December 14, 2026
+[Heading1] How to read this document
+[] This document intentionally records both the established design and the work still required. A feature being described here does not mean it is already implemented. The project has grown through many iterative source milestones, and the next stage must close the gap between feature breadth and actual playable quality.
+[] Label
+[] Meaning
+[] IN SOURCE / PROTOTYPE
+[] There is code or content in the current project, but it may still need engine validation, balancing, art review or completion.
+[] PARTIAL
+[] A foundation exists; the full production feature is not complete.
+[] PLANNED
+[] Approved direction for the game, not yet implemented or not confirmed in the current build.
+[] PROPOSED
+[] A useful idea included in this master plan; retain only if it strengthens the game and fits scope.
+[] BLOCKER / QA REQUIRED
+[] Must be tested or fixed before the milestone can be considered complete.
+[Heading2] Document contents
+[ListBullet] 1. The vision and player promise
+[ListBullet] 2. Creative pillars and non-negotiable design rules
+[ListBullet] 3. Genre, audience, structure and experience
+[ListBullet] 4. Story bible, lore, themes and full 25-mission campaign
+[ListBullet] 5. Protagonist, companions, NPCs and factions
+[ListBullet] 6. World map, geography, eight regions and points of interest
+[ListBullet] 7. Dungeons, bosses, secrets and exploration
+[ListBullet] 8. Visual direction, graphics, models, animation and VFX
+[ListBullet] 9. Gameplay systems: movement, combat, magic, RPG, survival-light systems
+[ListBullet] 10. NPC simulation, wildlife, enemies and 50+ bestiary target
+[ListBullet] 11. UI/UX, menus, HUD, map, inventory and accessibility
+[ListBullet] 12. Audio, music, voice and atmosphere
+[ListBullet] 13. Technical architecture, performance and production pipeline
+[ListBullet] 14. Complete production roadmap and acceptance gates
+[ListBullet] 15. Known limitations, risk register and definition of done
+[ListBullet] 16. Master feature checklist and future idea bank
+[Heading1] 1. The vision and player promise
+[Heading2] 1.1 The vision
+[] The Ashen Crown is a third-person, open-world dark-fantasy action RPG about memory, identity, inherited guilt and the cost of preserving a broken kingdom. The player explores a large, interconnected island of villages, cities, wilderness, coastlines, highlands, ruins and buried places. Its world should feel lived in, weathered and quietly haunted—not like a checklist of disconnected combat arenas.
+[] The intended presentation is deliberately rooted in the visual language of early-2000s 3D games: strong silhouettes, readable environments, authored landmarks, tactile low-poly forms, expressive character animation, moody distance fog, memorable music and a camera that makes the world feel tangible. The goal is not photorealism. The goal is atmosphere, coherence, personality and a world players remember.
+[Heading2] 1.2 The player promise
+[ListBullet] Every region has a distinct identity, practical problem, story, sound and visual palette.
+[ListBullet] Exploration rewards curiosity through clues, shortcuts, hidden rooms, regional lore, useful items and emotional discoveries.
+[ListBullet] Combat is readable and satisfying, with swordplay and magic working together.
+[ListBullet] NPCs feel like people with occupations, routines, relationships, fears and memories—not static quest dispensers.
+[ListBullet] Bosses are characters and story events, not just oversized health bars.
+[ListBullet] The world changes when the player makes meaningful choices; consequences should be visible in dialogue, settlements, routes, records and relationships.
+[ListBullet] The main story has a clear beginning, escalation, emotional climax and multiple endings.
+[ListBullet] The game remains cohesive: models, buildings, foliage, UI, music, VFX and writing all belong to the same world.
+[Heading2] 1.3 What the game is—and is not
+[] It is
+[] It is not
+[] A compactly authored open world with a large-island ambition.
+[] An empty map inflated only to claim acreage.
+[] A stylized PS2-era-inspired 3D RPG with modern usability.
+[] A photorealistic AAA graphics project.
+[] A narrative about people harmed by a royal system.
+[] A generic good-versus-evil fantasy plot.
+[] A systemic but performance-conscious living world.
+[] A costly always-on simulation of every inhabitant.
+[] A sword-and-magic action RPG.
+[] A menu-driven MMO or loot treadmill.
+[] A world with secrets, routes and environmental storytelling.
+[] A world where every discovery is marked by a giant waypoint.
+[Heading2] 1.4 Scope and platform assumptions
+[] Current technical baseline is Godot 4.3, Compatibility renderer, desktop-first controls and a low-poly modular asset pipeline. Performance targets are conservative so the game can run on older or integrated graphics. Console/controller support is a planned production target, not a verified shipping feature.
+[Heading1] 2. Creative pillars and non-negotiable rules
+[Heading2] A world with memory
+[] Places carry evidence of what happened: worn paths, abandoned tools, repaired walls, erased names, memorials, flood marks, old bells and altered records.
+[Heading2] The human cost comes first
+[] The central conflict is not abstract magic. It is what happens to ordinary families when powerful people decide whose memories and lives are expendable.
+[Heading2] Retro atmosphere, deliberate craft
+[] Low-poly does not mean careless. Every silhouette, texture, animation, sound and interface element must be intentional.
+[Heading2] Readable action
+[] Player and enemy attacks need clear anticipation, impact, recovery and counterplay. VFX must not hide the combat.
+[Heading2] Regional identity
+[] Each biome must be distinguishable by landform, palette, architecture, wildlife, sound, local culture and story.
+[Heading2] Consequences over spectacle
+[] Choices should alter trust, access, dialogue, alliances, quest outcomes or the ending—not merely produce a line of text.
+[Heading2] Production honesty
+[] Concept art is not an in-game asset. A planned mission is not playable. A source patch is not a runtime-tested feature.
+[Heading2] 2.1 Cohesion checklist
+[ListBullet] ☐ Use one shared palette logic: warm amber for people, hearths and remembrance; cold blue-green for Heartfire damage and corrupted wards.
+[ListBullet] ☐ Use consistent proportions and material response across player, NPCs, enemies, buildings and props.
+[ListBullet] ☐ Keep architecture regionally distinct but built from a reusable modular kit.
+[ListBullet] ☐ Use a limited number of font families, icon weights, border styles and spacing scales.
+[ListBullet] ☐ Do not introduce a new visual effect, UI panel or material language without checking how it fits the whole game.
+[ListBullet] ☐ Preserve authored landmarks and route readability when expanding terrain.
+[ListBullet] ☐ Every major feature must have a narrative, gameplay or world-building reason.
+[Heading2] 2.2 Quality bar
+[] The minimum quality bar is a complete playable slice: spawn, move, explore, fight, interact, complete a quest, save, load and return to a stable world state without getting trapped or losing progress. Art must be inspected in the actual game camera and lighting—not judged only from a standalone render.
+[Heading1] 3. Game structure and player experience
+[] Category
+[] Direction
+[] Genre
+[] Third-person open-world dark-fantasy action RPG.
+[] Camera
+[] Over-the-shoulder / trailing third-person camera; adjustable distance and sensitivity.
+[] World structure
+[] One connected island with authored routes, regional boundaries, settlements, dungeons and optional detours.
+[] Progression
+[] Story, exploration, equipment, learned techniques, spell mastery, relationships and discoveries.
+[] Session rhythm
+[] Travel → notice clue or local problem → investigate / interact → encounter → consequence / reward → new route or understanding.
+[] Difficulty
+[] Readable challenge, fair telegraphs, optional difficulty and accessibility tuning.
+[] Narrative delivery
+[] Dialogue, quests, environmental clues, codex/Chronicle, short cinematic beats and boss aftermath.
+[] Save philosophy
+[] Reliable manual save plus checkpoint/autosave support; persistent world flags for discoveries and consequences.
+[Heading2] 3.1 Core gameplay loop
+[ListNumber] Leave a settlement or safe route and choose a destination from knowledge, a rumor, a landmark or a map clue.
+[ListNumber] Read the environment: terrain, sound, architecture, tracks, lights, weather, smoke, bells and NPC behavior.
+[ListNumber] Interact with people, inspect objects, gather resources, discover routes or enter a dungeon.
+[ListNumber] Resolve danger through swordplay, magic, stealth-like avoidance, environmental advantage or dialogue where appropriate.
+[ListNumber] Return with evidence, items or a decision; see the world react.
+[ListNumber] Record new knowledge in the Chronicle / codex and unlock a new lead, shortcut, ally, reward or story revelation.
+[Heading2] 3.2 World size and density
+[] The ambition is a landmass in the broad scale class of GTA: Vice City, but the island should be designed around density and memorable travel rather than raw square mileage. Roads, ridges, coastlines, rivers, sightlines, elevation and landmarks should make travel legible. Do not expand empty terrain faster than meaningful content can be produced.
+[Heading2] 3.3 Exploration pacing
+[ListBullet] Short and medium routes between settlements; longer wilderness journeys broken by camps, shrines, ruins and overlooks.
+[ListBullet] At least one strong visual landmark visible from each major route.
+[ListBullet] Optional discoveries close enough to invite detours without making navigation exhausting.
+[ListBullet] Use fog and terrain occlusion to reveal the world progressively.
+[ListBullet] Provide multiple ways to understand directions: signposts, NPC hints, map sketches, silhouettes and road design.
+[Heading1] 4. Story bible: the central wound
+[Heading2] 4.1 The Heartfire and the Crown
+[] The Heartfire sustains Eldervale's seasons and protective wards. The royal family secretly harvested memories to feed it. The Hollowborn are memories stripped of human context. The Crown did not merely take recollections: it severed names, relationships and the stories that made people whole. The Crown's crime was institutional and inherited; the story must resist reducing it to one evil individual.
+[] Core themes: grief, inherited guilt, sacrifice, trust, complicity, remembrance, consent and preserving people rather than institutions.
+[Heading2] 4.2 The central moral question
+[] Can a kingdom be saved without repeating the crime that kept it alive? The game should make the player understand why the Heartfire matters and why Vaelor fears its failure, while never pretending that sacrificing unwilling people is acceptable simply because it is effective.
+[Heading2] 4.3 Key lore rules
+[ListBullet] The Heartfire is powerful but not morally neutral; its maintenance has been built on coercion.
+[ListBullet] A memory is not a collectible commodity. It is connected to a person, a relationship and a lived context.
+[ListBullet] The Hollowborn should sometimes be recognizable as victims, not faceless monsters.
+[ListBullet] Restoration cannot always undo loss. Returning a name may help the living without reversing death or trauma.
+[ListBullet] Bloodline is evidence of responsibility, not a right to rule. Kael's Veyron heritage must not become a chosen-one shortcut.
+[ListBullet] The original pact and the true origin of the Heartfire are revealed gradually through people and places.
+[ListBullet] Vaelor must be understandable and persuasive, but his decision to impose sacrifice remains the central moral failure.
+[Heading2] 4.4 The campaign's five chapters
+[] Chapter
+[] Regions / focus
+[] Dramatic purpose
+[] I — Names in the Ash
+[] Valdris
+[] Introduce Kael, Mira, the mill breach, the memory economy and the Veyron clue.
+[] II — The Cost of Keeping
+[] Greyfen, Cinderwatch
+[] Show different harms: erased identities, unpaid labor, hidden industrial sacrifice.
+[] III — The Broken Reach
+[] Westreach, Sunmere
+[] Reveal maritime and agricultural consequences; introduce trade power and political choices.
+[] IV — The High Crown
+[] Southwatch, High Crown / Frostspine
+[] Reveal the old pact, the first breach, the royal transport and the Heartfire's outer ward.
+[] V — The Ashen Crown
+[] Heartfire / royal seat / Hollow Court
+[] Test relationships and convictions; confront Vaelor; choose the kingdom's future.
+[Heading2] 4.5 Full 25-mission campaign blueprint
+[] 1. The Things We Leave Behind — Kael follows Mira to the old mill, defeats the Hollowborn guarding the breach and discovers a memory seal showing a royal procession and names consumed by ash.
+[] 2. A Bell Without a Hand — Nessa's folklore and the dusk bell reveal a second underground tone, a sealed cellar and the Veyron reliquary with an heirloom blade.
+[] 3. The Uncounted — Recover three memory fragments near the well, eastern road and mill. Elowen restores their context and grants Elowen's Ward; the fragments preserve ordinary lives, including a child's laughter.
+[] 4. A Knight's Quiet — Aldric admits his role in sealing the first breach and gives Kael a route toward Greyfen; confession begins restitution but does not absolve him.
+[] 5. The Road That Remembers — A Hollowborn procession repeats a royal courier route. Kael finds his family's name in a burned dispatch.
+[] 6. The Drowned Ledger — Recover three archive pages from Greyfen's sluice, chapel stones and reedbed; restore erased family names to Lysa's ledger.
+[] 7. A Debt in Iron — Recover three missing mining tallies so Orin can pay the families of vanished workers; reforge the Oath-forged Edge.
+[] 8. Three Knocks Below — The Underfurnace answers an old work song; Kael learns laborers were used as living fuel and discovers a deeper furnace route.
+[] 9. The Fenwarden Oath — Choose whether to expose a local warden who traded names for protection or help them make restitution; consequences should affect trust and future help.
+[] 10. The Price of a Map — Mira steals a Crown survey showing that roads were laid over older memory wells; reveals the island's buried infrastructure.
+[] 11. Salt on the Witness — Captain Edrik asks Kael to investigate ships arriving with crews who remember no voyage.
+[] 12. Gullwatch's Last Signal — Defend the fort's beacon and discover the signal code was altered by a royal agent.
+[] 13. A Harvest of Empty Names — Mara's failing fields reveal that the Heartfire draws memory from soil and seed.
+[] 14. The Granary Below — Descend into a sealed storehouse where harvest records were rewritten to erase whole villages.
+[] 15. The Company Due — Negotiate with the Free Companies: secure an escort, expose their Crown contract or force them from the road.
+[] 16. The Sea Keeps Count — Old Tovin's bell identifies a drowned royal transport carrying a list of the first sacrifices.
+[] 17. The Star Dial — The observatory points beneath the mountain; Elowen deciphers the original pact.
+[] 18. The White Pass — Cross Frostspine in a storm while Vaelor's riders hunt the same reliquary.
+[] 19. The First Breach — Aldric faces survivors of his old company and must testify to what he did.
+[] 20. A Kingdom of Borrowed Lives — Kael enters the Heartfire's outer ward and sees the memories sustaining the Crown's capital.
+[] 21. Mira's Bargain — Mira's brother is taken as leverage; her trust in Kael is tested by a choice with no clean outcome.
+[] 22. The Names We Carry — Gather witnesses from every region; previous choices determine who attends the final council.
+[] 23. The Hollow Court — Confront Hollowborn who retain fragments of former selves and can be released rather than simply slain.
+[] 24. The Last Kingmaker — Vaelor offers Kael the throne and a controlled sacrifice to keep the Heartfire alive.
+[] 25. The Ashen Crown — Choose a voluntary shared pact, extinguish the Heartfire and accept changed seasons, or bind it to the Crown and repeat the crime. The ending reflects restored names, faction trust and the people Kael protected.
+[Heading2] 4.6 Story and quest design standards
+[ListBullet] Side quests reveal the human consequences of the Heartfire, not only provide equipment.
+[ListBullet] Main missions alternate investigation, traversal, social choice, combat and aftermath; avoid long chains of identical arenas.
+[ListBullet] Clues are foreshadowed through dialogue, props, landmarks, weather, records and repeated motifs.
+[ListBullet] Quest markers support navigation but are never the only source of direction.
+[ListBullet] Consequences persist through flags, changed dialogue, access, local routines, prices, faction trust and final-council attendance.
+[ListBullet] Every boss defeat changes the player's understanding of the world or advances the central mystery.
+[ListBullet] Use silence and aftermath after emotionally heavy scenes; do not over-explain every reveal.
+[Heading1] 5. Characters, companions, NPCs and factions
+[Heading2] 5.1 Core cast
+[] Character
+[] Identity / motivation
+[] Arc and production needs
+[] Kael Veyron
+[] Former royal courier; youthful, slender, pale, cool blue eyes, layered silver-white hair; dark tailored coat, silver trim, restrained leather protection, moonstone clasp and burgundy scarf.
+[] Moves from obedience to witness and responsibility. Must remain a distinctive protagonist, not a bulky generic knight. Needs full hero model, expressive face, weapon sets and bespoke animation.
+[] Mira
+[] Thief and informant protecting her younger brother; knows routes and distrusts official histories.
+[] Begins transactional and guarded; learns to risk herself for people beyond her immediate circle. Planned companion, stealth/traversal utility and trust arc.
+[] Sir Aldric
+[] Retired knight who helped seal the first breach.
+[] Confession is not absolution. Must face survivors, testimony and restitution.
+[] Prince Vaelor
+[] Antagonist who believes sacrifice can save the kingdom; royal mantle, diadem and visible Heartfire shard.
+[] Persuasive, fearful and morally compromised. Planned dialogue scenes, boss phases, final offer and ending dependencies.
+[] Sister Elowen
+[] Healer who understands the old pact and believes remembrance can restore what was severed.
+[] Learns restoration requires consent and cannot reverse every loss. Supports lore, healing and optional memory quests.
+[] Tomas
+[] Watchful villager who recognizes the Hollowborn's lost humanity.
+[] Humanizes enemies and gives a civilian point of view.
+[] Bram
+[] Village repairer who remembers physical details when names have been erased.
+[] Practical witness; his observations foreshadow the buried reliquary.
+[] Nessa
+[] Keeper of village folklore; grandmother's bell story points toward the buried secret.
+[] Connects oral history, ritual and hidden discovery.
+[Heading2] 5.2 Regional supporting cast
+[] Region
+[] NPCs
+[] Story purpose
+[] Greyfen
+[] Lysa, Old Fen, Pella
+[] Preserving names, family archives, grief and the Drowned Ledger.
+[] Cinderwatch
+[] Orin, Hesta, Dain
+[] Unpaid wages, labor, quarry mysteries and the Underfurnace.
+[] Westreach
+[] Captain Edrik, Old Tovin (later sea thread)
+[] Missing voyages, signal codes, drowned transport and maritime memory.
+[] Sunmere
+[] Mara
+[] Failing crops, seed memory and the Granary Below.
+[] Other regions
+[] Regional wardens, scholars, hunters, guards, merchants and survivors (planned)
+[] Give each place local voices, factions, practical problems and consequences.
+[Heading2] 5.3 Companion system — planned
+[ListBullet] Recruitment should be story-earned, not a generic party menu.
+[ListBullet] Companions have trust, personal quests, preferred tactics and reactions to player choices.
+[ListBullet] Companion roles: Mira (scout / routes / opportunistic support), Elowen (ward / restoration / lore), Aldric (defense / tactical knowledge) as candidate roles, subject to narrative availability.
+[ListBullet] Companions should comment on specific discoveries and regional events without repeating lines constantly.
+[ListBullet] Allow companions to disagree; the player can hear their reasoning without turning every disagreement into a morality meter.
+[ListBullet] Companion survival, departure or final-council attendance must follow authored story logic.
+[Heading2] 5.4 NPC daily life and social simulation
+[ListBullet] Schedules: wake, breakfast, work, errands, social time, supper, sleep; schedules vary by role and region.
+[ListBullet] Occupations: blacksmith, farmer, herbalist, fisher, miner, tracker, priest, guard, archivist, innkeeper, trader, courier, laborer and child/civilian.
+[ListBullet] Anchors: home, bed, work station, market stall, shrine, guard post, public square and route waypoint.
+[ListBullet] States: routine, attentive, wary, watchful, terrified, injured, celebrating, grieving and suspicious.
+[ListBullet] Reactions: player proximity, drawn weapon, hostile nearby, weather, time, quest state, local danger and remembered decisions.
+[ListBullet] Ambient actions: talk gestures, greet, sit, sleep, pray, gather, smith, work, carry, inspect, mourn and shelter from weather.
+[ListBullet] Social links: household, employer, faction, friendship, rivalry, debt and local reputation.
+[ListBullet] Lightweight simulation: decisions on throttled updates, bounded local movement and persistence only where meaningful; do not simulate every distant NPC every frame.
+[Heading2] 5.5 Factions and reputation — planned
+[ListBullet] Royal remnants / Crown loyalists: preserve order and protect the old system.
+[ListBullet] Free Companies: mercenary trade network with divided loyalties.
+[ListBullet] Regional wardens: local protectors whose actions vary from honorable to compromised.
+[ListBullet] Memory keepers / healers / archivists: protect names and testimony.
+[ListBullet] Survivor communities: people who want practical safety, restitution or the truth.
+[ListBullet] Reputation should be regional and action-based; avoid one universal good/evil meter.
+[Heading1] 6. World map and geography
+[Heading2] 6.1 Island-wide composition
+[] The island is intended as one connected landmass with a lobed radial coastline and a sampled elevation field. Valdris, Greyfen and Cinderwatch are comparatively level settlement cores. Elevation rises into the northern Blackpine ridge and eastern quarry escarpment; Greyfen occupies a lower wet basin; southern uplands roll toward the coast. Roads follow authored points and sample terrain height.
+[] Three authored traversal routes already exist in source: Ashenspire Switchback, Drowned Causeway and Sunmere High Path. Each is intended to end at a distinct overlook / waypoint and carry a Chronicle or codex discovery.
+[Heading2] 6.2 The eight major regions
+[Heading2] Valdris
+[] Central ash-country uplands; starting settlement; soot brown, cold slate, faded moss, ash grey and warm amber windows. Gentle grassy rises, outcrops and distant ridges. The old mill is a breach site; the village is already affected by forgotten names and repeated sounds. Key places: village square, well, old mill, eastern road, old bell, Veyron reliquary, noticeboard, chapel / healer spaces and nearby farms. Signature stories: The Things We Leave Behind, The Uncounted, The Buried Chime.
+[Heading2] Greyfen
+[] West of Valdris along the trade road (approx. x=-82). Drowned lowlands, peat hummocks, shallow pools, reed beds and raised timber walks. Palette: peat brown, wet green, fog grey, muted lantern amber. Key places: peat village, sluice, sunken chapel, reedbed, archive/ledger board, ferry chain, peat stacks, hospice memorial. Signature quest: The Drowned Ledger. Guardian: Bell-Mire Bride.
+[Heading2] Cinderwatch
+[] East of Valdris (approx. x=82). Quarry escarpment, terraced rock shelves, exposed ridge peaks, rusted machinery and cold smelter. Palette: charcoal, rust, iron, ember orange and ash. Key places: quarry, abandoned lift, smelter ash channel, work ledger, miners' housing, ore tram, shift bell and hidden Underfurnace. Signature quest: A Debt in Iron. Guardian: Kiln Warden.
+[Heading2] Westreach
+[] Coastal / western maritime region. Ship-rib markers, tide pools, sea cliffs, wreckers' coves, signal fort and weathered harbors. Palette: salt grey, deep sea blue, driftwood brown and storm green. Key places: Gullwatch beacon, wreckers' cove, docks, ship graveyard and drowned transport clues. Story: ships arrive with crews who remember no voyage. Guardian: Drowned Admiral.
+[Heading2] Sunmere
+[] Southern agricultural uplands and fields. Harvest racks, irrigation works, field stones, granary stores and high paths. Palette: dry gold, faded green, sun-baked earth and warm dusk light. Key places: irrigation works, harvest fields, roadside shelter, granary and farmstead network. Story: failing crops and erased villages. Guardian: Harvest King.
+[Heading2] High Crown
+[] High northern / central mountain approaches and observatory territory. Frost-worn standing stones, exposed passes, star markers, high ridgelines and cold wind. Palette: slate blue, pale stone, snow white, muted violet and cold starlight. Key places: observatory, Star Dial, high pass and old royal ward sites. Campaign route includes Frostspine / White Pass. Guardian: Pale Astronomer.
+[Heading2] Southwatch
+[] Southern coast / salt country. Salt pans, fish frames, signal poles, rope coils and wind-scoured shore. Palette: bone white, pale salt, faded blue, rope tan and dark rock. Key places: salt works, fishing racks, coastal watch, Old Tovin's bell clue and drowned royal transport route. Guardian: Saltbound Colossus.
+[Heading2] Blackpine
+[] Northern forest and ridge wilderness. Dense dark conifers, fallen trunks, hunter lean-tos, charcoal kilns and root-choked ruins. Palette: deep pine, moss, bark, fog teal and sparse amber. Key places: charcoal kiln, hunter shelter, old woodland shrines, root paths and ancient forest boundary. Guardian: Root-Eater.
+[Heading2] 6.3 Region identity matrix
+[] Region
+[] Landform
+[] Architecture / props
+[] Ambient identity
+[] Valdris
+[] Rolling ash uplands
+[] Timber/plaster homes, old mill, bell, wells
+[] Wind, roof creak, chain, warm village hush
+[] Greyfen
+[] Wet peat basin
+[] Raised timber walks, sluice, chapel, reed frames
+[] Water, insects, wind in reeds, hollow bell
+[] Cinderwatch
+[] Quarry terraces
+[] Dark stone, iron braces, lift, smelter, slag
+[] Low industrial rumble, metal knocks, grit
+[] Westreach
+[] Cliffs, coves, harbors
+[] Beacon, docks, ship ribs, rope, wreckage
+[] Surf, gulls, rigging, storm wind
+[] Sunmere
+[] Fields, terraces, dry uplands
+[] Granary, racks, irrigation, farm walls
+[] Grass, insects, wind, distant work song
+[] High Crown
+[] High ridges, pass, observatory
+[] Standing stones, star markers, observatory
+[] Thin wind, stone resonance, sparse score
+[] Southwatch
+[] Salt flats, coast
+[] Salt pans, fish frames, watch posts
+[] Sea wind, rope, shallow surf, bells
+[] Blackpine
+[] Conifer forest, ridge
+[] Hunter lean-to, charcoal kiln, root ruins
+[] Needles, branches, distant animal calls
+[Heading2] 6.4 Map hierarchy and navigation
+[ListBullet] World map: stylized parchment / ink map with coast, ridgelines, roads, settlements, discovered landmarks and fogged unknown areas.
+[ListBullet] Regional map: closer view with trails, named points of interest, quest clues and player marker; avoid clutter.
+[ListBullet] Compass: compact cardinal bearing and a restrained objective hint, not a giant permanent UI block.
+[ListBullet] Discovery: reveal map details by visiting overlooks, talking to locals, reading maps or finding survey documents.
+[ListBullet] Landmarks: each major settlement and dungeon needs a distinct silhouette visible at approach distance.
+[ListBullet] Road hierarchy: main trade roads, secondary tracks, footpaths, dungeon trails and dangerous off-road routes.
+[ListBullet] Traversal: bridges, switchbacks, stepping stones, causeways, lifts, ladders, shallow fords and climbable routes only where they are clearly communicated.
+[Heading2] 6.5 Environmental storytelling details
+[ListBullet] Abandoned tools should imply a task interrupted, not be random clutter.
+[ListBullet] Doorways, windows, chimneys and rooflines should communicate building function.
+[ListBullet] Use memorials, erased inscriptions, missing names and repaired objects as recurring visual motifs.
+[ListBullet] Place lights to guide players naturally at night without turning every route into a glowing runway.
+[ListBullet] Let fog hide far edges and reveal silhouettes as the player climbs or approaches.
+[ListBullet] Use tracks, broken branches, disturbed mud, feathers, ash trails and dropped belongings to foreshadow creatures and events.
+[Heading1] 7. Dungeons, landmarks, secrets and bosses
+[Heading2] 7.1 Dungeon design rules
+[ListBullet] Every dungeon must have a clear regional reason to exist and connect to the Heartfire / Crown history.
+[ListBullet] Use multi-room layouts with readable loops, shortcuts, vertical changes and optional side chambers.
+[ListBullet] Give each dungeon a unique material / lighting signature and one memorable traversal mechanic.
+[ListBullet] Teach a mechanic safely before combining it with combat or a boss.
+[ListBullet] Include a rest / checkpoint decision before long boss approaches.
+[ListBullet] Provide lore through environmental details, not only exposition logs.
+[ListBullet] Reward exploration with equipment, spell knowledge, crafting recipes, Chronicle entries or story evidence.
+[Heading2] 7.2 Known content foundation
+[ListBullet] Seven regional multi-room dungeons are documented in the current project history; exact room-by-room production and playability must be audited in engine.
+[ListBullet] Eight optional Echo Shrines, one in each major region, form a connected mystery about the Crown's history.
+[ListBullet] Three authored traversal routes: Ashenspire Switchback, Drowned Causeway and Sunmere High Path.
+[ListBullet] Regional micro-locations include wreckers' cove, irrigation works, pilgrim shelter / cairn trail, salt pans / fish frames, charcoal kiln / hunter lean-to, ferry chain / peat stacks, ore tram / shift bell and roadside hospice memorial.
+[ListBullet] First walk-in regional interior slice exists for selected Greyfen / Cinderwatch houses; Valdris buildings and all settlement buildings are not yet fully converted.
+[Heading2] 7.3 Bosses and guardians
+[] Guardian
+[] Region
+[] Visual identity
+[] Encounter design direction
+[] Bell-Mire Bride
+[] Greyfen
+[] Burial veil, hanging bell, chains
+[] Sound-location mechanic, waterlogged arena, bell resonance attacks and memory echoes.
+[] Kiln Warden
+[] Cinderwatch
+[] Furnace chest, ember core, chimney vents
+[] Heat cycles, vent telegraphs, slag hazards and stagger windows.
+[] Root-Eater
+[] Blackpine
+[] Branching antlers, root tendrils
+[] Root eruptions, arena roots, line-of-sight and environmental clearing.
+[] Pale Astronomer
+[] High Crown
+[] Floating halo, star markers
+[] Orbiting marks, star-aligned safe zones, timed pattern reading.
+[] Drowned Admiral
+[] Westreach
+[] Broad sea-coat, captain's hat
+[] Tide phases, ship debris, signal / cannon-like supernatural pressure without opaque attacks.
+[] Harvest King
+[] Sunmere
+[] Crown and branching harvest horns
+[] Field lines, seed / root hazards, harvest cycle and summoned crop husks.
+[] Saltbound Colossus
+[] Southwatch
+[] Salt-crystal shoulders, mask
+[] Heavy telegraphs, crystal growth, breakable armor and salt-wind visibility.
+[] Prince Vaelor
+[] Final campaign
+[] Dark royal mantle, diadem, Heartfire shard
+[] Multi-phase duel with moral dialogue, memory echoes and ending-state branches.
+[Heading2] 7.4 Boss encounter requirements
+[ListBullet] Readable anticipation for every high-damage move; telegraph shape and sound must match the attack.
+[ListBullet] Distinct light / heavy / area / gap-closing / defensive / recovery actions.
+[ListBullet] Phase transitions should change arena behavior or tactical priorities, not only damage and speed.
+[ListBullet] Poise, stagger resistance and vulnerability windows must be consistent and learnable.
+[ListBullet] Bosses react to magic, guard, dodge, weapon type and player positioning.
+[ListBullet] Death and aftermath animation must not be overwritten by locomotion or idle.
+[ListBullet] Victory produces a story beat, world change, Chronicle update or meaningful reward.
+[Heading2] 7.5 Secret and discovery types
+[ListBullet] Time-of-day secrets (e.g., the dusk bell / late-night Underfurnace clue).
+[ListBullet] Environmental sequence puzzles: bells, lights, pressure plates, star dials, water gates and signal codes.
+[ListBullet] Hidden reliquaries and family histories.
+[ListBullet] Optional Echo Shrine chain.
+[ListBullet] Unmarked caves, flooded rooms, rooftop access, lift shafts and cliff paths.
+[ListBullet] NPC rumors that only make sense after another regional discovery.
+[ListBullet] Alternate quest outcomes revealed through records, witnesses or changed routines.
+[Heading1] 8. Graphics, art direction and asset production
+[Heading2] 8.1 Overall graphics target
+[] The game should evoke a polished early-2000s console action RPG: strong readable geometry, controlled texture resolution, hand-authored surface character, warm/cold lighting contrast, atmospheric fog, memorable architecture and expressive animation. The intended benchmark is a cohesive PS2-era presentation in the broad spirit of GTA: San Andreas-era world readability, adapted to dark fantasy—not an attempt to reproduce another game's assets or exact visual style.
+[Heading2] 8.2 Geometry and modeling rules
+[ListBullet] Prefer authored low-poly silhouettes over repeated generic cubes and cylinders.
+[ListBullet] Use deliberate proportions: head, torso, limbs, hands, feet and clothing layers must read from gameplay distance.
+[ListBullet] Buildings should be modular but not visibly copy-pasted; vary roofline, footprint, façade, timber layout and prop dressing.
+[ListBullet] Give hero assets a clear silhouette and 2–3 signature details; do not add detail that disappears at camera distance.
+[ListBullet] Use bevels and silhouette breaks on important edges; avoid paper-thin geometry and floating decorations.
+[ListBullet] Keep collision meshes simple and stable; visual mesh detail should not create snagging or invisible walls.
+[ListBullet] Create LODs for large structures, trees, props and creatures.
+[Heading2] 8.3 Materials and textures
+[ListBullet] Common tileable material atlases: stone, ash brick, moss stone, salt stone, timber, iron, earth, plaster, cloth and leather.
+[ListBullet] Use 256–512 px tiling textures for common surfaces; reserve 1K maps for hero faces, emblems and close-up signature props where justified.
+[ListBullet] Pair normal maps only when they materially improve readability; do not use texture noise as a substitute for form.
+[ListBullet] Use a restrained palette per region; avoid one universal green grass / grey rock texture everywhere.
+[ListBullet] Use vertex color or material variants to add weathering, dampness, soot, rust, salt, snow and ash.
+[ListBullet] Ensure texture scale is consistent: stone blocks, timber beams and paving should feel physically plausible.
+[ListBullet] Keep roughness / metallic response coherent; iron should not look like plastic and cloth should not look like polished stone.
+[Heading2] 8.4 Lighting, fog and atmosphere
+[ListBullet] Use distance haze to conceal world edges and create layered depth; adjust haze by region and weather.
+[ListBullet] Use warm local light for inhabited spaces, windows, lanterns, hearths and remembered places.
+[ListBullet] Use cold blue-green light for Heartfire damage, corrupted wards, Hollowborn and memory phenomena.
+[ListBullet] Keep post-processing restrained for Compatibility renderer; avoid heavy volumetric fog and expensive real-time global illumination.
+[ListBullet] Use clear time-of-day lighting: dawn, day, dusk and night with readable silhouettes.
+[ListBullet] Weather should affect ambience, visibility and selected NPC routines without making navigation unfair.
+[ListBullet] Particles are accents: ash, rain, mist, leaves, embers and dust must be budgeted and not obscure combat.
+[Heading2] 8.5 Kael: hero model requirements
+[ListBullet] Distinctive youthful, slender, androgynous face; pale skin; cool blue eyes.
+[ListBullet] Layered silver-white hair with readable fringe, long side locks and rear fall; silhouette must be recognizable from behind.
+[ListBullet] Dark tailored coat with narrow silver trim, restrained leather protection, moonstone clasp and burgundy scarf.
+[ListBullet] Clothing layers should have thickness, seams, folds and readable separation; avoid one flat torso block.
+[ListBullet] Hands and weapon grip align precisely; sword should attach to the hand pivot / hand bone, not float near the wrist.
+[ListBullet] Face should have intentional planes, eyes, brows, nose and mouth; avoid blank mask-like appearance.
+[ListBullet] Hero rig should support idle, walk, run, stop, turn, jump, land, fall, light combo, heavy attack, guard, parry, dodge, cast, hit, stagger, death, interact, climb and mount if mount remains in scope.
+[ListBullet] Future upgrade: imported skin-weighted GLB hero model with facial rig / blendshapes only if it fits the retro art target and pipeline.
+[Heading2] 8.6 NPC and creature visual requirements
+[ListBullet] NPC variation: age, height, body shape, face, hair, clothing, region, occupation, faction and social class.
+[ListBullet] Do not reuse identical base bodies and simply recolor every resident; vary silhouette and layered garments.
+[ListBullet] Occupation props must attach to hands correctly: hoe, staff, book, fishing rod, hammer, pick, bow, herb bundle and scroll.
+[ListBullet] Creature families need separate body plans: humanoid, quadruped, avian, aquatic, crawler, burrower, spectral and giant boss.
+[ListBullet] Each species needs a signature silhouette, material set, scale, locomotion, attack pattern, hit reaction, death and loot identity.
+[ListBullet] Bosses must look unique from ordinary mobs, even when viewed in fog or at distance.
+[Heading2] 8.7 Animation production bible
+[] Actor family
+[] Required clips / states
+[] Kael
+[] Idle variations, breathing, look, walk, run, sprint, start/stop, turn, jump, fall, land, climb, mount, light combo chain, heavy attack, guard, parry, dodge directions, cast per spell, hit, stagger, knockdown, get-up, death, interact, talk, sit, sleep.
+[] Humanoid NPC
+[] Idle, walk, run, greet, talk, listen, work by occupation, gather, smith, pray, sit, stand, sleep, flee, fear, injured idle, celebrate, hit, stagger, death.
+[] Quadruped
+[] Idle, sniff, graze, walk, trot, run, turn, alert, flee, bite, claw, rear, hit, stagger, death.
+[] Avian
+[] Perch, hop, walk, takeoff, glide, flap, land, peck, flee, hit, death.
+[] Aquatic
+[] Swim idle, swim travel, turn, surface, dive, lunge, bite, hit, death / sink.
+[] Crawler / burrower
+[] Crawl, cling, emerge, burrow, surface attack, scuttle, recoil, death.
+[] Boss
+[] Idle signature, alert, telegraph, light/heavy/area attack, phase transition, stagger, recovery, enraged, death, victory / aftermath.
+[Heading2] 8.8 VFX and visual feedback
+[ListBullet] Magic: projectile trail, cast tell, impact burst, status effect and environmental response.
+[ListBullet] Combat: contact sparks, short hit flash, directional damage cue, guard/parry ring, stagger effect and restrained camera shake.
+[ListBullet] Memory: ash motes, translucent echoes, fragmented text / name glyphs, soft light pulses and audio-linked resonance.
+[ListBullet] Weather: rain streaks, puddle ripples, wind-blown foliage, snow / ash accumulation cues where feasible.
+[ListBullet] Interactables: subtle highlight / prompt only when the player is in range; avoid constant glowing outlines.
+[Heading2] 8.9 Visual quality gate
+[] HARD RULE  A model or map is not accepted because it exists in code. It must be viewed in the actual game camera, under the intended lighting, at gameplay distance, beside other assets, and during animation. The v73 feedback specifically means map and model quality must be re-reviewed rather than assumed acceptable.
+[Heading1] 9. Gameplay systems and mechanics
+[Heading2] 9.1 Movement and traversal
+[ListBullet] Responsive directional movement with acceleration, deceleration and grounded state checks.
+[ListBullet] Camera-relative WASD movement, mouse look, sprint, jump, landing and dodge.
+[ListBullet] Reliable slopes, stairs, ledges, bridges, ramps and collision transitions.
+[ListBullet] Fall recovery and spawn safety are essential protections, not substitutes for correct terrain.
+[ListBullet] Camera collision and wall avoidance; avoid clipping into walls or snapping through roofs.
+[ListBullet] Optional traversal: ladders, lifts, climb points, narrow ledges, shallow water and mounted travel if it proves valuable.
+[ListBullet] Footstep sounds and dust / splash effects should respond to surface material and speed.
+[Heading2] 9.2 Combat
+[] Combat is a tactical spellblade loop. The sword is the main physical language; magic creates tactical openings, defense and recovery. Timing, spacing, telegraphs and animation clarity matter more than raw effect volume.
+[] Input / mechanic
+[] Current documented foundation
+[] Production target
+[] Light attack
+[] Mouse 1; three-step combo with stamina cost and follow-up window.
+[] Weapon-specific chains, buffered input, hit-stop, recovery and varied enemy reactions.
+[] Heavy attack
+[] F; slower, higher stamina, damage and knockback.
+[] Charge / release options, guard break and armor interaction.
+[] Guard
+[] Hold R; slows movement, drains stamina, reduces frontal damage.
+[] Directional guard, guard break, perfect guard feedback and stamina tuning.
+[] Perfect parry
+[] R shortly before frontal hit; 0.22-second window, negates hit, staggers attacker, restores stamina.
+[] Difficulty/accessibility timing options, distinct enemy responses and consistent sound cue.
+[] Dodge
+[] Q; directional evade and brief invulnerability.
+[] Directional animation set, stamina tuning, collision safety and cancel windows.
+[] Lock-on
+[] Targeting / reticle foundation exists.
+[] Target switching, boss framing, camera obstruction handling and controller support.
+[] Weapon
+[] Sword / heirloom and reforged edge story hooks.
+[] One-handed, two-handed, dual-wield, staff, bow and optional mounted movesets.
+[Heading2] 9.3 Magic: Aether / Heartfire
+[] Magic is a tactical companion to swordplay, not a replacement. Techniques should be learned through story, people and places rather than a generic spell vendor in every settlement.
+[] Attunement
+[] Prototype foundation
+[] Future design direction
+[] Heartfire Bolt
+[] 16 Aether, 0.9 s cooldown, ranged projectile, prototype damage 2.
+[] Improve projectile collision, charge / aim options, elemental interactions and enemy reactions.
+[] Winterbind
+[] 12 Aether, 1.15 s cooldown, prototype damage 1, slows target for 3.5 s.
+[] Interrupt select wind-ups, freeze / brittle interactions, terrain control and resistances.
+[] Heartward
+[] 18 Aether, 2.0 s cooldown, restores up to 28 vitality with brief golden aura.
+[] Later ward / protection branch, ally support and restorative story choices.
+[ListBullet] Aether resource, regeneration, vials, cooldowns and selected spell persistence.
+[ListBullet] Spell-specific casting animations, hand VFX, impact VFX, sound and environmental response.
+[ListBullet] Possible later attunements: memory echo / reveal, ward barrier, ashstep mobility, binding roots or resonance pulse—only if they reinforce lore and combat roles.
+[ListBullet] Skill branches should offer meaningful playstyle choices, not simple percentage inflation.
+[ListBullet] Enemy resistances and elemental reactions require readable rules and counterplay.
+[ListBullet] Balance all values through playtesting; current numbers are prototype values, not final tuning.
+[Heading2] 9.4 RPG progression and equipment
+[ListBullet] Attributes: vitality / health, stamina, Aether, strength / weapon force, poise / defense and attunement control (exact names and formulas to be finalized).
+[ListBullet] Skills: sword mastery, guard / parry, mobility, Heartfire control, restoration and exploration utility.
+[ListBullet] Equipment slots: main hand, off-hand / focus if supported, head, chest, hands, legs, accessory / charm.
+[ListBullet] Weapon identity: speed, reach, stamina cost, poise damage, combo pattern and magic compatibility.
+[ListBullet] Armor identity: weight, protection, poise, elemental resistance and movement trade-off.
+[ListBullet] Relics and charms should tell a story and offer one clear mechanical identity.
+[ListBullet] Loot must be authored to encounter, region and story; avoid endless random stat drops.
+[ListBullet] Currency: crowns; economy should be useful but not grind-dependent.
+[Heading2] 9.5 Crafting, gathering and economy — planned
+[ListBullet] Gathering: herbs, ore, timber, salvage, salt, fish, hides and memory remnants where narratively appropriate.
+[ListBullet] Crafting stations: forge, alchemy / apothecary bench, worktable and shrine / attunement site.
+[ListBullet] Recipes unlock through NPC trust, exploration, books, recovered ledgers and dungeon discoveries.
+[ListBullet] Merchants sell regionally plausible supplies and equipment; stock reflects local economy and quest state.
+[ListBullet] Repair and upgrade should be clear and low-friction; avoid durability systems that punish exploration unless they add real decisions.
+[ListBullet] Cooking / provisions may provide temporary preparation bonuses but should remain optional and lightweight.
+[ListBullet] Regional trade and supply shortages can be shown through dialogue and shop inventory rather than complex simulation.
+[Heading2] 9.6 Quest, Chronicle and codex systems
+[ListBullet] Quest log separates main story, regional arcs, side stories, companion quests and optional discoveries.
+[ListBullet] Each quest records objective, clue, known location, current status and consequences.
+[ListBullet] Chronicle preserves major story events and discoveries in an authored voice.
+[ListBullet] Codex contains regions, creatures, factions, spells, materials and lore.
+[ListBullet] Discovery records persist; duplicate rewards and collection exploits are prevented.
+[ListBullet] Quest guidance supports clue-based play and optional waypoint assistance.
+[Heading2] 9.7 Inventory, loot and item categories
+[ListBullet] Weapons, armor, accessories, consumables, quest items, crafting materials, documents, keys, relics and collectibles.
+[ListBullet] Readable item icons and silhouettes; consistent rarity language without excessive rainbow tiers.
+[ListBullet] Item descriptions should explain both function and a hint of provenance / world history.
+[ListBullet] Stacking, sorting, filtering, compare, equip, quick-use and confirmation rules.
+[ListBullet] Quest items should not be sellable or discardable if they can break progression.
+[Heading2] 9.8 Stealth, social and environmental interaction — planned
+[ListBullet] Optional quiet approach: crouch / concealment only if level design supports it.
+[ListBullet] Distraction through sound, thrown objects or environmental mechanisms where authored.
+[ListBullet] Dialogue choices can persuade, bargain, expose evidence, withhold information or show compassion.
+[ListBullet] Environmental interactions: bells, levers, lifts, gates, ropes, water controls, signal fires, doors, beds, chairs, crafting stations and readable notes.
+[ListBullet] Not every enemy encounter should require combat; some Hollowborn should be released, avoided or understood.
+[Heading1] 10. Creatures, wildlife and the 50+ enemy target
+[Heading2] 10.1 Current documented roster
+[] Actor
+[] Identity
+[] Current documented status
+[] Hollowborn
+[] Torn shroud, exposed rib plates, cold eyes; opening story threat.
+[] Existing archetype / prototype; requires visual and AI audit.
+[] Ashbound Stalker
+[] Long claws and dorsal spines; aggressive roaming threat.
+[] Existing archetype / prototype; needs distinct movement and attack.
+[] Wailer
+[] Hanging veil and warning bell; eerie regional threat.
+[] Existing archetype / prototype; needs unique sound / behavior.
+[] Seal Sentinel
+[] Heavy ward shield and glowing seal rune; dungeon gate guardian.
+[] Existing archetype / prototype; needs defensive encounter tuning.
+[Heading2] 10.2 Seven regional guardians
+[] The seven guardians are documented as low-poly silhouette concepts and should become fully authored boss encounters. Their existence in a register does not prove their full phases, arenas, animations or story integration are complete.
+[ListBullet] Bell-Mire Bride — Greyfen.
+[ListBullet] Kiln Warden — Cinderwatch.
+[ListBullet] Root-Eater — Blackpine.
+[ListBullet] Pale Astronomer — High Crown.
+[ListBullet] Drowned Admiral — Westreach.
+[ListBullet] Harvest King — Sunmere.
+[ListBullet] Saltbound Colossus — Southwatch.
+[Heading2] 10.3 Proposed bestiary expansion: 50+ distinct hostile types
+[] This is a production target and design roster, not a claim that 50 enemies are already in the build. Variants count as distinct only when they have a meaningful silhouette, behavior, attack pattern, encounter role and loot identity—not merely a color swap.
+[Heading3] Hollowborn
+[] Hollowborn Drifter; Name-Torn; Ash Pilgrim; Memory Husk; Shroud Keeper; Griefbound; Hollow Procession Herald.
+[Heading3] Stalkers / hunters
+[] Ashbound Stalker; Ridge Stalker; Carrion Hound; Blackpine Prowler; Thornback; Cliff Leaper; Pack Alpha.
+[Heading3] Spectral / sound
+[] Wailer; Bell Wraith; Echo Mourner; Lantern Lure; Choir Remnant; Name Thief; Veil Dancer.
+[Heading3] Constructs / wardens
+[] Seal Sentinel; Broken Seal Sentinel; Ward Archer; Rune Bulwark; Ash Golem; Reliquary Keeper; Gatebound Knight.
+[Heading3] Quadrupeds / wildlife threats
+[] Feral Boar; Mire Wolf; Frost Lynx; Saltback Ram; Marsh Croc; Root Hart; Blight Bear.
+[Heading3] Avian / aerial
+[] Ash Crow Swarm; Mire Harrier; Cliff Raptor; Lantern Moth Swarm; Storm Roc (elite).
+[Heading3] Aquatic / coastal
+[] Drowned Deckhand; Brine Ghoul; Reef Stalker; Tide Wraith; Wreck Siren.
+[Heading3] Burrowers / crawlers
+[] Root Burrower; Quarry Skitter; Mire Leech; Ash Crawler; Tunnel Maw; Glassback Scorpion.
+[Heading3] Regional elites / cultists
+[] Crown Reclaimer; Memory Scribe; Royal Pursuer; Fenwarden Enforcer; Free Company Breaker; Furnace Acolyte; Starbound Seer.
+[Heading3] Bosses / unique encounters
+[] Seven regional guardians; Underfurnace Heart; Hollow Court champions; Prince Vaelor.
+[Heading2] 10.4 Creature behavior taxonomy
+[] Family
+[] Behavior and motion requirements
+[] Humanoid
+[] Patrol, investigate, alert, flank, block, retreat, attack chain, stagger, flee, call help, interact with props.
+[] Quadruped
+[] Graze / sniff, patrol, pack awareness, chase, circle, bite / claw, rear, retreat, flee.
+[] Avian
+[] Perch, watch, takeoff, circle, dive, peck, flee and land.
+[] Aquatic
+[] Swim, surface, dive, patrol, lunge, bite, retreat to water.
+[] Crawler
+[] Cling, scuttle, ambush, ceiling / wall transition where supported, recoil and retreat.
+[] Burrower
+[] Listen, burrow, relocate, emerge telegraph, attack and retreat underground.
+[] Spectral
+[] Phase, appear, disorient, echo / sound attacks, partial vulnerability windows, release / banish.
+[] Boss
+[] Arena ownership, telegraph, phase transitions, summons / hazards, stagger resistance, recovery, death / aftermath.
+[Heading2] 10.5 Wildlife ecosystem
+[ListBullet] Current named additions include cliff goat, Sunmere hare, salt marsh heron and Blackpine fox.
+[ListBullet] Expand with deer / root hart, boar, wolves, marsh birds, fish, coastal seabirds, goats, insects and small nocturnal creatures.
+[ListBullet] Wildlife should react to player proximity, predators, weather and time; use modest local simulation.
+[ListBullet] Some wildlife can be hunted or harvested only if it fits tone and does not turn the world into a survival grind.
+[ListBullet] Animals should have idle, graze / forage, walk, run, alert, flee, hit and death states as appropriate.
+[Heading2] 10.6 Loot identity
+[] Loot should reinforce enemy ecology and story: ward fragments from constructs, personal remnants from Hollowborn, hides / fangs from beasts, salts and shells from coastal creatures, root cores from forest threats, and memory evidence from story enemies. Avoid generic coin pinatas.
+[Heading1] 11. UI / UX and presentation
+[Heading2] 11.1 Overall interface vision
+[] The interface should look like a crafted in-world field journal / royal-survey instrument: restrained dark slate panels, warm parchment or brass accents, legible serif display type paired with a clean sans-serif UI font, small icons, thin borders and deliberate spacing. It must feel like a finished game interface—not debug labels arranged on screen.
+[Heading2] 11.2 HUD layout
+[] Area
+[] Design target
+[] Avoid
+[] Top-left
+[] Compact health / vitality, stamina and Aether bars with clear icons and restrained labels.
+[] Oversized stacked panels, huge labels, unnecessary empty padding.
+[] Top-right
+[] Small location plate: region name, compass bearing, time / weather icon only when useful.
+[] A massive box occupying the corner or duplicated region / compass labels.
+[] Center
+[] Small contextual interaction prompt; lock-on reticle only when targeting.
+[] Permanent crosshair, large prompts or decorative clutter.
+[] Bottom-left
+[] Minimal quick-use / spell selection hint; fade when inactive.
+[] Always-visible tutorial text.
+[] Bottom-right
+[] Small weapon / item state and input hint where relevant.
+[] Large equipment card covering the play space.
+[] Quest cue
+[] One concise current objective; optional hide / expand.
+[] Full quest paragraphs permanently on screen.
+[Heading2] 11.3 Menus and screens
+[ListBullet] Main menu: Continue, New Game, Load, Settings, Credits, Exit; strong title composition and atmospheric background.
+[ListBullet] Pause menu: Resume, Journal, Inventory, Equipment, Map, Skills / Attunements, Settings, Save / Load, Main Menu.
+[ListBullet] Inventory: category tabs, item grid/list, selected-item preview, description, stats, equip / use / compare actions.
+[ListBullet] Equipment: clear slot layout, character silhouette, before/after stat changes and visual gear preview.
+[ListBullet] Map: region / world toggle, legend, discovered landmarks, route clues, quest filters, zoom and pan.
+[ListBullet] Journal: main / side / companion / discovery categories, objective clarity and clue notes.
+[ListBullet] Dialogue: character name, concise subtitle panel, optional choice list, speaker portrait / silhouette if assets support it.
+[ListBullet] Settings: display, graphics, audio, controls, accessibility, gameplay and language.
+[ListBullet] Death / checkpoint: clear retry / return options, no confusing loss of control.
+[ListBullet] Loading screen: region artwork, short lore line, subtle progress indicator and tips that do not spoil secrets.
+[Heading2] 11.4 Typography and iconography
+[ListBullet] Use a restrained display face for headings and a highly readable UI face for body / small text.
+[ListBullet] Establish a type scale for title, section heading, body, label, caption and microcopy.
+[ListBullet] Use consistent icon stroke / fill weight and consistent icon containers.
+[ListBullet] Keep text contrast high against dark panels; never rely on color alone for status.
+[ListBullet] Support UI scaling, safe areas and 16:9, 16:10, ultrawide and 720p layouts.
+[ListBullet] Use short labels and consistent terminology: Vitality, Stamina, Aether, Attunement, Chronicle, Codex.
+[Heading2] 11.5 Motion and feedback
+[ListBullet] Panels open / close quickly with subtle fades and small slides; no slow theatrical animation for routine actions.
+[ListBullet] Bars animate smoothly but do not delay damage feedback.
+[ListBullet] Quest updates appear briefly and can be reviewed later.
+[ListBullet] Use restrained sound and motion for selection, confirmation, warning and error.
+[ListBullet] Reduce camera shake, flashes, motion blur and rapid UI transitions in accessibility settings.
+[Heading2] 11.6 Accessibility and input
+[ListBullet] Remappable keyboard / mouse controls and full controller support.
+[ListBullet] Toggle / hold options for sprint, guard and aim where sensible.
+[ListBullet] Subtitle size, background opacity, speaker labels and timing controls.
+[ListBullet] Colorblind-friendly status indicators and icon shapes.
+[ListBullet] Camera sensitivity, inversion, FOV / distance and shake controls.
+[ListBullet] Combat assist options: parry window, lock-on behavior, damage tuning and reduced enemy aggression.
+[ListBullet] UI scale, text scale, safe-zone and contrast controls.
+[Heading1] 12. Audio, music, voice and atmosphere
+[Heading2] 12.1 Audio identity
+[] Sound should make the world feel old, inhabited and slightly wounded. Ambience is quiet and sparse; music should not fill every second. Silence is a deliberate dramatic tool.
+[Heading2] 12.2 Regional sound beds
+[] Region
+[] Sound palette
+[] Valdris
+[] Distant wind through timber, soft roof creaks, loose sign chain, village hush, warm restrained theme.
+[] Greyfen
+[] Water movement, reed rustle, insects, timber creak, hollow bell resonance, damp low drone.
+[] Cinderwatch
+[] Stone grit, metal knocks, lift chain, distant furnace rumble, lower register and restrained pulse.
+[] Westreach
+[] Surf, gulls, rigging, wind through beacon structures, distant storm and ship wood.
+[] Sunmere
+[] Grass, insects, wind, irrigation water, work song fragments and warm dusk.
+[] High Crown
+[] Thin high wind, stone resonance, sparse chimes, observatory mechanisms and cold sustained tones.
+[] Southwatch
+[] Sea wind, rope, salt pans, fish frames, shallow surf and distant bell.
+[] Blackpine
+[] Needles, branches, animal calls, charcoal crackle, deep forest hush.
+[Heading2] 12.3 Music system
+[ListBullet] Original regional themes should be distinct and restrained; existing procedural WAV themes are a foundation, not a complete score.
+[ListBullet] Story music layers begin sparse; a bell motif appears when memory / Crown lore is invoked and resolves only after meaningful choices.
+[ListBullet] Boss music uses percussion sparingly; silence before attacks can be more effective than constant intensity.
+[ListBullet] Adaptive layers respond to exploration, danger, combat, boss phase, discovery and emotional aftermath.
+[ListBullet] Music must be mixed below dialogue and important environmental cues.
+[Heading2] 12.4 Sound effects
+[ListBullet] Footsteps by surface: earth, stone, wood, water, metal, snow / ash.
+[ListBullet] Weapon: swing, contact, block, parry, guard break, draw / sheathe and weapon handling.
+[ListBullet] Magic: cast, projectile, impact, status, heal, ward and depleted resource cues.
+[ListBullet] World: doors, gates, lifts, bells, chains, water controls, forge, carts, animals and weather.
+[ListBullet] Creature: family-specific vocalizations and movement; Hollowborn should sound tragic and human rather than generic monsters.
+[ListBullet] UI: subtle hover, select, confirm, cancel, warning and quest update.
+[ListBullet] Mix: limit repeated high-frequency transients and avoid fatigue.
+[Heading2] 12.5 Voice performance direction
+[] Delivery should be intimate and emotionally specific. Avoid generic fantasy proclamation. Characters use pauses, swallowed words, unfinished thoughts and changes in breath. Mira is guarded and quick; Elowen gentle but firm; Bram practical and tired; Nessa warm with an undercurrent of grief; Tomas watchful and easily startled. Recorded voice performances are not bundled in the current source baseline; subtitle dialogue and authored cues are the present foundation.
+[Heading1] 13. Technical architecture and production pipeline
+[Heading2] 13.1 Current technical baseline
+[] Area
+[] Known baseline / caveat
+[] Engine
+[] Godot 4.3 project.
+[] Renderer
+[] Compatibility renderer.
+[] Main scene
+[] res://scenes/main.tscn.
+[] World implementation
+[] Large world logic in scripts/world.gd plus supporting scripts / expansion modules.
+[] Character rig
+[] 20-bone modular humanoid Skeleton3D with rigid mesh segments and BoneAttachment3D; not yet a skin-weighted deforming GLB pipeline.
+[] Animation
+[] AnimationPlayer / procedural pivot foundations and action dispatch; engine track paths and blending still need QA.
+[] NPC AI
+[] Lightweight utility-style local states and schedule movement; not full navmesh / faction simulation.
+[] Terrain
+[] Procedural sampled height field, authored route points and collision; v80 added safety collision but does not prove continuous walkable terrain.
+[] Save system
+[] Persistent world flags, quest counters, selected attunement and player state; regression required.
+[] Validation
+[] Godot executable was not available in the packaging environment; prior milestones are source / archive checks, not engine-tested builds.
+[Heading2] 13.2 Architecture principles
+[ListBullet] Separate data from presentation: region, enemy, item, quest and NPC profiles should be data-driven.
+[ListBullet] Use stable IDs for quests, items, actors, regions and world flags.
+[ListBullet] Keep save migrations explicit and backward-compatible.
+[ListBullet] Use shared systems for interactions, damage, status effects, loot, dialogue and discovery.
+[ListBullet] Keep creature rigs family-specific; do not force quadrupeds or flyers into humanoid skeletons.
+[ListBullet] Use signals / event dispatch for combat, quest updates and animation state changes.
+[ListBullet] Throttle distant NPC and creature AI; pause or simplify off-screen simulation.
+[ListBullet] Use object pooling only where measured; avoid premature complexity.
+[ListBullet] Keep collision simpler than render geometry and verify navigation after every terrain change.
+[ListBullet] Document any new input, save key, resource, node path or dependency.
+[Heading2] 13.3 Required automated / manual QA
+[ListBullet] ☐ Godot 4.3 editor import and GDScript parser check.
+[ListBullet] ☐ Headless project startup and main-scene load.
+[ListBullet] ☐ Player spawn, movement, jump, sprint, mouse look and camera collision.
+[ListBullet] ☐ Ground collision walk test across every region, bridge, road, slope, interior and dungeon.
+[ListBullet] ☐ Fall recovery and no softlocks at world boundaries.
+[ListBullet] ☐ All UI resolutions and aspect ratios; verify no giant or clipped panels.
+[ListBullet] ☐ Animation track path audit and all state transitions.
+[ListBullet] ☐ Combat: damage, parry, dodge, stamina, spell costs, cooldowns, hit reactions, death and loot.
+[ListBullet] ☐ Quest: start, objective update, completion, branching outcomes and re-entry.
+[ListBullet] ☐ Save / load: new save, legacy save, region transition, inventory, quest flags, discovery flags and companion state.
+[ListBullet] ☐ NPC schedules, work props, dialogue, combat reactions and off-screen cleanup.
+[ListBullet] ☐ Performance: frame time, memory, draw calls, visible actors, particles and physics bodies.
+[ListBullet] ☐ Full campaign playthrough from new game to each ending.
+[Heading2] 13.4 Performance targets
+[ListBullet] Target 30 FPS on older integrated graphics at the low preset; optional 60 FPS on stronger systems.
+[ListBullet] Keep visible CPU particles below roughly 50 in the village on low preset.
+[ListBullet] Use zero or one dynamic shadow source on low preset; prefer baked / vertex lighting.
+[ListBullet] Avoid real-time GI, volumetric fog, screen-space reflections and expensive post-processing on the Compatibility target.
+[ListBullet] Use LODs and distance-based animation / AI updates.
+[ListBullet] Use simple capsules for characters and static collision for buildings.
+[ListBullet] Stream or stage world content if the final island exceeds comfortable memory / scene budgets.
+[Heading2] 13.5 Asset pipeline
+[ListBullet] Create modular building kits: wall, corner, beam, roof, ridge, window, door, chimney, stairs, fence and rubble.
+[ListBullet] Create shared material atlases and palette variants per region.
+[ListBullet] Author hero assets separately: Kael, companions, guardians, signature weapons and story props.
+[ListBullet] Export to GLB / glTF with named bones, clean transforms, correct scale and simple collision proxies.
+[ListBullet] Use consistent naming conventions, versioned source files and preview renders.
+[ListBullet] Inspect each asset in Godot at gameplay camera distance, with final lighting and animation.
+[ListBullet] Maintain a content register listing asset owner, region, source file, import settings, LOD and status.
+[Heading1] 14. Production roadmap: full plan
+[] The roadmap below supersedes feature-only expansion. It deliberately puts playability, visual foundations and regression before broad content volume. Milestone numbers are sequential labels, not promises of completion on a calendar date. A milestone is complete only when its acceptance criteria pass.
+[] Milestone
+[] Status
+[] Scope / exit criteria
+[] v80 — Playability & UI stabilization
+[] SOURCE PATCHED; ENGINE QA PENDING
+[] Ground safety floor, Valdris start apron, spawn recovery, compacted HUD, combined top-right location plate and initial scarf detail. Must verify real terrain, collision and movement.
+[] v81 — Movement, camera & world collision audit
+[] PLANNED / BLOCKER
+[] Repair missing ground at source; ensure continuous terrain mesh and collision; correct spawn; test all movement modes; slope and bridge collision; camera clipping; robust respawn and boundary behavior.
+[] v82 — HUD and menu redesign
+[] PLANNED
+[] Full visual system: typography, panel grid, icons, map, inventory, equipment, journal, settings, dialogue, loading, pause and main menu. Responsive layout at all target resolutions.
+[] v83 — Kael hero-model rebuild
+[] PLANNED
+[] Replace weak placeholder forms with authored hero mesh; face, hair, scarf, coat layers, hands, weapon grip, materials, proportions, full animation QA.
+[] v84 — NPC and humanoid character production
+[] PLANNED
+[] Distinct NPC silhouettes, age / role variation, faction clothing, skin / hair / face palette, proper props, improved rig and animation.
+[] v85 — Creature family rigs and behavior
+[] PLANNED
+[] Quadruped, avian, aquatic, crawler, burrower and spectral profiles; locomotion, alert, attack, hit, death; prey / predator / pack / territorial AI.
+[] v86 — Boss combat and animation
+[] PLANNED
+[] Seven guardians, Vaelor, telegraphs, arena mechanics, phase changes, stagger resistance, death / aftermath, story state and rewards.
+[] v87 — Terrain and island reconstruction
+[] PLANNED
+[] Terrain topology, landforms, slope, shore, water, roads, bridges, vegetation, rocks, ground textures, fog layers, landmarks and traversal route continuity.
+[] v88 — Buildings, settlements and interiors
+[] PLANNED
+[] Modular architecture, distinct settlement silhouettes, complete walk-in interiors, doors, roofs / occlusion, furniture interactions, lights, navigation and NPC home routines.
+[] v89 — Dungeons, POIs and exploration
+[] PLANNED
+[] Seven dungeons audited and completed, eight Echo Shrines, routes, hidden spaces, environmental puzzles, regional micro-locations and discoverability.
+[] v90 — Living world and faction simulation
+[] PLANNED
+[] Schedules, occupations, homes, beds, social links, guards, merchants, local events, reputation, economy and danger response.
+[] v91 — Combat and weapon mastery
+[] PLANNED
+[] Weapon classes, combos, animation sets, parry / guard tuning, poise, status effects, lock-on, controller and combat accessibility.
+[] v92 — Magic and progression
+[] PLANNED
+[] Attunement unlocks, skill trees, spell effects, enemy resistance, elemental interactions, equipment, crafting and balance.
+[] v93 — Campaign chapters I–II complete
+[] PLANNED
+[] Valdris, Greyfen and Cinderwatch mission arcs playable, branched, saved and fully voiced / subtitled as production permits.
+[] v94 — Campaign chapters III–IV complete
+[] PLANNED
+[] Westreach, Sunmere, Southwatch and High Crown story missions, regional bosses, factions and travel flow.
+[] v95 — Final act and endings
+[] PLANNED
+[] Mira's Bargain, Names We Carry, Hollow Court, Vaelor and three endings with persistent consequences.
+[] v96 — Bestiary and ecosystem completion
+[] PLANNED
+[] 50+ genuinely distinct hostile types, wildlife, regional placements, drops, animations, spawn budgets and encounter tuning.
+[] v97 — Audio, VFX and atmosphere pass
+[] PLANNED
+[] Regional score, adaptive music, ambience, voice recording where possible, combat sounds, weather, particles, magic and memory effects.
+[] v98 — Accessibility, optimization and compatibility
+[] PLANNED
+[] Controller support, remapping, UI scale, subtitles, graphics presets, performance profiles, bug triage and save compatibility.
+[] v99 — Full QA and release candidate
+[] PLANNED
+[] Complete campaign playthrough, all endings, regression, performance, crash / softlock review, content audit, packaging, credits and release notes.
+[Heading2] 14.1 Milestone acceptance gates
+[ListBullet] ☐ Gate A — Playability: no missing ground, no spawn softlock, movement and camera reliable, save / load stable.
+[ListBullet] ☐ Gate B — Visual coherence: player, NPCs, enemies, buildings, terrain and UI share the approved art direction; no placeholder-looking hero assets in critical scenes.
+[ListBullet] ☐ Gate C — Content quality: each region has a distinct reason to exist, story arc, landmark, traversal and encounter.
+[ListBullet] ☐ Gate D — Systems: combat, magic, quests, inventory, dialogue, AI and progression work together without exploits or blockers.
+[ListBullet] ☐ Gate E — Narrative: all 25 missions, character arcs, branches and endings are playable and consistent.
+[ListBullet] ☐ Gate F — Release: Godot runtime validation, performance targets, accessibility, save compatibility, no critical bugs and complete package.
+[Heading2] 14.2 What must not happen again
+[ListBullet] Do not keep stacking features on top of broken terrain or unusable controls.
+[ListBullet] Do not call a source-only patch fully tested.
+[ListBullet] Do not treat a generated image or concept reference as a finished game asset.
+[ListBullet] Do not add dozens of low-quality recolored enemies to satisfy the 50+ target.
+[ListBullet] Do not let HUD panels grow until they cover the world.
+[ListBullet] Do not declare all buildings enterable when only a small subset has interiors.
+[ListBullet] Do not claim the full campaign is implemented when most missions are still design scope.
+[ListBullet] Do not expand the island faster than the environment art and traversal can support.
+[Heading1] 15. Current project status and known gaps
+[] BASELINE REALITY  The reviewed v80 project contains a substantial source foundation, but several important systems are still prototypes or source-only changes. This section is intentionally candid so the master plan can guide actual production.
+[] Area
+[] Known state at v80
+[] Required next action
+[] Project / engine
+[] Godot 4.3, Compatibility renderer; no engine run was performed in the packaging environment.
+[] Run editor import, parser and main-scene startup in Godot.
+[] Ground / map
+[] Procedural sampled terrain, authored roads and elevation exist; v80 adds a safety floor and starting apron.
+[] Inspect missing-ground report, fix terrain generation and collision, not just catch the fall.
+[] Movement
+[] Controls documented: WASD, Space, Shift, mouse 1/2, C, Q, R, F, H, E, M, I, F5, F9.
+[] Playtest movement, camera and all terrain transitions.
+[] HUD
+[] v80 source reduces left HUD and combines top-right location / compass.
+[] Review actual screenshots; redesign all screens, not just two panels.
+[] Kael model
+[] 20-bone modular rigid-segment rig; scarf detail added in v80.
+[] Full hero rebuild and animation inspection; consider skin-weighted model later.
+[] NPCs
+[] Schedules, local awareness, occupation props and several animation states exist in source.
+[] Improve model variation, routine correctness, social reactions and engine QA.
+[] Enemies
+[] Four common hostile archetypes documented plus seven guardian silhouettes.
+[] Build family-specific models, AI and 50+ roster over time.
+[] Bosses
+[] Seven guardians documented; full encounter phases and campaign integration remain work.
+[] Implement and test unique arenas, attacks, phase changes and story rewards.
+[] World
+[] Eight regions, landmarks, three routes, Echo Shrines, seven dungeons and POI additions documented.
+[] Audit map continuity, scale, terrain, settlements and interiors in-engine.
+[] Interiors
+[] First walk-in slice for selected Greyfen / Cinderwatch structures.
+[] Convert Valdris and remaining buildings; ensure door, roof and furniture interactions.
+[] Magic
+[] Three attunements with prototype costs / cooldowns and effects.
+[] Balance, spell-specific animations, real projectile collision and progression.
+[] Story
+[] Story bible and 25-mission blueprint exist; playable foundation is concentrated in opening / regional quests.
+[] Implement chapter-by-chapter; do not label future missions complete.
+[] Companions
+[] Character concepts and arcs exist; full companion gameplay is not established.
+[] Build recruitment, follow behavior, dialogue, trust and quest integration.
+[] Audio
+[] Regional sound / music direction and original procedural themes are documented.
+[] Mix, expand, trigger by region / state and add recorded voice if feasible.
+[] QA
+[] Prior packages passed archive checks; engine QA is pending.
+[] Run automated and manual Godot validation before production sign-off.
+[Heading2] 15.1 Immediate blocker list
+[ListBullet] ☐ Reproduce the missing ground in a clean v80 project and identify whether render mesh, collision mesh, terrain generation or spawn position is responsible.
+[ListBullet] ☐ Confirm that the player controller receives input and is not frozen by dialogue, pause state, animation lock or collision.
+[ListBullet] ☐ Verify camera and player transform are initialized in the correct order.
+[ListBullet] ☐ Check the main scene loads the intended world scene and that terrain generation completes before player physics starts.
+[ListBullet] ☐ Check UI anchors, containers, scale and minimum sizes; remove oversized fixed dimensions.
+[ListBullet] ☐ Inspect the actual in-game Kael and map at normal gameplay distance against the approved visual target.
+[ListBullet] ☐ Run a full walk route from Valdris to Greyfen and Cinderwatch before adding new map content.
+[Heading2] 15.2 Current controls reference
+[] Input
+[] Action
+[] WASD
+[] Move
+[] Space
+[] Jump
+[] Shift
+[] Sprint
+[] Mouse 1
+[] Light attack
+[] Mouse 2
+[] Cast current attunement
+[] C
+[] Cycle attunement
+[] Q
+[] Dodge
+[] R
+[] Guard / timed parry
+[] F
+[] Heavy attack
+[] H
+[] Mount / dismount (if supported in current build)
+[] E
+[] Interact
+[] M
+[] Regional map
+[] I
+[] Inventory
+[] F5 / F9
+[] Save / load
+[Heading1] 16. Future feature bank and small details
+[Heading2] 16.1 World simulation details
+[ListBullet] Doors open with a short animation and audible latch; locked doors communicate why they are locked.
+[ListBullet] Windows emit warm light at night when residents are home; empty buildings feel different.
+[ListBullet] NPCs seek shelter from heavy rain / storms and may comment on regional weather.
+[ListBullet] Guards change patrol behavior after a major quest or local threat.
+[ListBullet] Merchants close at night or have believable schedules; avoid arbitrary always-open shops.
+[ListBullet] Animals gather near water, forage in fields, roost or den in region-appropriate places.
+[ListBullet] Footprints / tracks can be subtle clues in mud, ash or snow.
+[ListBullet] Wind affects grass, hanging signs, banners, reeds and tree canopies.
+[ListBullet] Water edges need shoreline transitions, foam / ripple cues and safe collision.
+[ListBullet] Far-distance silhouettes should suggest roads, towers, ruins, ridges and settlements.
+[ListBullet] Use local ambient conversations to foreshadow quests and reflect world changes.
+[Heading2] 16.2 Interaction and immersion details
+[ListBullet] Context-sensitive hand placement for doors, levers, ladders, beds, chairs, workstations and shrine use.
+[ListBullet] Weapon draw / sheathe and idle carry positions.
+[ListBullet] Different footstep cadence for walk, sprint, armor weight and surface.
+[ListBullet] Subtle camera easing when entering dialogue, inspecting an object or locking onto a boss.
+[ListBullet] Small reaction animations when NPCs notice the player, recognize a quest item or hear a bell.
+[ListBullet] Quest items have inspection text, not only a pickup sound.
+[ListBullet] Readable signposts and regional naming conventions.
+[ListBullet] Environmental puzzle feedback through sound and light before a UI notification.
+[Heading2] 16.3 Story and emotional detail
+[ListBullet] Recurring motifs: names, bells, ledgers, dispatches, family crests, ash, warmth, silence and repeated sounds.
+[ListBullet] Let ordinary objects preserve memory: a cup, a repaired hinge, a child's toy, a work tally, a lamp left burning.
+[ListBullet] Show how the same Crown policy affects different communities in different ways.
+[ListBullet] Do not make every NPC a lore encyclopedia; some know only fragments or misunderstand events.
+[ListBullet] Give major revelations quiet aftermath scenes and changed ambient dialogue.
+[ListBullet] Allow the player to keep, return, reveal or conceal selected evidence where it changes relationships.
+[ListBullet] Make the final council visibly reflect who was helped, exposed, forgiven or lost.
+[Heading2] 16.4 Polish and quality-of-life
+[ListBullet] Pause on focus loss option and input rebinding.
+[ListBullet] Autosave indicators and clear save-slot metadata.
+[ListBullet] Quest tracking filters and optional objective compass.
+[ListBullet] Map legend, custom pins and discovered-only mode.
+[ListBullet] Item comparison and favorite / quick-use slots.
+[ListBullet] Combat training / practice encounter that teaches parry, dodge and spell timing.
+[ListBullet] Photo mode only if it does not compromise scope; optional later feature.
+[ListBullet] New Game Plus only after campaign balance and ending state are stable.
+[ListBullet] Localization-ready string tables and font fallback.
+[ListBullet] Credits and legal / third-party asset register.
+[Heading2] 16.5 Optional ideas — evaluate, do not assume
+[ListBullet] Mounts: only if travel distances justify them and animation / terrain support is strong.
+[ListBullet] Fishing: only if it adds local culture, resources or quiet character moments.
+[ListBullet] Camp system: a limited rest / preparation point on long wilderness routes.
+[ListBullet] Player housing: a modest room / safehouse tied to story rather than a large construction simulator.
+[ListBullet] Companion combat commands: simple tactical stance / focus target rather than complex party micromanagement.
+[ListBullet] Photo mode: low priority until lighting, models and camera are production quality.
+[ListBullet] New Game Plus: preserve discoveries and selected gear only if it supports replay and does not break story branches.
+[Heading1] 17. Definition of done
+[] The Ashen Crown is not complete when every bullet has code behind it. It is complete when the game delivers the intended experience reliably from beginning to end.
+[ListBullet] ☐ Player can start a new game, move immediately and traverse the whole intended island without missing ground, softlocks or broken camera.
+[ListBullet] ☐ Every major region is visually distinct, connected by readable routes and contains a meaningful settlement, landmark, encounter and story arc.
+[ListBullet] ☐ Kael, companions, NPCs, enemies and bosses have coherent production-quality silhouettes and contextual animation.
+[ListBullet] ☐ At least 50 hostile types are genuinely distinct in behavior, appearance, attacks and loot; all major wildlife ecosystems are populated appropriately.
+[ListBullet] ☐ All seven guardians and the final antagonist have unique, tested encounters and story aftermath.
+[ListBullet] ☐ All 25 campaign missions are playable, saved, branched and lead to coherent endings.
+[ListBullet] ☐ Combat, magic, progression, equipment, inventory, quests, dialogue, crafting and economy work as one balanced system.
+[ListBullet] ☐ Menus and HUD are cohesive, compact, readable and responsive across target resolutions.
+[ListBullet] ☐ Audio, music, VFX and weather create atmosphere without overwhelming play or hurting performance.
+[ListBullet] ☐ All saves survive version updates and all major quest / world states persist correctly.
+[ListBullet] ☐ Godot parser, imports, runtime, performance and full manual playthrough tests pass.
+[ListBullet] ☐ No critical blockers, softlocks, missing collision, broken doors, inaccessible quest items or unhandled boss states remain.
+[] NORTH-STAR REMINDER  The aim is a memorable world, not a spreadsheet of features. Every system must support the same emotional and visual identity: a beautiful, haunted island where the player discovers that saving a kingdom and saving its people are not necessarily the same thing.

@@ -1,0 +1,11 @@
+The Ashen Crown v71 static review
+
+- Skeleton3D creation added to every generated character model after mesh construction.
+- 20 named bones: Root, Pelvis, Spine, Chest, Neck, Head, Shoulder_L, UpperArm_L, Forearm_L, Hand_L, Shoulder_R, UpperArm_R, Forearm_R, Hand_R, Thigh_L, Calf_L, Foot_L, Thigh_R, Calf_R, Foot_R.
+- BoneAttachment3D nodes bind arm and leg pivot assemblies to upper-arm and thigh bones; torso, neck and head meshes are grouped under spine, neck and head attachments.
+- Existing NPC occupation props are created before binding and remain children of the attached right-arm pivot.
+- AnimationPlayer paths updated to the new nested pivot paths.
+- Player and NPC rig references use recursive lookups.
+- Player leg lift uses the new zero-based local pivot offset.
+- No save format or external dependency changes.
+- Runtime engine validation remains outstanding.

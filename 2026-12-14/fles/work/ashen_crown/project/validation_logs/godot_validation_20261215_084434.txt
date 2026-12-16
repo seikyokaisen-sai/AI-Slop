@@ -1,0 +1,2849 @@
+THE ASHEN CROWN — GODOT VALIDATION
+Engine: C:\Users\aaron\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe
+Project: C:\Users\aaron\Documents\Codex\2026-12-14\fles\work\ashen_crown\project
+Started: 2026-12-15T08:44:34.0454293+08:00
+
+===== EDITOR IMPORT + SCRIPT PARSE =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ERROR: Could not create ObjectDB Snapshots directory: user://
+   at: _get_and_create_snapshot_storage_dir (modules/objectdb_profiler/editor/objectdb_profiler_panel.cpp:162)
+ERROR: Safe save failed. This may be a permissions problem, but also may happen because you are running a paranoid antivirus. If this is the case, please switch to Windows Defender or disable the 'safe save' option in editor settings. This makes it work, but increases the risk of file corruption in a crash.
+   at: _close (drivers/windows/file_access_windows.cpp:277)
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (2 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (44 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | achievement_award.wav[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | ambience_blackpine.wav[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | ambience_cinderwatch.wav[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | ambience_crownscar.wav[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | ambience_greyfen.wav[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | ambience_highcrown.wav[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | ambience_interior.wav[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | ambience_rain.wav[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | ambience_southwatch.wav[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | ambience_sunmere.wav[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | ambience_valdris.wav[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | ambience_vesper.wav[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | ambience_westreach.wav[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | crown_gate.wav[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | door_transition.wav[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | ending_resolve.wav[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | level_up.wav[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | memory_echo.wav[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | mount_wind.wav[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | music_blackpine.wav[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | music_cinderwatch.wav[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | music_combat.wav[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | music_crownscar.wav[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | music_greyfen.wav[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | music_heartfire.wav[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | music_highcrown.wav[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | music_prologue.wav[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | music_southwatch.wav[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | music_sunmere.wav[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | music_valdris.wav[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | music_vesper.wav[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | music_westreach.wav[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | spell_ashenstep.wav[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | spell_cinderwake.wav[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | spell_heartfire.wav[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | spell_heartward.wav[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | spell_mirrorveil.wav[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | spell_rootsnare.wav[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | spell_starfall.wav[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | spell_stonewake.wav[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | spell_threadmercy.wav[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | spell_tidecall.wav[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | spell_winterbind.wav[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | vaelor_phase.wav[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (13 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   7% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  21% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  28% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  35% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  42% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  57% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  71% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  78% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | achievement_award.wav[39m[0m
+[   7% ] [90m[1mreimport[22m | ambience_interior.wav[39m[0m
+[  14% ] [90m[1mreimport[22m | ambience_vesper.wav[39m[0m
+[  21% ] [90m[1mreimport[22m | door_transition.wav[39m[0m
+[  28% ] [90m[1mreimport[22m | level_up.wav[39m[0m
+[  35% ] [90m[1mreimport[22m | mount_wind.wav[39m[0m
+[  42% ] [90m[1mreimport[22m | music_vesper.wav[39m[0m
+[  50% ] [90m[1mreimport[22m | spell_ashenstep.wav[39m[0m
+[  57% ] [90m[1mreimport[22m | spell_cinderwake.wav[39m[0m
+[  64% ] [90m[1mreimport[22m | spell_heartward.wav[39m[0m
+[  71% ] [90m[1mreimport[22m | spell_mirrorveil.wav[39m[0m
+[  78% ] [90m[1mreimport[22m | spell_stonewake.wav[39m[0m
+[  85% ] [90m[1mreimport[22m | spell_threadmercy.wav[39m[0m
+[  92% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (13 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[  33% ] [90m[1mloading_editor_layout[22m | Reopening scenes...[39m[0m
+[  50% ] [90m[1mloading_editor_layout[22m | Loading central editor layout...[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | Loading plugin window layout...[39m[0m
+[  83% ] [90m[1mloading_editor_layout[22m | Editor layout ready.[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+While attempting to print an error, another error was printed:
+ERROR: Condition "p_image.is_null()" is true.
+   at: add_image (scene/gui/rich_text_label.cpp:4565)
+RESULT: PASS (exit=0; no recognized script errors in output)
+
+===== HEADLESS GAME STARTUP (300 FRAMES) =====
+ERROR: Failed to open 'user://logs/godot2026-12-15T08.44.55.log'.
+   at: copy (core/io/dir_access.cpp:426)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _build_map_ui (res://scripts/expansion_v40.gd:831)
+   GDScript backtrace (most recent call first):
+       [0] _build_map_ui (res://scripts/expansion_v40.gd:831)
+       [1] initialize (res://scripts/expansion_v40.gd:111)
+       [2] _build_v40_expansion (res://scripts/world.gd:503)
+       [3] _ready (res://scripts/world.gd:174)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: _map_text (res://scripts/expansion_v40.gd:843)
+   GDScript backtrace (most recent call first):
+       [0] _map_text (res://scripts/expansion_v40.gd:843)
+       [1] _process (res://scripts/expansion_v40.gd:959)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+   at: MiniMap._draw (res://scripts/expansion_v40.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://scripts/expansion_v40.gd:92)
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+RESULT: FAIL (exit=0, script_error=True)
+
+Finished: 2026-12-15T08:45:06.0439469+08:00

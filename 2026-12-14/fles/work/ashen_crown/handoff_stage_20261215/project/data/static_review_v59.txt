@@ -1,0 +1,7 @@
+STATIC REVIEW — v59
+
+Reviewed source files: scripts/world.gd, scripts/player.gd, scripts/expansion_v40.gd, project.godot.
+
+Changes inspected: seven regional lair definitions; gate interaction and persistent activation; boss spawn/restore; two-phase boss metadata; first-defeat rewards; Chronicle indexing; roadmap and scope documentation.
+
+Validation limits: no Godot executable or editor available in this environment. GDScript parser validation, scene import, collision inspection and playtesting were not performed. Archive integrity check is required after packaging.

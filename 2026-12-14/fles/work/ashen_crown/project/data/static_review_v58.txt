@@ -1,0 +1,19 @@
+STATIC REVIEW — v58
+
+Scope:
+- scripts/world.gd: dialogue choice panel, branch resolution, save flags, follow-up dialogue.
+- scripts/player.gd: block interaction while a choice is active.
+- project.godot and documentation version labels.
+
+Checks performed:
+- Choice flags use existing world_flags persistence, avoiding save-version migration.
+- Choice-specific chronicle entries flow through existing _record_quest_event/_discover_codex_entry paths.
+- Existing player interaction is guarded while the choice overlay is active.
+- ZIP archive integrity is checked after packaging.
+
+Not performed:
+- Godot editor import or GDScript parser validation.
+- Runtime playthrough, branch verification, controller testing, save/load testing, performance testing.
+
+Known validation requirement:
+Open the project in Godot 4.3; test both Mira choices, both Memory Seal choices, subsequent resident dialogue, save/load after each decision, and legacy v16 save loading.

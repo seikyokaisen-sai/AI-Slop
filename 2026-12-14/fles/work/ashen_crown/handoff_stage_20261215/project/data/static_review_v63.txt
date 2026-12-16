@@ -1,0 +1,32 @@
+STATIC REVIEW — v63
+
+Reviewed:
+- scripts/world.gd
+- scripts/campaign_director.gd
+- scripts/player.gd
+- scripts/expansion_v40.gd
+- scripts/retro_ui.gd
+- project.godot
+- scenes/main.tscn
+- production roadmap and changelog
+
+Changes inspected:
+- Added CampaignDirector initialization to the existing world startup sequence.
+- Added one idempotent campaign event for each of the seven regional guardian victories.
+- Stored event and chapter milestones in the existing world_flags array, which is already serialized and restored by the current save system.
+- Added Chronicle/codex entries for each regional event.
+- Added a lightweight subtitle panel with timed progression, Enter-to-advance, and Escape-to-skip.
+- Added a graceful initialization fallback if the director script cannot be loaded.
+
+Static validation:
+- Lexical delimiter and string scan passed for all five GDScript files.
+- Duplicate top-level function scan passed for all five GDScript files.
+- All explicit res:// references in GDScript and scene files resolve to project files.
+- New campaign director script path and initialization hook verified.
+- Existing save schema retained; campaign state uses the already-persisted world_flags field.
+- ZIP integrity test performed after packaging.
+
+Validation limits:
+- Godot 4.3 executable/editor is not installed in this environment.
+- Actual GDScript parser validation, Godot resource import, scene launch, in-engine cutscene testing, and gameplay/save regression were not performed.
+- This is a source-reviewed development build, not a runtime-verified release candidate.

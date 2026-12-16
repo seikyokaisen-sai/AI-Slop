@@ -1,0 +1,12 @@
+The Ashen Crown v43 static review
+
+PASS
+- No duplicate GDScript function names found in player.gd or world.gd.
+- All res:// references found in GDScript resolve to files in the project.
+- Save metadata is version 12; older saves default selected_spell to Heartfire Bolt.
+- Added Heartfire Bolt, Winterbind, and Heartward with distinct costs and cooldowns.
+- Added HUD attunement display and C-key selection.
+
+NOT VERIFIED
+- Godot executable/editor was not available, so GDScript parser/import and runtime tests could not be performed.
+- Projectile hit behavior, spell balance, visual effects, and save/load need in-engine playtesting.

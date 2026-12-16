@@ -1,0 +1,12 @@
+The Ashen Crown v78 static review
+
+Verified by source inspection:
+- Hostile combat actors are Area3D nodes with a direct CharacterModel child; trigger_actor_animation now supports this actor type.
+- Enemy attack wind-up dispatches attack/heavy_attack; hit dispatches hit/stagger; boss phase transition dispatches heavy_attack.
+- Action animation locks prevent NPC locomotion selection and hostile procedural arm posing from overriding one-shot clips.
+- Defeat is guarded against duplicate processing, removes the hostile from its AI group, disables monitoring/collision, dispatches death, and defers removal/loot/campaign notification until the death presentation window ends.
+- Existing project files and content were retained from v77; only targeted script, metadata, changelog and roadmap changes were made.
+
+Not verified:
+- Godot 4.3 executable unavailable in this environment. GDScript parser, resource import, AnimationPlayer runtime paths, visual blending, combat playtest and save/load regression remain pending.
+- The existing rig remains modular rigid-segment geometry, not skin-weighted deformation.

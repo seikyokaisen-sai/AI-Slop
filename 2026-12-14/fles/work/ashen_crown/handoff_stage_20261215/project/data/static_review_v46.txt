@@ -1,0 +1,15 @@
+THE ASHEN CROWN v46 — STATIC SOURCE REVIEW
+
+Checked by source inspection:
+- v45 project copied as the v46 base; all existing scenes, world content, assets, save/load code, and prior changelogs retained.
+- Added lock_on action on Tab in the existing InputMap section.
+- Lock-on scans the existing hostiles group, rejects candidates behind the player, selects the nearest eligible hostile within 20 m, and validates the target periodically.
+- Target references are cleared when invalid, queued for deletion, no longer hostile, or farther than 24 m.
+- Sword melee now uses a SphereShape3D overlap query, filters to hostile Area3D nodes in front of the player, and selects the nearest candidate.
+- Combo damage is bounded by clampi to the three supported combo entries.
+- Enemy death clears a matching lock-on reference before queue_free.
+- No serialized fields were added; save schema remains version 12.
+
+Not checked:
+- Godot parser/editor import, runtime execution, collision query behavior under all physics conditions, lock-on usability, combat balance, save/load playthrough, performance, or target-hardware behavior.
+- Godot executable was not available in this environment. This is not runtime QA or a bug-free certification.

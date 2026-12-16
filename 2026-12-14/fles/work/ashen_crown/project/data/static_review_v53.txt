@@ -1,0 +1,14 @@
+THE ASHEN CROWN v53 — STATIC REVIEW
+
+PASS: no duplicate GDScript function declarations in scripts/world.gd or scripts/player.gd.
+PASS: project entry scene, scripts, textures and audio resource paths exist.
+PASS: player controller contains grounded movement tuning, responsive acceleration/deceleration and reduced air control.
+PASS: world builder contains grounded floor snapping, constant-speed slope movement and slide budget configuration.
+PASS: player animation contains speed-scaled locomotion, airborne pose and body lean.
+PASS: NPC locomotion selects idle/walk/run and uses terrain-height interpolation while moving.
+PASS: terrain grid is consistently configured at 256 × 192.
+PASS: archive includes v53 changelog and production roadmap.
+
+LIMITATION: Godot executable is not installed. GDScript parsing, resource import, collision generation, AnimationPlayer playback, physics behavior and full playthrough have NOT been runtime-verified.
+
+RIG SCOPE: simple low-poly segmented rigid-pivot rig and AnimationPlayer clips. No weighted Skeleton3D deformation, motion capture or modern realism pipeline is claimed.

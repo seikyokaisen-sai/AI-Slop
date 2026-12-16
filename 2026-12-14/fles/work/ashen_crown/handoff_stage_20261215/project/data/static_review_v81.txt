@@ -1,0 +1,25 @@
+THE ASHEN CROWN — v81 STATIC REVIEW
+
+Source review only; no Godot executable was available for engine import, parse, runtime, collision, or visual testing.
+
+Changes inspected:
+- _make_npc assigns creature_profile to hostile actors.
+- _creature_profile_for selects quadruped, wraith, armored_brute, aquatic prototype, or hostile_humanoid based on actor identity.
+- _build_creature_silhouette builds profile-specific prototype meshes and hides the corresponding generic humanoid silhouette parts.
+- _animate_creature_motion applies profile-specific idle/locomotion secondary motion.
+- hostile chase speed, attack reach, wind-up duration, and heavy attack selection are profile-aware.
+- Existing NPC schedule logic, shared AnimationPlayer clips, action-animation locks, boss phase multipliers, frost slow, and player damage flow remain in place.
+
+Known limitations:
+- Prototype geometry is intentionally simple and is not final art.
+- Aquatic currently reuses the quadruped geometry branch; swimming is not implemented.
+- No navigation mesh or pathfinding was added in this milestone.
+- No final creature sound, unique drop tables, unique death animation, flying, climbing, burrowing, pack AI, or ranged creature attack system was added.
+- The game still does not contain 50+ fully distinct implemented hostile types. This remains a planned content target, not a completed feature.
+
+Required verification on a Godot 4.3 installation:
+1. Import project and resolve parser/resource errors.
+2. Spawn each profile and verify no hidden humanoid parts remain visible through the creature body.
+3. Verify creature silhouette, shadows, scale, ground contact, and attack telegraphs at gameplay camera distance.
+4. Verify collision and player damage at each profile's attack range.
+5. Verify boss variants and save/load respawning preserve creature_profile metadata.

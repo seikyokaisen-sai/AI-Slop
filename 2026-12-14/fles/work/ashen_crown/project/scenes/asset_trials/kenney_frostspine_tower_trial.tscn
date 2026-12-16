@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/asset_trials/kenney_frostspine_tower_trial.gd" id="1_trial"]
+
+[node name="KenneyFrostspineTowerTrial" type="Node3D"]
+script = ExtResource("1_trial")

@@ -1,0 +1,337 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Loading resource: res://scripts/world.gd remapped: res://scripts/world.gd
+Completed load for: 'res://scripts/world.gd' remapped 'res://scripts/world.gd' at thread -1
+Loading resource: res://scripts/world_map.gd remapped: res://scripts/world_map.gd
+Completed load for: 'res://scripts/world_map.gd' remapped 'res://scripts/world_map.gd' at thread -1
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://audio/ambience_valdris.wav remapped: res://audio/ambience_valdris.wav
+Loading resource: res://.godot/imported/ambience_valdris.wav-dfd4dd9c1508b38abb3df950c4151b98.sample remapped: res://.godot/imported/ambience_valdris.wav-dfd4dd9c1508b38abb3df950c4151b98.sample
+Completed load for: 'res://audio/ambience_valdris.wav' remapped 'res://audio/ambience_valdris.wav' at thread -1
+Loading resource: res://audio/ambience_rain.wav remapped: res://audio/ambience_rain.wav
+Loading resource: res://.godot/imported/ambience_rain.wav-16ab19319dbbcef17441a80fec444b0a.sample remapped: res://.godot/imported/ambience_rain.wav-16ab19319dbbcef17441a80fec444b0a.sample
+Completed load for: 'res://audio/ambience_rain.wav' remapped 'res://audio/ambience_rain.wav' at thread -1
+Loading resource: res://audio/buried_bell.wav remapped: res://audio/buried_bell.wav
+Loading resource: res://.godot/imported/buried_bell.wav-c34fa3c22f2d8bd1233fe18e3eda3d0b.sample remapped: res://.godot/imported/buried_bell.wav-c34fa3c22f2d8bd1233fe18e3eda3d0b.sample
+Completed load for: 'res://audio/buried_bell.wav' remapped 'res://audio/buried_bell.wav' at thread -1
+Loading resource: res://audio/music_combat_orchestral.wav remapped: res://audio/music_combat_orchestral.wav
+Loading resource: res://.godot/imported/music_combat_orchestral.wav-492e0a777e4fd758df01f5b413ec68c8.sample remapped: res://.godot/imported/music_combat_orchestral.wav-492e0a777e4fd758df01f5b413ec68c8.sample
+Completed load for: 'res://audio/music_combat_orchestral.wav' remapped 'res://audio/music_combat_orchestral.wav' at thread -1
+Loading resource: res://audio/music_valdris.wav remapped: res://audio/music_valdris.wav
+Loading resource: res://.godot/imported/music_valdris.wav-ee7af2fe0234b3be88c9f63f4021cf18.sample remapped: res://.godot/imported/music_valdris.wav-ee7af2fe0234b3be88c9f63f4021cf18.sample
+Completed load for: 'res://audio/music_valdris.wav' remapped 'res://audio/music_valdris.wav' at thread -1
+Loading resource: res://audio/footstep_gravel.wav remapped: res://audio/footstep_gravel.wav
+Loading resource: res://.godot/imported/footstep_gravel.wav-d441fc39a830da92dbd60acd5213ee76.sample remapped: res://.godot/imported/footstep_gravel.wav-d441fc39a830da92dbd60acd5213ee76.sample
+Completed load for: 'res://audio/footstep_gravel.wav' remapped 'res://audio/footstep_gravel.wav' at thread -1
+Loading resource: res://textures/valdris_ashsoil.png remapped: res://textures/valdris_ashsoil.png
+Loading resource: res://.godot/imported/valdris_ashsoil.png-92489d35d0df7684672c1762df4e15c2.ctex remapped: res://.godot/imported/valdris_ashsoil.png-92489d35d0df7684672c1762df4e15c2.ctex
+Completed load for: 'res://textures/valdris_ashsoil.png' remapped 'res://textures/valdris_ashsoil.png' at thread -1
+Loading resource: res://textures/plaster_ashen.png remapped: res://textures/plaster_ashen.png
+Loading resource: res://.godot/imported/plaster_ashen.png-c6f99de6f6dd28165215c547b34694be.ctex remapped: res://.godot/imported/plaster_ashen.png-c6f99de6f6dd28165215c547b34694be.ctex
+Completed load for: 'res://textures/plaster_ashen.png' remapped 'res://textures/plaster_ashen.png' at thread -1
+Loading resource: res://textures/plaster_ashen_normal.png remapped: res://textures/plaster_ashen_normal.png
+Loading resource: res://.godot/imported/plaster_ashen_normal.png-ff7b16316fa27b536dfdccbb4158272a.ctex remapped: res://.godot/imported/plaster_ashen_normal.png-ff7b16316fa27b536dfdccbb4158272a.ctex
+Completed load for: 'res://textures/plaster_ashen_normal.png' remapped 'res://textures/plaster_ashen_normal.png' at thread -1
+Loading resource: res://textures/roof_shingle.png remapped: res://textures/roof_shingle.png
+Loading resource: res://.godot/imported/roof_shingle.png-63f5786cc75eefd6840615fff1fa3033.ctex remapped: res://.godot/imported/roof_shingle.png-63f5786cc75eefd6840615fff1fa3033.ctex
+Completed load for: 'res://textures/roof_shingle.png' remapped 'res://textures/roof_shingle.png' at thread -1
+Loading resource: res://textures/roof_shingle_normal.png remapped: res://textures/roof_shingle_normal.png
+Loading resource: res://.godot/imported/roof_shingle_normal.png-c9d2955be83e44603513bc7dbb56cdc3.ctex remapped: res://.godot/imported/roof_shingle_normal.png-c9d2955be83e44603513bc7dbb56cdc3.ctex
+Completed load for: 'res://textures/roof_shingle_normal.png' remapped 'res://textures/roof_shingle_normal.png' at thread -1
+Loading resource: res://textures/timber_dark.png remapped: res://textures/timber_dark.png
+Loading resource: res://.godot/imported/timber_dark.png-d0fe7219a66554f18e5690226b61d2d0.ctex remapped: res://.godot/imported/timber_dark.png-d0fe7219a66554f18e5690226b61d2d0.ctex
+Completed load for: 'res://textures/timber_dark.png' remapped 'res://textures/timber_dark.png' at thread -1
+Loading resource: res://textures/timber_dark_normal.png remapped: res://textures/timber_dark_normal.png
+Loading resource: res://.godot/imported/timber_dark_normal.png-20ebf1253a8bf32127ba277ef1e94215.ctex remapped: res://.godot/imported/timber_dark_normal.png-20ebf1253a8bf32127ba277ef1e94215.ctex
+Completed load for: 'res://textures/timber_dark_normal.png' remapped 'res://textures/timber_dark_normal.png' at thread -1
+Loading resource: res://textures/dungeon_stone.png remapped: res://textures/dungeon_stone.png
+Loading resource: res://.godot/imported/dungeon_stone.png-fd7e30dac8bce6e3abdec9e76b31f1f5.ctex remapped: res://.godot/imported/dungeon_stone.png-fd7e30dac8bce6e3abdec9e76b31f1f5.ctex
+Completed load for: 'res://textures/dungeon_stone.png' remapped 'res://textures/dungeon_stone.png' at thread -1
+Loading resource: res://textures/dungeon_stone_normal.png remapped: res://textures/dungeon_stone_normal.png
+Loading resource: res://.godot/imported/dungeon_stone_normal.png-ca7830c3e224a3d0401123f9c37fa834.ctex remapped: res://.godot/imported/dungeon_stone_normal.png-ca7830c3e224a3d0401123f9c37fa834.ctex
+Completed load for: 'res://textures/dungeon_stone_normal.png' remapped 'res://textures/dungeon_stone_normal.png' at thread -1
+Loading resource: res://textures/character_skin.png remapped: res://textures/character_skin.png
+Loading resource: res://.godot/imported/character_skin.png-d42503acd818cc081c29c06b4e0f138d.ctex remapped: res://.godot/imported/character_skin.png-d42503acd818cc081c29c06b4e0f138d.ctex
+Completed load for: 'res://textures/character_skin.png' remapped 'res://textures/character_skin.png' at thread -1
+Loading resource: res://textures/mira_reedweave.png remapped: res://textures/mira_reedweave.png
+Loading resource: res://.godot/imported/mira_reedweave.png-b1f2a063162e54ff83062c3d77a3d7ad.ctex remapped: res://.godot/imported/mira_reedweave.png-b1f2a063162e54ff83062c3d77a3d7ad.ctex
+Completed load for: 'res://textures/mira_reedweave.png' remapped 'res://textures/mira_reedweave.png' at thread -1
+Loading resource: res://textures/character_leather.png remapped: res://textures/character_leather.png
+Loading resource: res://.godot/imported/character_leather.png-2bb730fc050e1ec768407fb6dab82fe9.ctex remapped: res://.godot/imported/character_leather.png-2bb730fc050e1ec768407fb6dab82fe9.ctex
+Completed load for: 'res://textures/character_leather.png' remapped 'res://textures/character_leather.png' at thread -1
+Loading resource: res://textures/character_iron.png remapped: res://textures/character_iron.png
+Loading resource: res://.godot/imported/character_iron.png-dcf84a381a54395234beb3c555239fec.ctex remapped: res://.godot/imported/character_iron.png-dcf84a381a54395234beb3c555239fec.ctex
+Completed load for: 'res://textures/character_iron.png' remapped 'res://textures/character_iron.png' at thread -1
+Loading resource: res://characters/mira_redthread.glb remapped: res://characters/mira_redthread.glb
+Loading resource: res://.godot/imported/mira_redthread.glb-398d2a8e4b323de03e76d8afeeba8c8e.scn remapped: res://.godot/imported/mira_redthread.glb-398d2a8e4b323de03e76d8afeeba8c8e.scn
+Loading resource: res://characters/mira_redthread_Original regional coat.png remapped: res://characters/mira_redthread_Original regional coat.png
+Loading resource: res://.godot/imported/mira_redthread_Original regional coat.png-56c2f930e0a737996770527e01ce5b92.ctex remapped: res://.godot/imported/mira_redthread_Original regional coat.png-56c2f930e0a737996770527e01ce5b92.ctex
+Completed load for: 'res://characters/mira_redthread_Original regional coat.png' remapped 'res://characters/mira_redthread_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/mira_redthread.glb' remapped 'res://characters/mira_redthread.glb' at thread -1
+Loading resource: res://textures/character_skin.png remapped: res://textures/character_skin.png
+Loading resource: res://.godot/imported/character_skin.png-d42503acd818cc081c29c06b4e0f138d.ctex remapped: res://.godot/imported/character_skin.png-d42503acd818cc081c29c06b4e0f138d.ctex
+Completed load for: 'res://textures/character_skin.png' remapped 'res://textures/character_skin.png' at thread -1
+Loading resource: res://textures/character_fabric.png remapped: res://textures/character_fabric.png
+Loading resource: res://.godot/imported/character_fabric.png-ded6920910583b0c8ffd662dc1fd499f.ctex remapped: res://.godot/imported/character_fabric.png-ded6920910583b0c8ffd662dc1fd499f.ctex
+Completed load for: 'res://textures/character_fabric.png' remapped 'res://textures/character_fabric.png' at thread -1
+Loading resource: res://textures/character_leather.png remapped: res://textures/character_leather.png
+Loading resource: res://.godot/imported/character_leather.png-2bb730fc050e1ec768407fb6dab82fe9.ctex remapped: res://.godot/imported/character_leather.png-2bb730fc050e1ec768407fb6dab82fe9.ctex
+Completed load for: 'res://textures/character_leather.png' remapped 'res://textures/character_leather.png' at thread -1
+Loading resource: res://textures/character_iron.png remapped: res://textures/character_iron.png
+Loading resource: res://.godot/imported/character_iron.png-dcf84a381a54395234beb3c555239fec.ctex remapped: res://.godot/imported/character_iron.png-dcf84a381a54395234beb3c555239fec.ctex
+Completed load for: 'res://textures/character_iron.png' remapped 'res://textures/character_iron.png' at thread -1
+Loading resource: res://characters/sister_elowen.glb remapped: res://characters/sister_elowen.glb
+Loading resource: res://.godot/imported/sister_elowen.glb-1057346e33257e63cd9f350648d7063b.scn remapped: res://.godot/imported/sister_elowen.glb-1057346e33257e63cd9f350648d7063b.scn
+Loading resource: res://characters/sister_elowen_Original regional coat.png remapped: res://characters/sister_elowen_Original regional coat.png
+Loading resource: res://.godot/imported/sister_elowen_Original regional coat.png-54c6917eac11b57b07477bab14b13a9a.ctex remapped: res://.godot/imported/sister_elowen_Original regional coat.png-54c6917eac11b57b07477bab14b13a9a.ctex
+Completed load for: 'res://characters/sister_elowen_Original regional coat.png' remapped 'res://characters/sister_elowen_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/sister_elowen.glb' remapped 'res://characters/sister_elowen.glb' at thread -1
+Loading resource: res://characters/nessa_bellkeeper.glb remapped: res://characters/nessa_bellkeeper.glb
+Loading resource: res://.godot/imported/nessa_bellkeeper.glb-c9c85ace3d9c55c5cb4f95950b0016da.scn remapped: res://.godot/imported/nessa_bellkeeper.glb-c9c85ace3d9c55c5cb4f95950b0016da.scn
+Loading resource: res://characters/nessa_bellkeeper_Original regional coat.png remapped: res://characters/nessa_bellkeeper_Original regional coat.png
+Loading resource: res://.godot/imported/nessa_bellkeeper_Original regional coat.png-449877f30f6624fdf79a5392e4ec3f4b.ctex remapped: res://.godot/imported/nessa_bellkeeper_Original regional coat.png-449877f30f6624fdf79a5392e4ec3f4b.ctex
+Completed load for: 'res://characters/nessa_bellkeeper_Original regional coat.png' remapped 'res://characters/nessa_bellkeeper_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/nessa_bellkeeper.glb' remapped 'res://characters/nessa_bellkeeper.glb' at thread -1
+Loading resource: res://textures/iron_aged.png remapped: res://textures/iron_aged.png
+Loading resource: res://.godot/imported/iron_aged.png-200a298a909843fb4a369ae2677e6db2.ctex remapped: res://.godot/imported/iron_aged.png-200a298a909843fb4a369ae2677e6db2.ctex
+Completed load for: 'res://textures/iron_aged.png' remapped 'res://textures/iron_aged.png' at thread -1
+Loading resource: res://textures/iron_aged_normal.png remapped: res://textures/iron_aged_normal.png
+Loading resource: res://.godot/imported/iron_aged_normal.png-3b6d57a5ba5c9745a45ddf379f613223.ctex remapped: res://.godot/imported/iron_aged_normal.png-3b6d57a5ba5c9745a45ddf379f613223.ctex
+Completed load for: 'res://textures/iron_aged_normal.png' remapped 'res://textures/iron_aged_normal.png' at thread -1
+Loading resource: res://textures/cobblestone.png remapped: res://textures/cobblestone.png
+Loading resource: res://.godot/imported/cobblestone.png-cf3b278b119b34347775467ec1cbeda5.ctex remapped: res://.godot/imported/cobblestone.png-cf3b278b119b34347775467ec1cbeda5.ctex
+Completed load for: 'res://textures/cobblestone.png' remapped 'res://textures/cobblestone.png' at thread -1
+Loading resource: res://textures/cobblestone_normal.png remapped: res://textures/cobblestone_normal.png
+Loading resource: res://.godot/imported/cobblestone_normal.png-69811d610da2ba0c1643bf8d9a1c2712.ctex remapped: res://.godot/imported/cobblestone_normal.png-69811d610da2ba0c1643bf8d9a1c2712.ctex
+Completed load for: 'res://textures/cobblestone_normal.png' remapped 'res://textures/cobblestone_normal.png' at thread -1
+Loading resource: res://textures/dungeon_mossstone.png remapped: res://textures/dungeon_mossstone.png
+Loading resource: res://.godot/imported/dungeon_mossstone.png-4284c085e79b24922b126ebe0b5df39a.ctex remapped: res://.godot/imported/dungeon_mossstone.png-4284c085e79b24922b126ebe0b5df39a.ctex
+Completed load for: 'res://textures/dungeon_mossstone.png' remapped 'res://textures/dungeon_mossstone.png' at thread -1
+Loading resource: res://textures/dungeon_mossstone_normal.png remapped: res://textures/dungeon_mossstone_normal.png
+Loading resource: res://.godot/imported/dungeon_mossstone_normal.png-08f47acdeb7667a7d81acd3fbb61756a.ctex remapped: res://.godot/imported/dungeon_mossstone_normal.png-08f47acdeb7667a7d81acd3fbb61756a.ctex
+Completed load for: 'res://textures/dungeon_mossstone_normal.png' remapped 'res://textures/dungeon_mossstone_normal.png' at thread -1
+Loading resource: res://textures/dungeon_wood.png remapped: res://textures/dungeon_wood.png
+Loading resource: res://.godot/imported/dungeon_wood.png-999762e0f802f2e200a40a56f0cb3c28.ctex remapped: res://.godot/imported/dungeon_wood.png-999762e0f802f2e200a40a56f0cb3c28.ctex
+Completed load for: 'res://textures/dungeon_wood.png' remapped 'res://textures/dungeon_wood.png' at thread -1
+Loading resource: res://textures/dungeon_wood_normal.png remapped: res://textures/dungeon_wood_normal.png
+Loading resource: res://.godot/imported/dungeon_wood_normal.png-a80698ed2141c1eaba1c6dbdf5b0b30e.ctex remapped: res://.godot/imported/dungeon_wood_normal.png-a80698ed2141c1eaba1c6dbdf5b0b30e.ctex
+Completed load for: 'res://textures/dungeon_wood_normal.png' remapped 'res://textures/dungeon_wood_normal.png' at thread -1
+Loading resource: res://textures/earth_path.png remapped: res://textures/earth_path.png
+Loading resource: res://.godot/imported/earth_path.png-eec8f271a739427e66c8ab78cc56c073.ctex remapped: res://.godot/imported/earth_path.png-eec8f271a739427e66c8ab78cc56c073.ctex
+Completed load for: 'res://textures/earth_path.png' remapped 'res://textures/earth_path.png' at thread -1
+Loading resource: res://textures/earth_path_normal.png remapped: res://textures/earth_path_normal.png
+Loading resource: res://.godot/imported/earth_path_normal.png-f2ff2f7c5dede16ea4722bdf807c62ae.ctex remapped: res://.godot/imported/earth_path_normal.png-f2ff2f7c5dede16ea4722bdf807c62ae.ctex
+Completed load for: 'res://textures/earth_path_normal.png' remapped 'res://textures/earth_path_normal.png' at thread -1
+Loading resource: res://textures/dungeon_iron.png remapped: res://textures/dungeon_iron.png
+Loading resource: res://.godot/imported/dungeon_iron.png-ab5cf961ceb0edc8fa2669feca29b7e9.ctex remapped: res://.godot/imported/dungeon_iron.png-ab5cf961ceb0edc8fa2669feca29b7e9.ctex
+Completed load for: 'res://textures/dungeon_iron.png' remapped 'res://textures/dungeon_iron.png' at thread -1
+Loading resource: res://textures/dungeon_iron_normal.png remapped: res://textures/dungeon_iron_normal.png
+Loading resource: res://.godot/imported/dungeon_iron_normal.png-68e3d02f886fdce549684abb45267a6c.ctex remapped: res://.godot/imported/dungeon_iron_normal.png-68e3d02f886fdce549684abb45267a6c.ctex
+Completed load for: 'res://textures/dungeon_iron_normal.png' remapped 'res://textures/dungeon_iron_normal.png' at thread -1
+Loading resource: res://world_assets/mechanisms/valdris_mill_waterwheel.glb remapped: res://world_assets/mechanisms/valdris_mill_waterwheel.glb
+Loading resource: res://.godot/imported/valdris_mill_waterwheel.glb-20eb548ae14ea1fce8457fd1c197fec7.scn remapped: res://.godot/imported/valdris_mill_waterwheel.glb-20eb548ae14ea1fce8457fd1c197fec7.scn
+Loading resource: res://world_assets/mechanisms/valdris_mill_waterwheel_ValdrisMillWaterwheel original weathering.png remapped: res://world_assets/mechanisms/valdris_mill_waterwheel_ValdrisMillWaterwheel original weathering.png
+Loading resource: res://.godot/imported/valdris_mill_waterwheel_ValdrisMillWaterwheel original weathering.png-39597790a4137dac7c80f4595e43a893.ctex remapped: res://.godot/imported/valdris_mill_waterwheel_ValdrisMillWaterwheel original weathering.png-39597790a4137dac7c80f4595e43a893.ctex
+Completed load for: 'res://world_assets/mechanisms/valdris_mill_waterwheel_ValdrisMillWaterwheel original weathering.png' remapped 'res://world_assets/mechanisms/valdris_mill_waterwheel_ValdrisMillWaterwheel original weathering.png' at thread -1
+Completed load for: 'res://world_assets/mechanisms/valdris_mill_waterwheel.glb' remapped 'res://world_assets/mechanisms/valdris_mill_waterwheel.glb' at thread -1
+Loading resource: res://world_assets/mechanisms/greyfen_sluice_gate.glb remapped: res://world_assets/mechanisms/greyfen_sluice_gate.glb
+Loading resource: res://.godot/imported/greyfen_sluice_gate.glb-5839513e0cb28641e88f624f31a34efe.scn remapped: res://.godot/imported/greyfen_sluice_gate.glb-5839513e0cb28641e88f624f31a34efe.scn
+Loading resource: res://world_assets/mechanisms/greyfen_sluice_gate_GreyfenSluiceGate original weathering.png remapped: res://world_assets/mechanisms/greyfen_sluice_gate_GreyfenSluiceGate original weathering.png
+Loading resource: res://.godot/imported/greyfen_sluice_gate_GreyfenSluiceGate original weathering.png-dd1a0877a5c925437a4f803b5d23f16e.ctex remapped: res://.godot/imported/greyfen_sluice_gate_GreyfenSluiceGate original weathering.png-dd1a0877a5c925437a4f803b5d23f16e.ctex
+Completed load for: 'res://world_assets/mechanisms/greyfen_sluice_gate_GreyfenSluiceGate original weathering.png' remapped 'res://world_assets/mechanisms/greyfen_sluice_gate_GreyfenSluiceGate original weathering.png' at thread -1
+Completed load for: 'res://world_assets/mechanisms/greyfen_sluice_gate.glb' remapped 'res://world_assets/mechanisms/greyfen_sluice_gate.glb' at thread -1
+Loading resource: res://world_assets/mechanisms/cinderwatch_quarry_lift.glb remapped: res://world_assets/mechanisms/cinderwatch_quarry_lift.glb
+Loading resource: res://.godot/imported/cinderwatch_quarry_lift.glb-3f424e46e98e6ab6f551409fc53e055d.scn remapped: res://.godot/imported/cinderwatch_quarry_lift.glb-3f424e46e98e6ab6f551409fc53e055d.scn
+Loading resource: res://world_assets/mechanisms/cinderwatch_quarry_lift_CinderwatchQuarryLift original weathering.png remapped: res://world_assets/mechanisms/cinderwatch_quarry_lift_CinderwatchQuarryLift original weathering.png
+Loading resource: res://.godot/imported/cinderwatch_quarry_lift_CinderwatchQuarryLift original weathering.png-1f00581ec99b6e1eb8d5d168b5b8936f.ctex remapped: res://.godot/imported/cinderwatch_quarry_lift_CinderwatchQuarryLift original weathering.png-1f00581ec99b6e1eb8d5d168b5b8936f.ctex
+Completed load for: 'res://world_assets/mechanisms/cinderwatch_quarry_lift_CinderwatchQuarryLift original weathering.png' remapped 'res://world_assets/mechanisms/cinderwatch_quarry_lift_CinderwatchQuarryLift original weathering.png' at thread -1
+Completed load for: 'res://world_assets/mechanisms/cinderwatch_quarry_lift.glb' remapped 'res://world_assets/mechanisms/cinderwatch_quarry_lift.glb' at thread -1
+Loading resource: res://world_assets/mechanisms/blackpine_signal_beacon.glb remapped: res://world_assets/mechanisms/blackpine_signal_beacon.glb
+Loading resource: res://.godot/imported/blackpine_signal_beacon.glb-acff1351d885d0f3fd64bf571e52fb7d.scn remapped: res://.godot/imported/blackpine_signal_beacon.glb-acff1351d885d0f3fd64bf571e52fb7d.scn
+Loading resource: res://world_assets/mechanisms/blackpine_signal_beacon_BlackpineSignalBeacon original weathering.png remapped: res://world_assets/mechanisms/blackpine_signal_beacon_BlackpineSignalBeacon original weathering.png
+Loading resource: res://.godot/imported/blackpine_signal_beacon_BlackpineSignalBeacon original weathering.png-282c4608ce80af827159316a836ec247.ctex remapped: res://.godot/imported/blackpine_signal_beacon_BlackpineSignalBeacon original weathering.png-282c4608ce80af827159316a836ec247.ctex
+Completed load for: 'res://world_assets/mechanisms/blackpine_signal_beacon_BlackpineSignalBeacon original weathering.png' remapped 'res://world_assets/mechanisms/blackpine_signal_beacon_BlackpineSignalBeacon original weathering.png' at thread -1
+Completed load for: 'res://world_assets/mechanisms/blackpine_signal_beacon.glb' remapped 'res://world_assets/mechanisms/blackpine_signal_beacon.glb' at thread -1
+Loading resource: res://textures/kael_burgundy_braid.png remapped: res://textures/kael_burgundy_braid.png
+Loading resource: res://.godot/imported/kael_burgundy_braid.png-1c059bd19918706eae616786589a07cd.ctex remapped: res://.godot/imported/kael_burgundy_braid.png-1c059bd19918706eae616786589a07cd.ctex
+Completed load for: 'res://textures/kael_burgundy_braid.png' remapped 'res://textures/kael_burgundy_braid.png' at thread -1
+Loading resource: res://characters/kael_whitewake.glb remapped: res://characters/kael_whitewake.glb
+Loading resource: res://.godot/imported/kael_whitewake.glb-2b504d201279227b70f8f8b9460a8517.scn remapped: res://.godot/imported/kael_whitewake.glb-2b504d201279227b70f8f8b9460a8517.scn
+Completed load for: 'res://characters/kael_whitewake.glb' remapped 'res://characters/kael_whitewake.glb' at thread -1
+Loading resource: res://scripts/player.gd remapped: res://scripts/player.gd
+Completed load for: 'res://scripts/player.gd' remapped 'res://scripts/player.gd' at thread -1
+Loading resource: res://audio/combat_blade_quick.wav remapped: res://audio/combat_blade_quick.wav
+Loading resource: res://.godot/imported/combat_blade_quick.wav-000717a2022f37213e4bed3989c7bc0b.sample remapped: res://.godot/imported/combat_blade_quick.wav-000717a2022f37213e4bed3989c7bc0b.sample
+Completed load for: 'res://audio/combat_blade_quick.wav' remapped 'res://audio/combat_blade_quick.wav' at thread -1
+Loading resource: res://textures/ui_ashen_sigil.svg remapped: res://textures/ui_ashen_sigil.svg
+Loading resource: res://.godot/imported/ui_ashen_sigil.svg-7b3b7adcafed36913b71cd6ba2f85b74.ctex remapped: res://.godot/imported/ui_ashen_sigil.svg-7b3b7adcafed36913b71cd6ba2f85b74.ctex
+Completed load for: 'res://textures/ui_ashen_sigil.svg' remapped 'res://textures/ui_ashen_sigil.svg' at thread -1
+Loading resource: res://scripts/campaign_director.gd remapped: res://scripts/campaign_director.gd
+Completed load for: 'res://scripts/campaign_director.gd' remapped 'res://scripts/campaign_director.gd' at thread -1
+Loading resource: res://scripts/retro_ui.gd remapped: res://scripts/retro_ui.gd
+Completed load for: 'res://scripts/retro_ui.gd' remapped 'res://scripts/retro_ui.gd' at thread -1
+Loading resource: res://scripts/expansion_v40.gd remapped: res://scripts/expansion_v40.gd
+Completed load for: 'res://scripts/expansion_v40.gd' remapped 'res://scripts/expansion_v40.gd' at thread -1
+Loading resource: res://scripts/gullwatch_city.gd remapped: res://scripts/gullwatch_city.gd
+Completed load for: 'res://scripts/gullwatch_city.gd' remapped 'res://scripts/gullwatch_city.gd' at thread -1
+Loading resource: res://textures/dungeon_ashbrick.png remapped: res://textures/dungeon_ashbrick.png
+Loading resource: res://.godot/imported/dungeon_ashbrick.png-bafdfa1b8f2815bf29525c54f52a31b4.ctex remapped: res://.godot/imported/dungeon_ashbrick.png-bafdfa1b8f2815bf29525c54f52a31b4.ctex
+Completed load for: 'res://textures/dungeon_ashbrick.png' remapped 'res://textures/dungeon_ashbrick.png' at thread -1
+Loading resource: res://textures/dungeon_ashbrick_normal.png remapped: res://textures/dungeon_ashbrick_normal.png
+Loading resource: res://.godot/imported/dungeon_ashbrick_normal.png-a7e99f196cb3a4298043096aef9b3424.ctex remapped: res://.godot/imported/dungeon_ashbrick_normal.png-a7e99f196cb3a4298043096aef9b3424.ctex
+Completed load for: 'res://textures/dungeon_ashbrick_normal.png' remapped 'res://textures/dungeon_ashbrick_normal.png' at thread -1
+Loading resource: res://textures/dungeon_saltstone.png remapped: res://textures/dungeon_saltstone.png
+Loading resource: res://.godot/imported/dungeon_saltstone.png-0a897f8c326680363da6420ce6d2eafd.ctex remapped: res://.godot/imported/dungeon_saltstone.png-0a897f8c326680363da6420ce6d2eafd.ctex
+Completed load for: 'res://textures/dungeon_saltstone.png' remapped 'res://textures/dungeon_saltstone.png' at thread -1
+Loading resource: res://textures/dungeon_saltstone_normal.png remapped: res://textures/dungeon_saltstone_normal.png
+Loading resource: res://.godot/imported/dungeon_saltstone_normal.png-d93f96e9706ff282797a5882cca0a697.ctex remapped: res://.godot/imported/dungeon_saltstone_normal.png-d93f96e9706ff282797a5882cca0a697.ctex
+Completed load for: 'res://textures/dungeon_saltstone_normal.png' remapped 'res://textures/dungeon_saltstone_normal.png' at thread -1
+Loading resource: res://characters/greyfen_marsh_heron.glb remapped: res://characters/greyfen_marsh_heron.glb
+Loading resource: res://.godot/imported/greyfen_marsh_heron.glb-3ab85174e86f3be438b4116c407e619e.scn remapped: res://.godot/imported/greyfen_marsh_heron.glb-3ab85174e86f3be438b4116c407e619e.scn
+Loading resource: res://characters/greyfen_marsh_heron_Original regional coat.png remapped: res://characters/greyfen_marsh_heron_Original regional coat.png
+Loading resource: res://.godot/imported/greyfen_marsh_heron_Original regional coat.png-10eb70aee22043e86b5ba8d9da3271fc.ctex remapped: res://.godot/imported/greyfen_marsh_heron_Original regional coat.png-10eb70aee22043e86b5ba8d9da3271fc.ctex
+Completed load for: 'res://characters/greyfen_marsh_heron_Original regional coat.png' remapped 'res://characters/greyfen_marsh_heron_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/greyfen_marsh_heron.glb' remapped 'res://characters/greyfen_marsh_heron.glb' at thread -1
+Loading resource: res://characters/blackpine_forest_stag.glb remapped: res://characters/blackpine_forest_stag.glb
+Loading resource: res://.godot/imported/blackpine_forest_stag.glb-c408aa773c1944dee47a365d780169ef.scn remapped: res://.godot/imported/blackpine_forest_stag.glb-c408aa773c1944dee47a365d780169ef.scn
+Loading resource: res://characters/blackpine_forest_stag_Original regional coat.png remapped: res://characters/blackpine_forest_stag_Original regional coat.png
+Loading resource: res://.godot/imported/blackpine_forest_stag_Original regional coat.png-ec350317ae3879f5d9a48edcd88b1300.ctex remapped: res://.godot/imported/blackpine_forest_stag_Original regional coat.png-ec350317ae3879f5d9a48edcd88b1300.ctex
+Completed load for: 'res://characters/blackpine_forest_stag_Original regional coat.png' remapped 'res://characters/blackpine_forest_stag_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/blackpine_forest_stag.glb' remapped 'res://characters/blackpine_forest_stag.glb' at thread -1
+Loading resource: res://characters/valdris_meadow_stoat.glb remapped: res://characters/valdris_meadow_stoat.glb
+Loading resource: res://.godot/imported/valdris_meadow_stoat.glb-553d25f54aabd89575703bc73dcd05fe.scn remapped: res://.godot/imported/valdris_meadow_stoat.glb-553d25f54aabd89575703bc73dcd05fe.scn
+Loading resource: res://characters/valdris_meadow_stoat_Original regional coat.png remapped: res://characters/valdris_meadow_stoat_Original regional coat.png
+Loading resource: res://.godot/imported/valdris_meadow_stoat_Original regional coat.png-0fb15d9dd890cc131b8dc444b2d7f722.ctex remapped: res://.godot/imported/valdris_meadow_stoat_Original regional coat.png-0fb15d9dd890cc131b8dc444b2d7f722.ctex
+Completed load for: 'res://characters/valdris_meadow_stoat_Original regional coat.png' remapped 'res://characters/valdris_meadow_stoat_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/valdris_meadow_stoat.glb' remapped 'res://characters/valdris_meadow_stoat.glb' at thread -1
+Loading resource: res://characters/cinderwatch_ash_goat.glb remapped: res://characters/cinderwatch_ash_goat.glb
+Loading resource: res://.godot/imported/cinderwatch_ash_goat.glb-7c9a08be6af88d588b07589a72daad9d.scn remapped: res://.godot/imported/cinderwatch_ash_goat.glb-7c9a08be6af88d588b07589a72daad9d.scn
+Loading resource: res://characters/cinderwatch_ash_goat_Original regional coat.png remapped: res://characters/cinderwatch_ash_goat_Original regional coat.png
+Loading resource: res://.godot/imported/cinderwatch_ash_goat_Original regional coat.png-711e1e3a400bf56f96dbd26022335877.ctex remapped: res://.godot/imported/cinderwatch_ash_goat_Original regional coat.png-711e1e3a400bf56f96dbd26022335877.ctex
+Completed load for: 'res://characters/cinderwatch_ash_goat_Original regional coat.png' remapped 'res://characters/cinderwatch_ash_goat_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/cinderwatch_ash_goat.glb' remapped 'res://characters/cinderwatch_ash_goat.glb' at thread -1
+Loading resource: res://characters/sunmere_burrow_hare.glb remapped: res://characters/sunmere_burrow_hare.glb
+Loading resource: res://.godot/imported/sunmere_burrow_hare.glb-cbe339a43210e18bb7d4e30c7914d00c.scn remapped: res://.godot/imported/sunmere_burrow_hare.glb-cbe339a43210e18bb7d4e30c7914d00c.scn
+Loading resource: res://characters/sunmere_burrow_hare_Original regional coat.png remapped: res://characters/sunmere_burrow_hare_Original regional coat.png
+Loading resource: res://.godot/imported/sunmere_burrow_hare_Original regional coat.png-f4d10050b99fd02ceaae6787b4569dad.ctex remapped: res://.godot/imported/sunmere_burrow_hare_Original regional coat.png-f4d10050b99fd02ceaae6787b4569dad.ctex
+Completed load for: 'res://characters/sunmere_burrow_hare_Original regional coat.png' remapped 'res://characters/sunmere_burrow_hare_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/sunmere_burrow_hare.glb' remapped 'res://characters/sunmere_burrow_hare.glb' at thread -1
+Loading resource: res://characters/high_crown_snow_fox.glb remapped: res://characters/high_crown_snow_fox.glb
+Loading resource: res://.godot/imported/high_crown_snow_fox.glb-d3de5b2b0fb55d6f0eb38d4063dd6a2e.scn remapped: res://.godot/imported/high_crown_snow_fox.glb-d3de5b2b0fb55d6f0eb38d4063dd6a2e.scn
+Loading resource: res://characters/high_crown_snow_fox_Original regional coat.png remapped: res://characters/high_crown_snow_fox_Original regional coat.png
+Loading resource: res://.godot/imported/high_crown_snow_fox_Original regional coat.png-84b1ac6b190ee46c43f57fc2f414bf28.ctex remapped: res://.godot/imported/high_crown_snow_fox_Original regional coat.png-84b1ac6b190ee46c43f57fc2f414bf28.ctex
+Completed load for: 'res://characters/high_crown_snow_fox_Original regional coat.png' remapped 'res://characters/high_crown_snow_fox_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/high_crown_snow_fox.glb' remapped 'res://characters/high_crown_snow_fox.glb' at thread -1
+Loading resource: res://characters/cliff_gull.glb remapped: res://characters/cliff_gull.glb
+Loading resource: res://.godot/imported/cliff_gull.glb-4e6a944c7597307fdc842f642c8ea8fa.scn remapped: res://.godot/imported/cliff_gull.glb-4e6a944c7597307fdc842f642c8ea8fa.scn
+Loading resource: res://characters/cliff_gull_Original regional coat.png remapped: res://characters/cliff_gull_Original regional coat.png
+Loading resource: res://.godot/imported/cliff_gull_Original regional coat.png-75679c049c25f87333d51aec3456683a.ctex remapped: res://.godot/imported/cliff_gull_Original regional coat.png-75679c049c25f87333d51aec3456683a.ctex
+Completed load for: 'res://characters/cliff_gull_Original regional coat.png' remapped 'res://characters/cliff_gull_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/cliff_gull.glb' remapped 'res://characters/cliff_gull.glb' at thread -1
+Loading resource: res://characters/quaternius/sunmere_longhorn_bull.gltf remapped: res://characters/quaternius/sunmere_longhorn_bull.gltf
+Loading resource: res://.godot/imported/sunmere_longhorn_bull.gltf-a8de4311b2fc24263f8b16cd12408088.scn remapped: res://.godot/imported/sunmere_longhorn_bull.gltf-a8de4311b2fc24263f8b16cd12408088.scn
+Completed load for: 'res://characters/quaternius/sunmere_longhorn_bull.gltf' remapped 'res://characters/quaternius/sunmere_longhorn_bull.gltf' at thread -1
+Loading resource: res://characters/quaternius/sunmere_dusk_wool_alpaca.gltf remapped: res://characters/quaternius/sunmere_dusk_wool_alpaca.gltf
+Loading resource: res://.godot/imported/sunmere_dusk_wool_alpaca.gltf-2d5aea4d550b7de14981baa5d22403de.scn remapped: res://.godot/imported/sunmere_dusk_wool_alpaca.gltf-2d5aea4d550b7de14981baa5d22403de.scn
+Completed load for: 'res://characters/quaternius/sunmere_dusk_wool_alpaca.gltf' remapped 'res://characters/quaternius/sunmere_dusk_wool_alpaca.gltf' at thread -1
+Loading resource: res://characters/quaternius/highcrown_wickrunner_husky.gltf remapped: res://characters/quaternius/highcrown_wickrunner_husky.gltf
+Loading resource: res://.godot/imported/highcrown_wickrunner_husky.gltf-5d167167572e3ee0387087611b0dd757.scn remapped: res://.godot/imported/highcrown_wickrunner_husky.gltf-5d167167572e3ee0387087611b0dd757.scn
+Completed load for: 'res://characters/quaternius/highcrown_wickrunner_husky.gltf' remapped 'res://characters/quaternius/highcrown_wickrunner_husky.gltf' at thread -1
+Loading resource: res://characters/southwatch_tideback_tortoise.glb remapped: res://characters/southwatch_tideback_tortoise.glb
+Loading resource: res://.godot/imported/southwatch_tideback_tortoise.glb-1872d1e1eba419462f3c406a9be6349b.scn remapped: res://.godot/imported/southwatch_tideback_tortoise.glb-1872d1e1eba419462f3c406a9be6349b.scn
+Loading resource: res://characters/southwatch_tideback_tortoise_Original regional coat.png remapped: res://characters/southwatch_tideback_tortoise_Original regional coat.png
+Loading resource: res://.godot/imported/southwatch_tideback_tortoise_Original regional coat.png-566c4dafc7bf7ed20cc32d8955b6e258.ctex remapped: res://.godot/imported/southwatch_tideback_tortoise_Original regional coat.png-566c4dafc7bf7ed20cc32d8955b6e258.ctex
+Completed load for: 'res://characters/southwatch_tideback_tortoise_Original regional coat.png' remapped 'res://characters/southwatch_tideback_tortoise_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/southwatch_tideback_tortoise.glb' remapped 'res://characters/southwatch_tideback_tortoise.glb' at thread -1
+Loading resource: res://characters/valdris_millstream_otter.glb remapped: res://characters/valdris_millstream_otter.glb
+Loading resource: res://.godot/imported/valdris_millstream_otter.glb-84f8faf7d1c7e1f2e6834c54e3302ac3.scn remapped: res://.godot/imported/valdris_millstream_otter.glb-84f8faf7d1c7e1f2e6834c54e3302ac3.scn
+Loading resource: res://characters/valdris_millstream_otter_Original regional coat.png remapped: res://characters/valdris_millstream_otter_Original regional coat.png
+Loading resource: res://.godot/imported/valdris_millstream_otter_Original regional coat.png-38cc1fe9d3e8f3ae836e3029d4459fba.ctex remapped: res://.godot/imported/valdris_millstream_otter_Original regional coat.png-38cc1fe9d3e8f3ae836e3029d4459fba.ctex
+Completed load for: 'res://characters/valdris_millstream_otter_Original regional coat.png' remapped 'res://characters/valdris_millstream_otter_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/valdris_millstream_otter.glb' remapped 'res://characters/valdris_millstream_otter.glb' at thread -1
+Loading resource: res://characters/crownscar_soot_moth.glb remapped: res://characters/crownscar_soot_moth.glb
+Loading resource: res://.godot/imported/crownscar_soot_moth.glb-0d55459d7989fb77816f3c9b8e8e0b72.scn remapped: res://.godot/imported/crownscar_soot_moth.glb-0d55459d7989fb77816f3c9b8e8e0b72.scn
+Loading resource: res://characters/crownscar_soot_moth_Original regional coat.png remapped: res://characters/crownscar_soot_moth_Original regional coat.png
+Loading resource: res://.godot/imported/crownscar_soot_moth_Original regional coat.png-5f6acdfe1d46a50ce53196a90b0d2a4e.ctex remapped: res://.godot/imported/crownscar_soot_moth_Original regional coat.png-5f6acdfe1d46a50ce53196a90b0d2a4e.ctex
+Completed load for: 'res://characters/crownscar_soot_moth_Original regional coat.png' remapped 'res://characters/crownscar_soot_moth_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/crownscar_soot_moth.glb' remapped 'res://characters/crownscar_soot_moth.glb' at thread -1
+Loading resource: res://characters/blackpine_pine_marten.glb remapped: res://characters/blackpine_pine_marten.glb
+Loading resource: res://.godot/imported/blackpine_pine_marten.glb-2119c4848476cc8fb2419d73c6902e46.scn remapped: res://.godot/imported/blackpine_pine_marten.glb-2119c4848476cc8fb2419d73c6902e46.scn
+Loading resource: res://characters/blackpine_pine_marten_Original regional coat.png remapped: res://characters/blackpine_pine_marten_Original regional coat.png
+Loading resource: res://.godot/imported/blackpine_pine_marten_Original regional coat.png-55106fef143f93409a51918d83c20542.ctex remapped: res://.godot/imported/blackpine_pine_marten_Original regional coat.png-55106fef143f93409a51918d83c20542.ctex
+Completed load for: 'res://characters/blackpine_pine_marten_Original regional coat.png' remapped 'res://characters/blackpine_pine_marten_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/blackpine_pine_marten.glb' remapped 'res://characters/blackpine_pine_marten.glb' at thread -1
+Loading resource: res://characters/westreach_scree_skink.glb remapped: res://characters/westreach_scree_skink.glb
+Loading resource: res://.godot/imported/westreach_scree_skink.glb-d0f548062d7698a7f40390b80f32d968.scn remapped: res://.godot/imported/westreach_scree_skink.glb-d0f548062d7698a7f40390b80f32d968.scn
+Loading resource: res://characters/westreach_scree_skink_Original regional coat.png remapped: res://characters/westreach_scree_skink_Original regional coat.png
+Loading resource: res://.godot/imported/westreach_scree_skink_Original regional coat.png-534c0921cdd401ac437c16741c27e4d1.ctex remapped: res://.godot/imported/westreach_scree_skink_Original regional coat.png-534c0921cdd401ac437c16741c27e4d1.ctex
+Completed load for: 'res://characters/westreach_scree_skink_Original regional coat.png' remapped 'res://characters/westreach_scree_skink_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/westreach_scree_skink.glb' remapped 'res://characters/westreach_scree_skink.glb' at thread -1
+Loading resource: res://characters/sunmere_harvest_badger.glb remapped: res://characters/sunmere_harvest_badger.glb
+Loading resource: res://.godot/imported/sunmere_harvest_badger.glb-e6f6230a31398f659897dd2224943c91.scn remapped: res://.godot/imported/sunmere_harvest_badger.glb-e6f6230a31398f659897dd2224943c91.scn
+Loading resource: res://characters/sunmere_harvest_badger_Original regional coat.png remapped: res://characters/sunmere_harvest_badger_Original regional coat.png
+Loading resource: res://.godot/imported/sunmere_harvest_badger_Original regional coat.png-b0b2818b9d0146b6841a92b7c50a19ef.ctex remapped: res://.godot/imported/sunmere_harvest_badger_Original regional coat.png-b0b2818b9d0146b6841a92b7c50a19ef.ctex
+Completed load for: 'res://characters/sunmere_harvest_badger_Original regional coat.png' remapped 'res://characters/sunmere_harvest_badger_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/sunmere_harvest_badger.glb' remapped 'res://characters/sunmere_harvest_badger.glb' at thread -1
+Loading resource: res://characters/southwatch_keel_crab.glb remapped: res://characters/southwatch_keel_crab.glb
+Loading resource: res://.godot/imported/southwatch_keel_crab.glb-511ca9d46be32c5fc3253c9b44017f14.scn remapped: res://.godot/imported/southwatch_keel_crab.glb-511ca9d46be32c5fc3253c9b44017f14.scn
+Loading resource: res://characters/southwatch_keel_crab_Original regional coat.png remapped: res://characters/southwatch_keel_crab_Original regional coat.png
+Loading resource: res://.godot/imported/southwatch_keel_crab_Original regional coat.png-705981246ca0b16b0b695a64422067ec.ctex remapped: res://.godot/imported/southwatch_keel_crab_Original regional coat.png-705981246ca0b16b0b695a64422067ec.ctex
+Completed load for: 'res://characters/southwatch_keel_crab_Original regional coat.png' remapped 'res://characters/southwatch_keel_crab_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/southwatch_keel_crab.glb' remapped 'res://characters/southwatch_keel_crab.glb' at thread -1
+Loading resource: res://characters/highcrown_snow_grouse.glb remapped: res://characters/highcrown_snow_grouse.glb
+Loading resource: res://.godot/imported/highcrown_snow_grouse.glb-3dc45e431e5c753b582ca2a4b46ca94b.scn remapped: res://.godot/imported/highcrown_snow_grouse.glb-3dc45e431e5c753b582ca2a4b46ca94b.scn
+Loading resource: res://characters/highcrown_snow_grouse_Original regional coat.png remapped: res://characters/highcrown_snow_grouse_Original regional coat.png
+Loading resource: res://.godot/imported/highcrown_snow_grouse_Original regional coat.png-06978c5e04e0aaca9b77c5b5c2f8183d.ctex remapped: res://.godot/imported/highcrown_snow_grouse_Original regional coat.png-06978c5e04e0aaca9b77c5b5c2f8183d.ctex
+Completed load for: 'res://characters/highcrown_snow_grouse_Original regional coat.png' remapped 'res://characters/highcrown_snow_grouse_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/highcrown_snow_grouse.glb' remapped 'res://characters/highcrown_snow_grouse.glb' at thread -1
+Loading resource: res://characters/valdris_ash_shouldered_crow.glb remapped: res://characters/valdris_ash_shouldered_crow.glb
+Loading resource: res://.godot/imported/valdris_ash_shouldered_crow.glb-0d1321033d7edd185403dd4c302231dd.scn remapped: res://.godot/imported/valdris_ash_shouldered_crow.glb-0d1321033d7edd185403dd4c302231dd.scn
+Loading resource: res://characters/valdris_ash_shouldered_crow_Original regional coat.png remapped: res://characters/valdris_ash_shouldered_crow_Original regional coat.png
+Loading resource: res://.godot/imported/valdris_ash_shouldered_crow_Original regional coat.png-1a3a1f478eda4dcd2a668dab414f84dd.ctex remapped: res://.godot/imported/valdris_ash_shouldered_crow_Original regional coat.png-1a3a1f478eda4dcd2a668dab414f84dd.ctex
+Completed load for: 'res://characters/valdris_ash_shouldered_crow_Original regional coat.png' remapped 'res://characters/valdris_ash_shouldered_crow_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/valdris_ash_shouldered_crow.glb' remapped 'res://characters/valdris_ash_shouldered_crow.glb' at thread -1
+Loading resource: res://textures/ilyra_saltglass_weave.png remapped: res://textures/ilyra_saltglass_weave.png
+Loading resource: res://.godot/imported/ilyra_saltglass_weave.png-9605d4f93a52975e23288ecbf64c4a68.ctex remapped: res://.godot/imported/ilyra_saltglass_weave.png-9605d4f93a52975e23288ecbf64c4a68.ctex
+Completed load for: 'res://textures/ilyra_saltglass_weave.png' remapped 'res://textures/ilyra_saltglass_weave.png' at thread -1
+Loading resource: res://textures/noll_boatwright_wool.png remapped: res://textures/noll_boatwright_wool.png
+Loading resource: res://.godot/imported/noll_boatwright_wool.png-b9b9405c238ca0a123d379e04acb2f0a.ctex remapped: res://.godot/imported/noll_boatwright_wool.png-b9b9405c238ca0a123d379e04acb2f0a.ctex
+Completed load for: 'res://textures/noll_boatwright_wool.png' remapped 'res://textures/noll_boatwright_wool.png' at thread -1
+Loading resource: res://textures/sella_springkeeper_linen.png remapped: res://textures/sella_springkeeper_linen.png
+Loading resource: res://.godot/imported/sella_springkeeper_linen.png-f81a3b782e4c006122ff9ab11ea8d882.ctex remapped: res://.godot/imported/sella_springkeeper_linen.png-f81a3b782e4c006122ff9ab11ea8d882.ctex
+Completed load for: 'res://textures/sella_springkeeper_linen.png' remapped 'res://textures/sella_springkeeper_linen.png' at thread -1
+Loading resource: res://textures/aldric_ashuniform.png remapped: res://textures/aldric_ashuniform.png
+Loading resource: res://.godot/imported/aldric_ashuniform.png-b6d13f2434b3a9d23f5e75a00924622b.ctex remapped: res://.godot/imported/aldric_ashuniform.png-b6d13f2434b3a9d23f5e75a00924622b.ctex
+Completed load for: 'res://textures/aldric_ashuniform.png' remapped 'res://textures/aldric_ashuniform.png' at thread -1
+Loading resource: res://characters/aldric_roadwarden.glb remapped: res://characters/aldric_roadwarden.glb
+Loading resource: res://.godot/imported/aldric_roadwarden.glb-f74790cf947254448a151fca205c8189.scn remapped: res://.godot/imported/aldric_roadwarden.glb-f74790cf947254448a151fca205c8189.scn
+Loading resource: res://characters/aldric_roadwarden_Original regional coat.png remapped: res://characters/aldric_roadwarden_Original regional coat.png
+Loading resource: res://.godot/imported/aldric_roadwarden_Original regional coat.png-d028a4601c787e064e391a318108ef5e.ctex remapped: res://.godot/imported/aldric_roadwarden_Original regional coat.png-d028a4601c787e064e391a318108ef5e.ctex
+Completed load for: 'res://characters/aldric_roadwarden_Original regional coat.png' remapped 'res://characters/aldric_roadwarden_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/aldric_roadwarden.glb' remapped 'res://characters/aldric_roadwarden.glb' at thread -1
+Loading resource: res://textures/rook_archivecloth.png remapped: res://textures/rook_archivecloth.png
+Loading resource: res://.godot/imported/rook_archivecloth.png-ef1c04e4e276e96080f9fed65e32db9b.ctex remapped: res://.godot/imported/rook_archivecloth.png-ef1c04e4e276e96080f9fed65e32db9b.ctex
+Completed load for: 'res://textures/rook_archivecloth.png' remapped 'res://textures/rook_archivecloth.png' at thread -1
+Loading resource: res://characters/ysabet_rook.glb remapped: res://characters/ysabet_rook.glb
+Loading resource: res://.godot/imported/ysabet_rook.glb-9860df64008dd7bed9289edc4257ac56.scn remapped: res://.godot/imported/ysabet_rook.glb-9860df64008dd7bed9289edc4257ac56.scn
+Loading resource: res://characters/ysabet_rook_Original regional coat.png remapped: res://characters/ysabet_rook_Original regional coat.png
+Loading resource: res://.godot/imported/ysabet_rook_Original regional coat.png-4e114f53b720e1b686974b5afe2c9bc9.ctex remapped: res://.godot/imported/ysabet_rook_Original regional coat.png-4e114f53b720e1b686974b5afe2c9bc9.ctex
+Completed load for: 'res://characters/ysabet_rook_Original regional coat.png' remapped 'res://characters/ysabet_rook_Original regional coat.png' at thread -1
+Completed load for: 'res://characters/ysabet_rook.glb' remapped 'res://characters/ysabet_rook.glb' at thread -1
+Loading resource: res://textures/marden_refugewool.png remapped: res://textures/marden_refugewool.png
+Loading resource: res://.godot/imported/marden_refugewool.png-e06112c5e7f92adaebc453e049e0b5de.ctex remapped: res://.godot/imported/marden_refugewool.png-e06112c5e7f92adaebc453e049e0b5de.ctex
+Completed load for: 'res://textures/marden_refugewool.png' remapped 'res://textures/marden_refugewool.png' at thread -1
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"

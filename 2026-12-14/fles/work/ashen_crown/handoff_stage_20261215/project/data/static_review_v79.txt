@@ -1,0 +1,13 @@
+The Ashen Crown v79 static review
+
+Verified by source inspection:
+- Shared modular humanoid rigs now include ambient sleep, greet, fear, prayer, gathering, smithing, sitting and injured-idle clips.
+- Persistent NPC schedule state selects sleep and occupation-specific work loops.
+- Travelling residents retain walk/run locomotion; frightened residents select a looping fear pose while fleeing.
+- NPC dialogue interactions dispatch the talk clip.
+- Existing per-actor action-animation locks continue to protect one-shot actions from schedule-driven animation selection.
+- Project files, world content, saves and existing gameplay systems are retained; changes are scoped to animation data, NPC state selection, metadata and documentation.
+
+Not verified:
+- Godot 4.3 executable is unavailable in this environment. GDScript parser, import, AnimationPlayer runtime paths, visual blending, dialogue playtest, save/load and performance regression remain pending.
+- Rigs remain rigid-segment modular meshes, not skin-weighted deformation. Sitting and sleep are pose loops only; they do not yet reposition actors onto authored furniture or beds.
