@@ -6,6 +6,8 @@ class_name GullwatchCity
 
 var world: Node3D
 var expansion: Node3D
+var _ferry_outcome_panel: MeshInstance3D
+var _ferry_outcome_label: Label3D
 
 
 func initialize(owner_world: Node3D, owner_expansion: Node3D) -> void:
@@ -14,6 +16,7 @@ func initialize(owner_world: Node3D, owner_expansion: Node3D) -> void:
 	name = "GullwatchCityDistrict"
 	_build_watch_quarter_and_gatehouse()
 	_build_market_row()
+	_build_route_fingerpost()
 	_build_ropewalk_and_lower_harbor()
 	_build_harbor_quay_and_piers()
 	_build_moored_ferry()
@@ -112,6 +115,35 @@ func _build_market_row() -> void:
 	_build_townhouse(Vector3(-304.0, 0.0, 48.0), Vector2(9.2, 8.2), Color(0.32, 0.35, 0.37), "GULLWATCH HARBOR ARCHIVE")
 	_build_townhouse(Vector3(-272.0, 0.0, 22.0), Vector2(10.0, 8.4), Color(0.42, 0.31, 0.22), "TIDEWATCH INN")
 	_build_townhouse(Vector3(-271.0, 0.0, -8.0), Vector2(8.0, 7.0), Color(0.35, 0.33, 0.30), "")
+
+
+func _build_route_fingerpost() -> void:
+	var post := Node3D.new()
+	post.name = "GullwatchRouteFingerpost"
+	post.position = Vector3(-309.0, _ground_y(-309.0, 20.0), 20.0)
+	add_child(post)
+
+	var timber := _tex("res://textures/timber_dark.png", Color(0.66, 0.49, 0.32), 1.0)
+	var iron := _tex("res://textures/iron_aged.png", Color(0.67, 0.62, 0.50), 1.0)
+	var post_mesh := _decor(post, Vector3(0.28, 3.2, 0.28), Vector3(0.0, 1.6, 0.0), timber)
+	post_mesh.name = "Post"
+	for direction in [
+		{"name": "GateMarket", "text": "GATE / MARKET  >", "y": 2.25},
+		{"name": "QuayFerry", "text": "<  QUAY / FERRY", "y": 1.42},
+	]:
+		var board_y := float(direction["y"])
+		var board := _decor(post, Vector3(3.3, 0.68, 0.18), Vector3(0.0, board_y, 0.0), timber)
+		board.name = str(direction["name"], "Board")
+		_decor(post, Vector3(3.0, 0.08, 0.20), Vector3(0.0, board_y - 0.29, -0.02), iron)
+		var label := Label3D.new()
+		label.name = str(direction["name"], "Label")
+		label.text = str(direction["text"])
+		label.position = Vector3(0.0, board_y, -0.12)
+		label.font_size = 20
+		label.outline_size = 5
+		label.modulate = Color(0.96, 0.86, 0.66)
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		post.add_child(label)
 
 
 func _build_townhouse(pos: Vector3, footprint: Vector2, tint: Color, sign_text: String) -> void:
@@ -478,13 +510,32 @@ func _build_moored_ferry() -> void:
 	_solid(self, Vector3(14.6, 0.28, 4.6), ship_pos + Vector3(0.0, 0.16, 0.0), deck_mat)
 	# Bow & stern rails + cabin.
 	_solid(self, Vector3(4.2, 1.9, 3.6), ship_pos + Vector3(4.8, 1.05, 0.0), hull_mat)
-	_solid(self, Vector3(15.6, 0.7, 0.24), ship_pos + Vector3(0.0, 0.55, -2.35), hull_mat)
+	var gangplank_center_x := -382.5
+	var gangplank_width := 2.2
+	var rail_left_x := ship_pos.x - 7.8
+	var rail_right_x := ship_pos.x + 7.8
+	var opening_left_x := gangplank_center_x - gangplank_width * 0.5
+	var opening_right_x := gangplank_center_x + gangplank_width * 0.5
+	var left_rail_width := opening_left_x - rail_left_x
+	var right_rail_width := rail_right_x - opening_right_x
+	_solid(
+		self,
+		Vector3(left_rail_width, 0.7, 0.24),
+		Vector3(rail_left_x + left_rail_width * 0.5, ship_pos.y + 0.55, ship_pos.z - 2.35),
+		hull_mat
+	)
+	_solid(
+		self,
+		Vector3(right_rail_width, 0.7, 0.24),
+		Vector3(opening_right_x + right_rail_width * 0.5, ship_pos.y + 0.55, ship_pos.z - 2.35),
+		hull_mat
+	)
 	_solid(self, Vector3(15.6, 0.7, 0.24), ship_pos + Vector3(0.0, 0.55, 2.35), hull_mat)
 	# Gangplank connecting pier (z=45.6) to ferry deck (z=48.2).
 	var pier_top := quay_y - 0.35 + 0.225
 	var ferry_top := deck_y + 0.30
 	var gangplank_top := lerpf(pier_top, ferry_top, 0.5)
-	_solid(self, Vector3(2.2, 0.18, 3.8), Vector3(-382.5, gangplank_top - 0.09, 46.8), deck_mat)
+	_solid(self, Vector3(gangplank_width, 0.18, 3.8), Vector3(gangplank_center_x, gangplank_top - 0.09, 46.8), deck_mat)
 
 	# Mast, yardarm, furled sail, and ship banner.
 	_decor(self, Vector3(0.36, 10.5, 0.36), ship_pos + Vector3(-1.2, 5.2, 0.0), hull_mat)
@@ -499,6 +550,54 @@ func _build_moored_ferry() -> void:
 	ship_label.outline_size = 6
 	ship_label.modulate = Color(0.94, 0.84, 0.62)
 	add_child(ship_label)
+
+	var outcome_sign := Node3D.new()
+	outcome_sign.name = "TavinFerryOutcomeSign"
+	outcome_sign.position = ship_pos + Vector3(4.8, 1.1, -1.95)
+	add_child(outcome_sign)
+	_ferry_outcome_panel = _decor(
+		outcome_sign,
+		Vector3(3.4, 1.0, 0.14),
+		Vector3.ZERO,
+		_mat(Color(0.22, 0.25, 0.26), 0.9)
+	)
+	_ferry_outcome_panel.name = "OutcomeSlate"
+	_ferry_outcome_panel.visible = false
+	_ferry_outcome_label = Label3D.new()
+	_ferry_outcome_label.name = "OutcomeLabel"
+	_ferry_outcome_label.position = Vector3(0.0, 0.0, -0.09)
+	_ferry_outcome_label.font_size = 22
+	_ferry_outcome_label.outline_size = 5
+	_ferry_outcome_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_ferry_outcome_label.visible = false
+	outcome_sign.add_child(_ferry_outcome_label)
+
+
+func set_tavin_ferry_outcome(outcome_id: String) -> bool:
+	var outcomes := {
+		"tavin_ferry_sealed": ["SEALED MANIFEST", Color(0.94, 0.84, 0.62)],
+		"tavin_ferry_false_tally": ["FALSE TALLY", Color(0.91, 0.48, 0.35)],
+		"tavin_ferry_public_challenge": ["PUBLIC CHALLENGE", Color(0.56, 0.82, 0.91)],
+	}
+	if not outcomes.has(outcome_id) or not is_instance_valid(_ferry_outcome_label) or not is_instance_valid(_ferry_outcome_panel):
+		return false
+
+	var outcome: Array = outcomes[outcome_id]
+	if str(_ferry_outcome_label.get_meta("outcome_id", "")) == outcome_id:
+		return true
+	_ferry_outcome_label.text = outcome[0]
+	_ferry_outcome_label.modulate = outcome[1]
+	_ferry_outcome_panel.visible = true
+	_ferry_outcome_label.visible = true
+	_ferry_outcome_label.set_meta("outcome_id", outcome_id)
+	return true
+
+func clear_tavin_ferry_outcome() -> void:
+	if is_instance_valid(_ferry_outcome_panel):
+		_ferry_outcome_panel.visible = false
+	if is_instance_valid(_ferry_outcome_label):
+		_ferry_outcome_label.visible = false
+		_ferry_outcome_label.set_meta("outcome_id", "")
 
 
 func _build_seawatch_climb_route() -> void:

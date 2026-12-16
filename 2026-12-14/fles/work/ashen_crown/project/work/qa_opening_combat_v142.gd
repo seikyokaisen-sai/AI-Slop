@@ -57,14 +57,33 @@ func _run() -> void:
 	assert(int(world.get("quest_stage")) == 2, "Defeating the story enemy through combat should advance the mill investigation.")
 	assert(bool(world.get("loot_spawned")), "The Hollowborn should create its one-time story cache.")
 	assert(str(world.get("objective")).contains("memory seal"), "Combat should reveal the Memory Seal objective.")
-	player.global_position = Vector3(-3.0, float(world.call("_terrain_height", -3.0, 24.0)) + 0.08, 24.0)
+	var expansion := world.get_node("V40OpenWorldExpansion")
+	player.global_position = Vector3(0.0, float(world.call("_terrain_height", 0.0, 28.0)) + 0.08, 28.0)
+	player.global_rotation.y = PI
+	player.set("yaw", PI)
+	player.set_physics_process(true)
+	for _frame in range(40):
+		await physics_frame
+	player.set_physics_process(false)
+	assert(str(expansion.get("current_interior")) == "Valdris Mill", "Defeating the Hollowborn should open a physical route into the mill.")
+	assert(not world.get_node("Memory Seal").visible, "The exterior seal should move out of sight while its interior scene is active.")
+	player.global_position = Vector3(0.0, -999.95, 0.0)
 	player.global_rotation.y = PI
 	player.set("yaw", PI)
 	await physics_frame
 	var seal_target := player.call("_interaction_target_for_camera", camera) as Area3D
-	assert(seal_target != null and str(seal_target.get_meta("npc_name", "")) == "Memory Seal", "The post-fight Memory Seal should be targetable in the world.")
+	assert(seal_target != null and str(seal_target.get_meta("npc_name", "")) == "Memory Seal", "The post-fight Memory Seal should be targetable inside the mill.")
 	player.call("_interact")
-	assert(int(world.get("quest_stage")) == 3 and str(world.get("objective")).contains("Return to Mira"), "Inspecting the seal through E should reveal the memory and send Kael back.")
+	assert(int(world.get("quest_stage")) == 3 and str(world.get("objective")).contains("Return to Mira"), "Inspecting the interior seal through E should reveal the memory and send Kael back.")
+	player.set_physics_process(false)
+	player.global_position = Vector3(0.0, -999.95, -2.3)
+	player.set_physics_process(true)
+	for _frame in range(6):
+		await physics_frame
+	player.set_physics_process(false)
+	assert(bool(expansion.get("interior_exit_nearby")), "The mill interior should expose a marked physical return.")
+	await expansion.call("_leave_interior")
+	assert(str(expansion.get("current_interior")).is_empty(), "The opening route should safely leave the mill.")
 	player.global_position = Vector3(3.0, float(world.call("_terrain_height", 3.0, -5.0)) + 0.08, -5.0)
 	player.global_rotation.y = 0.0
 	player.set("yaw", 0.0)

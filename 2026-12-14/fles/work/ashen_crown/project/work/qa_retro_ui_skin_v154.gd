@@ -143,7 +143,7 @@ func _verify() -> void:
 	assert(int(settings_config.get_value("bindings", "interact", 0)) == KEY_F12, "Remapped keys should persist independently of gameplay settings.")
 	ui.call("_replace_action_key", &"interact", original_interact_key)
 	settings_config.erase_section_key("bindings", "interact")
-	var loading_panel := ui.loading_shade.find_child("PanelContainer", true, false) as PanelContainer
+	var loading_panel := ui.loading_shade.get_child(0) as PanelContainer
 	assert(loading_panel != null and loading_panel.get_theme_stylebox("panel").get_class() == "StyleBoxFlat", "Loading should use the shared iron frame.")
 
 	ui.free()

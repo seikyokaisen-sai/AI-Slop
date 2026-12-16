@@ -940,6 +940,12 @@ func _apply_hud_skin() -> void:
                 "InventoryPanel":
                     continue
             plate.add_theme_stylebox_override("panel", _hud_frame_style(accent, prominent))
+    var navigation_plate := hud.get_node_or_null("LocationPlate/LocationStack/ObjectiveNavigationPlate") as PanelContainer
+    if navigation_plate != null:
+        navigation_plate.add_theme_stylebox_override("panel", _hud_frame_style(GOLD))
+    var achievement_toast := hud.get_node_or_null("LocationPlate/LocationStack/AchievementToast") as PanelContainer
+    if achievement_toast != null:
+        achievement_toast.add_theme_stylebox_override("panel", _hud_frame_style(BRASS))
     for bar_node in hud.find_children("*", "ProgressBar", true, false):
         var bar := bar_node as ProgressBar
         var background := StyleBoxFlat.new()
