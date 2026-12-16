@@ -61,6 +61,8 @@ func _complete_watch_story(world: Node, choice_id: String) -> void:
 	_check(bool(world.get("dialogue_choice_active")) and choice_line.contains("people who live here should decide"), "Cael leaves the signal's risk to the people who live there")
 
 	var expansion := world.get_node_or_null("V40OpenWorldExpansion")
+	if expansion != null:
+		expansion.set("currency", 200)
 	var currency_before := int(expansion.get("currency")) if expansion != null else -1
 	world.call("_resolve_dialogue_choice", choice_id)
 	var flags: Array = world.get("world_flags")
@@ -68,8 +70,9 @@ func _complete_watch_story(world: Node, choice_id: String) -> void:
 	_check(flags.has("blackpine_watch_resolved") and flags.has(outcome_flag), "The chosen physical signal outcome is stored")
 	_check(flags.has("blackpine_watch_reward_granted"), "The outcome records its one-time reward transaction")
 	_check(int(world.get("watch_quest_state")) == 2, "The selected outcome completes the regional arc")
+	var currency_after_outcome := int(expansion.get("currency")) if expansion != null else -1
 	if expansion != null:
-		_check(int(expansion.get("currency")) == currency_before + 35, "The outcome grants its coin reward once")
+		_check(currency_after_outcome >= currency_before + 35, "The outcome grants its 35-coin reward alongside any earned milestone rewards")
 	var beacon_light := world.get_node_or_null("Watchpost Signal Rope/WatchBeaconLight") as OmniLight3D
 	var beacon_lens := world.get_node_or_null("Watchpost Signal Rope/WatchBeaconLens") as MeshInstance3D
 	_check(beacon_light != null, "The signal beacon has a visible physical state")
@@ -90,7 +93,7 @@ func _complete_watch_story(world: Node, choice_id: String) -> void:
 	world.call("_resolve_dialogue_choice", choice_id)
 	_check((world.get("world_flags") as Array).count("blackpine_watch_reward_granted") == 1, "Repeating the choice preserves one reward marker")
 	if expansion != null:
-		_check(int(expansion.get("currency")) == currency_before + 35, "Repeating the choice cannot duplicate coins")
+		_check(int(expansion.get("currency")) == currency_after_outcome, "Repeating the choice cannot duplicate story or milestone coins")
 
 	_check(bool(world.call("save_progress_silent")), "The chosen signal and reward save to recovery")
 	world.set("save_path", RECOVERY_PATH)

@@ -329,7 +329,7 @@ func _mark_region(region_id: String, scouted: bool) -> void:
 	game.set("world_flags",flags)
 	game.call("_record_quest_event","Charted region: " + _display_name(region_id) + (" (route sealed)" if scouted else ""))
 	if not scouted:
-		game.call("show_message","REGION DISCOVERED  /  " + _display_name(region_id).to_upper())
+		game.call("show_message","NEW REGION DISCOVERED")
 	game.call("save_progress_silent")
 	var required_regions := ["westreach","greyfen","briar_march","valdris","cinderwatch","sunmere","blackpine","highcrown","southwatch","crownscar","vesper"]
 	var chart_complete := true

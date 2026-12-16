@@ -14,6 +14,7 @@ var return_rotation := 0.0
 var currency := 85
 var shop_cooldown := 0.0
 var warm_room_choice_board: Node3D
+var _tavin_ferry_dressing_outcome := ""
 var mount_node: Node3D
 var wind_mount_node: Node3D
 var mounted_node: Node3D
@@ -670,10 +671,11 @@ func award_coins(amount: int, reason: String = "") -> void:
 
 func _update_coin_label() -> void:
 	if is_instance_valid(coin_label):
-		coin_label.text = "COIN  " + str(currency)
+		coin_label.text = "PURSE  ·  " + str(currency) + " COIN"
 
 func _build_enterable_buildings() -> void:
 	_create_interior_door("Valdris Inn", Vector3(25,0, -15), Vector3(0,0,0), "A warm common room with a hearth, beds and a quiet corner for travelers.")
+	_create_interior_door("Valdris Mill", Vector3(0,0,30.5), Vector3(0,0,0), "An abandoned watermill whose machinery still carries the rhythm of its workers.")
 	_create_interior_door("Tidewatch Inn", Vector3(-333,0,91), Vector3(0,0,0), "A harbor inn whose west rooms look over the mooring chain and the late tide.")
 	_create_interior_door("Greyfen Archive", Vector3(-82,0,-18), Vector3(0,0,0), "The drowned ledger archive smells of peat, ink and old rain.")
 	_create_interior_door("Cinderwatch Smithy", Vector3(96,0,18), Vector3(0,0,0), "A working forge with an anvil, tool racks and a cooling trough.")
@@ -710,6 +712,10 @@ func _on_door_body_entered(body: Node3D, door: Area3D) -> void:
 	if body != world.player or current_interior != "":
 		return
 	current_interior = str(door.get_meta("building_name"))
+	if current_interior == "Valdris Mill" and int(world.get("quest_stage")) < 2:
+		current_interior = ""
+		world.call("show_message", "Aldric's warning holds: clear the Hollowborn before entering the mill.")
+		return
 	# Interior exits return to the public side of the painted doorway. Reusing
 	# the trigger position put the player back inside the 2.3 m entry volume,
 	# which immediately sent them back indoors after leaving.
@@ -719,6 +725,12 @@ func _on_door_body_entered(body: Node3D, door: Area3D) -> void:
 	return_rotation = world.player.rotation.y
 	await world.call("show_loading_screen", "Entering " + current_interior)
 	_make_interior_room(current_interior, str(door.get_meta("description")))
+	if current_interior == "Valdris Mill" and int(world.get("quest_stage")) == 2:
+		var exterior_seal := world.get_node_or_null("Memory Seal") as Area3D
+		if is_instance_valid(exterior_seal):
+			exterior_seal.visible = false
+			exterior_seal.monitoring = false
+			exterior_seal.monitorable = false
 	world.player.global_position = Vector3(0, -999.95, 0)
 	world.player.velocity = Vector3.ZERO
 	await get_tree().create_timer(0.18).timeout
@@ -757,8 +769,13 @@ func _make_interior_room(name: String, description: String) -> void:
 	room.name = "ActiveInterior"
 	room.position = Vector3(0,-1000,0)
 	add_child(room)
+	var is_mill := name == "Valdris Mill"
+	var half_width := 4.0 if is_mill else 12.0
+	var half_depth := 3.5 if is_mill else 10.0
+	var room_width := half_width * 2.0
+	var room_depth := half_depth * 2.0
 	var floor_mesh := BoxMesh.new()
-	floor_mesh.size = Vector3(24,0.5,20)
+	floor_mesh.size = Vector3(room_width,0.5,room_depth)
 	var floor := MeshInstance3D.new()
 	floor.mesh = floor_mesh
 	floor.position = Vector3(0,-0.3,0)
@@ -776,16 +793,26 @@ func _make_interior_room(name: String, description: String) -> void:
 	# These were visuals only, so players could leave the enterable buildings by
 	# walking straight through their walls. Use the same authored box footprint
 	# for inexpensive static collision and rendering.
-	for x in [-12.0,12.0]:
-		_room_solid_box(room, Vector3(0.5,7,20), Vector3(x,3.2,0), interior_wall_material)
-	for z in [-10.0,10.0]:
-		_room_solid_box(room, Vector3(24,7,0.5), Vector3(0,3.2,z), interior_wall_material)
+	for x in [-half_width,half_width]:
+		_room_solid_box(room, Vector3(0.5,7,room_depth), Vector3(x,3.2,0), interior_wall_material)
+	if is_mill:
+		var doorway_width := 1.8
+		var front_segment_width := (room_width - doorway_width) * 0.5
+		for side in [-1.0,1.0]:
+			_room_solid_box(room, Vector3(front_segment_width,7,0.5), Vector3(side * (doorway_width * 0.5 + front_segment_width * 0.5),3.2,-half_depth), interior_wall_material)
+		_room_solid_box(room, Vector3(doorway_width,1.8,0.5), Vector3(0,5.8,-half_depth), interior_wall_material)
+		_room_solid_box(room, Vector3(room_width,7,0.5), Vector3(0,3.2,half_depth), interior_wall_material)
+	else:
+		for z in [-half_depth,half_depth]:
+			_room_solid_box(room, Vector3(room_width,7,0.5), Vector3(0,3.2,z), interior_wall_material)
 	_furnish_room(room, name)
+	if name == "Valdris Mill" and int(world.get("quest_stage")) == 2:
+		_add_mill_memory_seal(room)
 	var exit_area := Area3D.new()
-	exit_area.position = Vector3(0,0,8.2)
+	exit_area.position = Vector3(0,0,-half_depth + 1.2) if is_mill else Vector3(0,0,8.2)
 	var exit_col := CollisionShape3D.new()
 	var exit_shape := SphereShape3D.new()
-	exit_shape.radius = 2.4
+	exit_shape.radius = 1.5 if is_mill else 2.4
 	exit_col.shape = exit_shape
 	exit_area.add_child(exit_col)
 	exit_area.body_entered.connect(_on_exit_area_entered)
@@ -794,7 +821,7 @@ func _make_interior_room(name: String, description: String) -> void:
 	var exit_sign := Label3D.new()
 	exit_sign.name = "InteriorExitPrompt"
 	exit_sign.text = "EXIT  /  PRESS E OR X"
-	exit_sign.position = Vector3(0,2.8,8.0)
+	exit_sign.position = Vector3(0,2.8,-half_depth + (0.25 if is_mill else 18.0))
 	exit_sign.font_size = 26
 	exit_sign.modulate = Color(0.95,0.82,0.57)
 	room.add_child(exit_sign)
@@ -802,7 +829,7 @@ func _make_interior_room(name: String, description: String) -> void:
 	interior_exit_nearby = false
 	var title := Label3D.new()
 	title.text = name.to_upper() + "\n" + description
-	title.position = Vector3(0,5.0,-8.5)
+	title.position = Vector3(0,5.0,half_depth - 1.0 if is_mill else -8.5)
 	title.font_size = 22
 	title.modulate = Color(0.95,0.88,0.72)
 	room.add_child(title)
@@ -871,6 +898,19 @@ func _furnish_room(room: Node3D, name: String) -> void:
 	var cloth = world.call("_mat", Color(0.39,0.30,0.20))
 	if name == "Veyron Cellar":
 		_furnish_veyron_cellar(room)
+	elif name == "Valdris Mill":
+		_room_box(room, Vector3(0.35,5.0,0.35), Vector3(-3.35,2.5,0.8), timber)
+		_room_box(room, Vector3(0.35,5.0,0.35), Vector3(3.35,2.5,0.8), timber)
+		_room_box(room, Vector3(6.7,0.34,0.42), Vector3(0,4.55,0.8), timber)
+		_room_box(room, Vector3(2.4,0.7,2.4), Vector3(0,0.35,-0.5), stone)
+		_room_box(room, Vector3(1.55,0.24,1.55), Vector3(0,0.82,-0.5), iron)
+		_room_box(room, Vector3(1.8,1.2,1.6), Vector3(-2.2,0.6,1.9), timber)
+		_room_box(room, Vector3(1.8,1.2,1.6), Vector3(2.2,0.6,1.9), timber)
+		_room_box(room, Vector3(0.18,0.18,4.6), Vector3(0,3.3,0.8), iron)
+		_room_box(room, Vector3(0.12,3.0,0.12), Vector3(-2.8,1.5,-2.4), iron)
+		_room_box(room, Vector3(0.12,3.0,0.12), Vector3(2.8,1.5,-2.4), iron)
+		_room_box(room, Vector3(5.6,0.16,0.16), Vector3(0,2.95,-2.4), iron)
+		_room_light(room, Vector3(0,4.8,0.5), Color(0.89,0.63,0.31), 0.45, 7.0)
 	elif name.contains("Archive") or name.contains("Record House"):
 		for side in [-1.0, 1.0]:
 			_room_box(room, Vector3(0.7,4.4,0.9), Vector3(side * 9.6,2.0,-3.5), stone)
@@ -1115,7 +1155,7 @@ func _add_room_discovery(room: Node3D, building_name: String) -> void:
 	var area := Area3D.new()
 	area.name = "RoomMemory_" + building_name.replace(" ", "")
 	area.add_to_group("player_interaction_targets")
-	area.position = Vector3(0.0, 1.2, 0.25)
+	area.position = Vector3(-2.2, 1.2, 0.5) if building_name == "Valdris Mill" else Vector3(0.0, 1.2, 0.25)
 	area.set_meta("interactable", "interior_discovery")
 	area.set_meta("building_name", building_name)
 	var page := MeshInstance3D.new()
@@ -1131,6 +1171,42 @@ func _add_room_discovery(room: Node3D, building_name: String) -> void:
 	collision.shape = sphere
 	area.add_child(collision)
 	room.add_child(area)
+
+func _add_mill_memory_seal(room: Node3D) -> void:
+	var seal := Area3D.new()
+	seal.name = "MemorySeal"
+	seal.add_to_group("player_interaction_targets")
+	seal.position = Vector3(0.0,0.85,0.8)
+	seal.set_meta("npc_name", "Memory Seal")
+	var ring := MeshInstance3D.new()
+	var ring_mesh := TorusMesh.new()
+	ring_mesh.inner_radius = 0.62
+	ring_mesh.outer_radius = 0.78
+	ring_mesh.rings = 10
+	ring_mesh.ring_segments = 24
+	ring.mesh = ring_mesh
+	ring.rotation.x = PI * 0.5
+	ring.material_override = world.call("_mat", Color(0.78,0.57,0.22), 0.52)
+	seal.add_child(ring)
+	var stone := MeshInstance3D.new()
+	var stone_mesh := SphereMesh.new()
+	stone_mesh.radius = 0.42
+	stone_mesh.height = 0.84
+	stone.mesh = stone_mesh
+	stone.material_override = world.call("_mat", Color(0.24,0.22,0.19), 0.24)
+	seal.add_child(stone)
+	var light := OmniLight3D.new()
+	light.position.y = 0.15
+	light.light_color = Color(0.88,0.58,0.22)
+	light.light_energy = 0.8
+	light.omni_range = 4.0
+	seal.add_child(light)
+	var collision := CollisionShape3D.new()
+	var reach := SphereShape3D.new()
+	reach.radius = 1.65
+	collision.shape = reach
+	seal.add_child(collision)
+	room.add_child(seal)
 
 func _on_exit_area_entered(body: Node3D) -> void:
 	if body != world.player or current_interior == "":
@@ -1156,6 +1232,12 @@ func _leave_interior() -> void:
 	if room != null:
 		room.queue_free()
 	current_interior = ""
+	if leaving_name == "Valdris Mill":
+		var exterior_seal := world.get_node_or_null("Memory Seal") as Area3D
+		if is_instance_valid(exterior_seal):
+			exterior_seal.visible = true
+			exterior_seal.monitoring = true
+			exterior_seal.monitorable = true
 	await world.call("show_loading_screen", "Returning outside")
 	world.player.global_position = return_position
 	world.player.rotation.y = return_rotation
@@ -1216,23 +1298,36 @@ func _map_text() -> String:
 func _build_minimap() -> void:
 	minimap = MiniMap.new()
 	minimap.owner_system = self
-	# Keep the map clear of the tall status/objective card on the left and the
-	# temporary control legend. The lower-right corner stays legible at 16:9.
-	minimap.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	minimap.position = Vector2(-182,-182)
-	minimap.size = Vector2(164,164)
 	minimap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	minimap.custom_minimum_size = Vector2(164, 164)
+	minimap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	minimap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var canvas := world.get_node_or_null("HUD") as CanvasLayer
 	if canvas != null:
-		canvas.add_child(minimap)
-		coin_label = Label.new()
-		coin_label.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-		coin_label.position = Vector2(-190, 82)
-		coin_label.size = Vector2(168, 28)
-		coin_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		coin_label.add_theme_font_size_override("font_size", 16)
-		coin_label.add_theme_color_override("font_color", Color(0.95, 0.82, 0.58))
-		canvas.add_child(coin_label)
+		var map_plate := PanelContainer.new()
+		map_plate.name = "MinimapPlate"
+		map_plate.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		map_plate.position = Vector2(-190, -190)
+		map_plate.custom_minimum_size = Vector2(180, 180)
+		map_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var plate_style := StyleBoxFlat.new()
+		plate_style.bg_color = Color(0.025, 0.029, 0.031, 0.94)
+		plate_style.border_color = Color(0.54, 0.41, 0.24, 0.88)
+		plate_style.border_width_left = 2
+		plate_style.border_width_top = 1
+		plate_style.border_width_right = 1
+		plate_style.border_width_bottom = 2
+		plate_style.set_corner_radius_all(0)
+		plate_style.content_margin_left = 6
+		plate_style.content_margin_right = 6
+		plate_style.content_margin_top = 6
+		plate_style.content_margin_bottom = 6
+		map_plate.add_theme_stylebox_override("panel", plate_style)
+		canvas.add_child(map_plate)
+		map_plate.add_child(minimap)
+		coin_label = canvas.get_node_or_null("PrimaryStatusPlate/StatusStack/CurrencyLabel") as Label
+		if coin_label == null:
+			push_error("The currency status label is missing from the primary HUD plate.")
 		_update_coin_label()
 
 func handle_npc_interaction(npc_name: String) -> String:
@@ -1349,6 +1444,12 @@ func _handle_tavin_arc(npc_name: String) -> String:
 		return ""
 	var flags: Array = world.get("world_flags")
 	var tavin_crownscar_ready := flags.has("tavin_arc_complete") and (bool(world.get("crownscar_unlocked")) or flags.has("crownscar_unlocked"))
+	var ferry_response := _handle_tavin_ferry_story(npc_name, flags)
+	if ferry_response != "":
+		return ferry_response
+	var name_hand_response := _handle_tavin_name_in_hand_story(npc_name, flags)
+	if name_hand_response != "":
+		return name_hand_response
 	if tavin_crownscar_ready and flags.has("tavin_warm_resolved"):
 		return _tavin_warm_aftercare(npc_name, flags)
 	if tavin_crownscar_ready and flags.has("tavin_warm_started"):
@@ -1484,6 +1585,236 @@ func _handle_tavin_arc(npc_name: String) -> String:
 		return "Tavin: I did leave. Three nights before the bell. I thought copying the docket would stop one archive from swallowing it. I did not understand that a copy can become another list. Blue means someone offered a refuge. Black means the route was closed. The same family can be in both. I'll carry the marks and the method, not the names, unless the people ask me to. Mira taught me to leave a false trail. She did not teach me what to do when the trail is true."
 	if npc_name == "Tavin" and flags.has("tavin_arc_complete"):
 		return "Tavin: I am not lost. I am deciding which road can carry the record without carrying the families into another list. That's slower than running. It is also the point."
+	return ""
+
+func _handle_tavin_ferry_story(npc_name: String, flags: Array) -> String:
+	if not flags.has("tavin_arc_complete") or npc_name not in ["Captain Edrik", "Ferryman Corin", "Harbor Clerk Maraen"]:
+		return ""
+	if flags.has("tavin_ferry_resolved"):
+		return _tavin_ferry_aftercare(npc_name, flags)
+	if npc_name == "Captain Edrik":
+		if not flags.has("tavin_ferry_started"):
+			flags.append("tavin_ferry_started")
+			world.call("_record_quest_event", "No Passenger List began: Edrik recalled Tavin repairing the ferry deck lock before an unlisted crossing.")
+			world.call("_discover_codex_entry", "TAVIN — NO PASSENGER LIST: Captain Edrik remembers Tavin repairing the Gullwatch packet's deck lock, then asking the crew to delay departure. Two families boarded outside the passenger column. The manifest proves the crossing was altered, not who travelled. The crew's account establishes the risk they accepted; no passenger names are needed to preserve either fact.")
+			world.call("show_message", "OPTIONAL STORY  ·  NO PASSENGER LIST  ·  Read the Gullwatch Ferry Manifest, hear Corin's crew account and Maraen's record comparison, then return to Edrik.")
+			world.call("save_progress_silent")
+			return "Edrik: Tavin spent the crossing fixing the deck lock. Then he asked me to hold the packet while two families boarded without names in the book. I was angry about the berth and proud of what he did. Neither feeling cancels the other. If we're going to keep the truth, hear the crew and read the manifest. Do not write down who those families were."
+		var evidence_count := int(flags.has("tavin_ferry_manifest_read")) + int(flags.has("tavin_ferry_heard_corin")) + int(flags.has("tavin_ferry_heard_maraen"))
+		if evidence_count < 3:
+			return "Edrik: The crossing is not ready for a decision. Read the scratched passenger column and hear Corin and Maraen separately. Accounts recorded: %d/3." % evidence_count
+		_open_tavin_ferry_choice()
+		return "Edrik: The manifest, the crew and the clerk's copy agree about the alteration. None gives us the families' names. Which risk should Gullwatch accept?"
+	if not flags.has("tavin_ferry_started"):
+		return ""
+	if npc_name == "Ferryman Corin":
+		if not flags.has("tavin_ferry_heard_corin"):
+			flags.append("tavin_ferry_heard_corin")
+			world.call("_record_quest_event", "No Passenger List: Corin confirmed Tavin repaired the deck lock and delayed the ferry for two unlisted families.")
+			world.call("_discover_codex_entry", "TAVIN — THE DECK LOCK: Corin remembers Tavin working the lock from the deck, where the crew could see him. Tavin asked the packet to wait for two families who did not want their passage entered in the Crown's book. The delay risked the crew's berth; it did not make their choice Tavin's to publish.")
+			world.call("save_progress_silent")
+			return "Corin: He did the repair in the open, not hiding below. Then he asked Edrik to wait. Two families came aboard without names. We knew the berth could be taken from us for it. They chose the crossing; Tavin did not choose their next road."
+		return "Corin: The lock held. The berth may not have. Keep the crew's account; leave the passenger column blank."
+	if npc_name == "Harbor Clerk Maraen":
+		if not flags.has("tavin_ferry_heard_maraen"):
+			flags.append("tavin_ferry_heard_maraen")
+			world.call("_record_quest_event", "No Passenger List: Maraen compared the manifest's load marks with its erased passenger column and confirmed a clerk requested names afterward.")
+			world.call("_discover_codex_entry", "TAVIN — THE CLERK'S COPY: Maraen compared the Gullwatch packet's load marks with its manifest. The cargo tally was altered after departure, while the passenger column stayed blank. A Crown clerk later asked for names the crew had never recorded. The mismatch proves an edit; it does not identify a passenger.")
+			world.call("save_progress_silent")
+			return "Maraen: The load marks were changed after the packet left. The passenger column was already blank, and a Crown clerk asked me to fill it later. I refused. A false cargo tally can get a ship through a gate, but it can cost the crew its license. Do not mistake proof of an edit for permission to name the passengers."
+		return "Maraen: The changed load marks are proof enough of an edited record. No passenger name is required to show it."
+	return ""
+
+func interact_with_tavin_ferry_manifest() -> String:
+	var flags: Array = world.get("world_flags")
+	if flags.has("tavin_ferry_resolved"):
+		if flags.has("tavin_ferry_sealed"):
+			return "The manifest copy is sealed with Rook. The ferry keeps its berth under review; the passenger column remains blank. The Chronicle records the altered crossing without names."
+		if flags.has("tavin_ferry_false_tally"):
+			return "The false cargo tally got the families through without a passenger list. The packet's license is under review. No names were added to the manifest."
+		return "The altered manifest is posted beside the clerk's request for names. The ferry draws scrutiny, but the passenger column remains blank by the families' choice."
+	if not flags.has("tavin_ferry_started"):
+		return "A slate-framed harbor board lists tide tables and grain shipments. One passenger column has been scratched away; no names can be read."
+	if flags.has("tavin_ferry_manifest_read"):
+		return "The load marks do not match the manifest's cargo tally. The passenger column is scratched blank. This comparison is already in the Chronicle; it proves an edit, not who travelled."
+	flags.append("tavin_ferry_manifest_read")
+	world.call("_record_quest_event", "No Passenger List: the packet's load marks contradicted its manifest while the passenger column remained blank.")
+	world.call("_discover_codex_entry", "TAVIN — THE SCRATCHED COLUMN: The packet's deck marks do not match the cargo weight in its manifest. The passenger column was scratched blank before the Crown clerk requested names. The mismatch proves an altered record, not who travelled. The Chronicle preserves the contradiction without restoring the names.")
+	world.call("save_progress_silent")
+	return "The deck's load marks do not match the cargo tally. The passenger column was scratched blank before a Crown clerk asked for names. The alteration is evidence; the blank belongs to the people who crossed. This comparison is entered in the Chronicle."
+
+func _open_tavin_ferry_choice() -> void:
+	if bool(world.get("dialogue_choice_active")):
+		return
+	var options := [
+		{"id":"tavin_ferry_sealed", "label":"Seal a verified duplicate with Rook. The crossing is protected; she keeps one copy."},
+		{"id":"tavin_ferry_false_tally", "label":"Use a false cargo tally to cover the crossing. No names are listed; the crew risks its license."},
+		{"id":"tavin_ferry_public_challenge", "label":"Expose the clerk's altered manifest in public. The ferry is secured, but the landing draws scrutiny."}
+	]
+	world.call("begin_dialogue_choice", "Maraen can prove the tally was altered, but no evidence identifies the passengers. Edrik will not let a record turn their choice into a list. Which risk should Gullwatch accept?", options)
+	var layer := world.get_node_or_null("HUD/DialogueChoiceLayer")
+	if layer == null:
+		layer = world.get("dialogue_choice_layer")
+	if layer == null or not is_instance_valid(layer):
+		return
+	var buttons := layer.get_node_or_null("ChoiceShade/ChoicePanel/ChoiceStack/ChoiceScroll/ChoiceButtons") as VBoxContainer
+	if buttons == null:
+		return
+	for index in range(mini(buttons.get_child_count(), options.size())):
+		var button := buttons.get_child(index) as Button
+		if button != null:
+			button.pressed.connect(_resolve_tavin_ferry_choice.bind(str(options[index]["id"])), CONNECT_DEFERRED)
+
+func _resolve_tavin_ferry_choice(choice_id: String) -> void:
+	if not is_instance_valid(world):
+		return
+	var flags: Array = world.get("world_flags")
+	if flags.has("tavin_ferry_resolved") or not flags.has("tavin_ferry_started") or not flags.has("tavin_ferry_manifest_read") or not flags.has("tavin_ferry_heard_corin") or not flags.has("tavin_ferry_heard_maraen") or choice_id not in ["tavin_ferry_sealed", "tavin_ferry_false_tally", "tavin_ferry_public_challenge"]:
+		return
+	flags.append("tavin_ferry_resolved")
+	flags.append(choice_id)
+	var chronicle := ""
+	var reaction := ""
+	match choice_id:
+		"tavin_ferry_sealed":
+			chronicle = "TAVIN — NO PASSENGER LIST: Rook sealed a verified duplicate manifest so the altered crossing could be challenged without adding passenger names. She keeps custody of one copy, and Gullwatch grants the packet's berth under review. Edrik accepts the protection and the risk of a central record."
+			reaction = "Rook seals the duplicate. The packet keeps its berth under review; she holds one copy. The passenger column stays blank."
+		"tavin_ferry_false_tally":
+			chronicle = "TAVIN — NO PASSENGER LIST: A false cargo tally covered the crossing without creating a passenger list. The packet's crew risks losing its license, and the altered record remains uncorrected in public. No one added the families' names."
+			reaction = "The false tally gets the packet through without a passenger list. Its license is under review; the crew accepts that risk."
+		"tavin_ferry_public_challenge":
+			chronicle = "TAVIN — NO PASSENGER LIST: Gullwatch publicly challenged the clerk's altered manifest. The packet's passage is secured, but the landing now draws scrutiny. The corrected record proves the crossing without publishing passenger names."
+			reaction = "The altered manifest is posted beside the clerk's request. The ferry is secured, but the landing draws scrutiny. No passenger names are published."
+	world.call("_discover_codex_entry", chronicle)
+	world.call("_record_quest_event", "No Passenger List resolved: " + choice_id.replace("tavin_ferry_", "") + ". Passenger names remain private.")
+	if is_instance_valid(world.get("player")):
+		world.get("player").call("grant_experience_once", 140, "tavin_ferry", "No Passenger List")
+	award_coins(35, "No Passenger List")
+	world.call("show_message", "OPTIONAL STORY COMPLETE  ·  NO PASSENGER LIST  ·  " + reaction)
+	world.call("save_progress_silent")
+
+func _tavin_ferry_aftercare(npc_name: String, flags: Array) -> String:
+	var consequence := ""
+	if flags.has("tavin_ferry_sealed"):
+		consequence = "Rook keeps the verified duplicate; the packet's berth is under review. The names stay out of the copy."
+	elif flags.has("tavin_ferry_false_tally"):
+		consequence = "The false cargo tally kept the passenger column blank, but the crew's license is under review."
+	else:
+		consequence = "The altered manifest is public and the landing draws scrutiny. No passenger names were posted."
+	match npc_name:
+		"Captain Edrik":
+			return "Edrik: The crossing is on the record now. " + consequence
+		"Ferryman Corin":
+			return "Corin: The packet made its crossing. " + consequence
+		"Harbor Clerk Maraen":
+			return "Maraen: The record shows the edit. " + consequence
+	return ""
+
+func _handle_tavin_name_in_hand_story(npc_name: String, flags: Array) -> String:
+	var participants := ["Tavin", "Mira", "Magistrate Ysabet Rook", "Archive Keeper Linnet"]
+	if npc_name not in participants:
+		return ""
+	var crownscar_open := bool(world.get("crownscar_unlocked")) or flags.has("crownscar_unlocked")
+	var finale_ready := flags.has("tavin_arc_complete") and flags.has("tavin_warm_resolved") and crownscar_open
+	if flags.has("tavin_name_hand_started") and not crownscar_open:
+		return "Tavin: The Crownscar road has sealed again. We will not hold the final meeting until that gate opens."
+	if not finale_ready:
+		return ""
+	if flags.has("tavin_name_hand_resolved"):
+		return _tavin_name_hand_aftercare(npc_name, flags)
+	if npc_name == "Tavin" and not flags.has("tavin_name_hand_started"):
+		flags.append("tavin_name_hand_started")
+		world.call("_record_quest_event", "The Name in His Hand began: Tavin sent word to Valdris and Gullwatch. The meeting can proceed only after the Greyfen, ferry and Warm Room accounts are together.")
+		world.call("_discover_codex_entry", "TAVIN — THE NAME IN HIS HAND: Tavin sent two possible meeting places, the Valdris supper table and Gullwatch's harbor archive. He reached the other first, by his own route. The Greyfen watermarked docket, Gullwatch crossing and Crownscar Warm Room now give the account three different witnesses. Family names remain private unless each affected survivor chooses in person to share their own; a refusal leaves that name out.")
+		world.call("save_progress_silent")
+	var evidence_count := _tavin_name_hand_evidence_count(flags)
+	if npc_name == "Tavin":
+		if evidence_count < 3:
+			return "Tavin: I reached the other meeting place first. I need the Greyfen docket, the Gullwatch crossing and the Warm Room account beside one another before I ask where the verified method should live. Evidence: %d/3." % evidence_count
+		_open_tavin_name_hand_choice()
+		return "Tavin: The marks sheltered some people and exposed others later. I wanted the record to prove Mira wrong about every risk. I was wrong to make that the test. Choose where the method goes; each survivor decides in person whether their own name is shared. A refusal stays a refusal."
+	if evidence_count < 3:
+		return "The final account is not ready yet. Tavin needs the Greyfen docket, the Gullwatch crossing and the Warm Room decision together. No family names belong on a public page."
+	match npc_name:
+		"Mira":
+			return "Mira: I called his choices mistakes before asking what he wanted. I can still be afraid; I cannot turn that fear into permission to decide for him or for the families."
+		"Magistrate Ysabet Rook":
+			return "Rook: I can keep a harbor copy of the verified method. If a survivor does not come in person and ask for their name to be appended, it stays private. No proxy and no silence counts as consent."
+		"Archive Keeper Linnet":
+			return "Linnet: The harbor copy can record what the Crown did without recording who survived it. Anyone who wants their own name added must choose that in person; an explicit no is final."
+	return ""
+
+func _tavin_name_hand_evidence_count(flags: Array) -> int:
+	return int(flags.has("tavin_watermark_read")) + int(flags.has("tavin_ferry_resolved")) + int(flags.has("tavin_warm_resolved"))
+
+func _open_tavin_name_hand_choice() -> void:
+	if bool(world.get("dialogue_choice_active")):
+		return
+	var options := [
+		{"id":"tavin_name_hand_family", "label":"Family-held copies: keep names with their families; share only the verified method."},
+		{"id":"tavin_name_hand_harbor", "label":"Harbor copy: Rook keeps the method; survivors may choose in person whether their own name is appended. Refusal keeps it private."},
+		{"id":"tavin_name_hand_routes", "label":"Route-distributed: each family holds its own page; no office keeps the complete list."}
+	]
+	world.call("begin_dialogue_choice", "The record can preserve the method without naming survivors. No choice overrides a survivor's explicit refusal; no roster is restored from the docket. Where should the verified account live?", options)
+	var layer := world.get_node_or_null("HUD/DialogueChoiceLayer")
+	if layer == null:
+		layer = world.get("dialogue_choice_layer")
+	if layer == null or not is_instance_valid(layer):
+		return
+	var buttons := layer.get_node_or_null("ChoiceShade/ChoicePanel/ChoiceStack/ChoiceScroll/ChoiceButtons") as VBoxContainer
+	if buttons == null:
+		return
+	for index in range(mini(buttons.get_child_count(), options.size())):
+		var button := buttons.get_child(index) as Button
+		if button != null:
+			button.pressed.connect(_resolve_tavin_name_hand_choice.bind(str(options[index]["id"])), CONNECT_DEFERRED)
+
+func _resolve_tavin_name_hand_choice(choice_id: String) -> void:
+	if not is_instance_valid(world):
+		return
+	var flags: Array = world.get("world_flags")
+	var crownscar_open := bool(world.get("crownscar_unlocked")) or flags.has("crownscar_unlocked")
+	if flags.has("tavin_name_hand_resolved") or not flags.has("tavin_name_hand_started") or not flags.has("tavin_arc_complete") or not flags.has("tavin_warm_resolved") or not crownscar_open or _tavin_name_hand_evidence_count(flags) < 3 or choice_id not in ["tavin_name_hand_family", "tavin_name_hand_harbor", "tavin_name_hand_routes"]:
+		return
+	flags.append("tavin_name_hand_resolved")
+	flags.append(choice_id)
+	var chronicle := ""
+	var consequence := ""
+	match choice_id:
+		"tavin_name_hand_family":
+			chronicle = "TAVIN — THE NAME IN HIS HAND: The verified account's method stays public, while each family keeps its own names and copies. Tavin carries no roster. The harbor record describes the Crown's mixed use of refuge and closure marks without identifying survivors; any false public history may take longer to correct."
+			consequence = "The families keep their own copies and names. The verified method is recorded without a survivor roster."
+		"tavin_name_hand_harbor":
+			chronicle = "TAVIN — THE NAME IN HIS HAND: Rook keeps a harbor copy of the verified method. Survivors may appear in person and choose whether their own name is appended; no proxy, silence or general agreement counts as consent. An explicit refusal keeps the name private. The harbor accepts the ongoing work of protecting the record."
+			consequence = "Rook keeps the verified method in the harbor archive. Each survivor decides in person about their own name; refusal keeps it private."
+		"tavin_name_hand_routes":
+			chronicle = "TAVIN — THE NAME IN HIS HAND: The route network carries distributed copies, with each family holding its own page. No central office keeps the complete list. Names remain private unless their own survivor chooses otherwise; the record will travel slowly and be harder to audit."
+			consequence = "The route network distributes separate pages to the families. No office holds the complete record or a survivor roster."
+	world.call("_discover_codex_entry", chronicle)
+	world.call("_record_quest_event", "The Name in His Hand resolved: " + choice_id.replace("tavin_name_hand_", "") + ". Affected survivors keep control of their own names; explicit refusals remain private.")
+	if is_instance_valid(world.get("player")):
+		world.get("player").call("grant_experience_once", 180, "tavin_name_in_hand", "The Name in His Hand")
+	award_coins(50, "The Name in His Hand")
+	world.call("show_message", "OPTIONAL STORY COMPLETE  ·  THE NAME IN HIS HAND  ·  " + consequence)
+	world.call("save_progress_silent")
+
+func _tavin_name_hand_aftercare(npc_name: String, flags: Array) -> String:
+	var choice := ""
+	if flags.has("tavin_name_hand_family"):
+		choice = "The families keep their own names and copies; the method is recorded without a roster."
+	elif flags.has("tavin_name_hand_harbor"):
+		choice = "Rook keeps the method. Survivors choose in person whether their own names are appended; refusal keeps them private."
+	else:
+		choice = "The routes carry separate family pages; no central office holds the complete list."
+	match npc_name:
+		"Tavin":
+			return "Tavin: I wanted the record to prove my sister wrong. It cannot do that. It can show what happened without making the families pay for my certainty. " + choice
+		"Mira":
+			return "Mira: I still want to ask whether he is safe. I asked what he wanted instead. " + choice
+		"Magistrate Ysabet Rook":
+			return "Rook: I will keep the method and leave every name to its owner. " + choice
+		"Archive Keeper Linnet":
+			return "Linnet: The archive records the method, not a roster. A no stays out of the book. " + choice
 	return ""
 
 func _ensure_tavin_road_actor() -> void:
@@ -1755,6 +2086,48 @@ func _refresh_warm_room_choice_board(flags: Array) -> void:
 	add_child(board)
 	warm_room_choice_board = board
 
+func _refresh_tavin_ferry_dressing(flags: Array) -> void:
+	var harbor := get_node_or_null("GullwatchCityDistrict")
+	if harbor == null:
+		return
+	var outcome_id := ""
+	for candidate in ["tavin_ferry_sealed", "tavin_ferry_false_tally", "tavin_ferry_public_challenge"]:
+		if flags.has(candidate):
+			outcome_id = candidate
+			break
+	if outcome_id == _tavin_ferry_dressing_outcome:
+		return
+	if outcome_id.is_empty():
+		if harbor.has_method("clear_tavin_ferry_outcome"):
+			harbor.call("clear_tavin_ferry_outcome")
+		_tavin_ferry_dressing_outcome = ""
+		return
+	if not harbor.has_method("set_tavin_ferry_outcome"):
+		push_error("Gullwatch's ferry outcome dressing handler is unavailable.")
+		return
+	if not bool(harbor.call("set_tavin_ferry_outcome", outcome_id)):
+		push_error("Could not restore the saved Tavin ferry outcome dressing: " + outcome_id)
+		return
+	_tavin_ferry_dressing_outcome = outcome_id
+
+func reset_tavin_story_state() -> void:
+	if is_instance_valid(warm_room_choice_board):
+		warm_room_choice_board.free()
+		warm_room_choice_board = null
+	_tavin_ferry_dressing_outcome = ""
+	var harbor := get_node_or_null("GullwatchCityDistrict")
+	if harbor != null and harbor.has_method("clear_tavin_ferry_outcome"):
+		harbor.call("clear_tavin_ferry_outcome")
+	var tavin := world.get_node_or_null("Tavin") as Area3D
+	if is_instance_valid(tavin):
+		var reset_position := Vector3(-126.0, float(world.call("_terrain_height", -126.0, 14.0)), 14.0)
+		tavin.position = reset_position
+		if world.has_method("get"):
+			if world.get("npc_home_positions") is Dictionary:
+				world.get("npc_home_positions")["Tavin"] = reset_position
+			if world.get("npc_wander_targets") is Dictionary:
+				world.get("npc_wander_targets")["Tavin"] = reset_position
+
 func _process(delta: float) -> void:
 	shop_cooldown = maxf(0.0, shop_cooldown - delta)
 	mount_cooldown = maxf(0.0, mount_cooldown - delta)
@@ -1766,6 +2139,7 @@ func _process(delta: float) -> void:
 	if is_instance_valid(world):
 		var tavin_flags: Array = world.get("world_flags")
 		_refresh_warm_room_choice_board(tavin_flags)
+		_refresh_tavin_ferry_dressing(tavin_flags)
 		if tavin_flags.has("tavin_valdris_resolved") and not tavin_flags.has("tavin_route_confirmed"):
 			_ensure_tavin_road_actor()
 		if tavin_flags.has("tavin_watermark_read"):

@@ -1,6 +1,6 @@
 # Regional Character Arc — Tavin, the Road That Wouldn't Keep Him
 
-**Status:** Production-ready narrative design; not implemented. This six-mission chain expands Mira's missing-brother thread without making Tavin a hostage, a collectible, or a reward. It follows the established timeline: Tavin vanished from Valdris three nights before the opening; on the opening dusk the village bell calls him by name. The sound's cause stays open to interpretation.
+**Status:** Partially implemented. The playable thread includes the Valdris departure investigation, Westreach route testimony, Greyfen's mixed docket marks, the Gullwatch ferry investigation, the gated Crownscar Warm Room chapter, and the core custody decision for the final return. Mission 4 reuses Gullwatch's manifest, crew, and clerk, then offers three record-custody outcomes. Mission 6 now requires the Greyfen, ferry, and Warm Room outcomes and offers family-held, consent-based harbor, or route-distributed custody; names remain private by default. The timed landing encounter, authored breakwater route, ferry departure-schedule changes, physical return meeting, and survivor-by-survivor consent interaction remain unimplemented. This six-mission chain expands Mira's missing-brother thread without making Tavin a hostage, a collectible, or a reward. It follows the established timeline: Tavin vanished from Valdris three nights before the opening; on the opening dusk the village bell calls him by name. The sound's cause stays open to interpretation.
 
 ## Tavin at a glance
 

@@ -11,7 +11,7 @@ func _run() -> void:
 	current_scene = world
 	await process_frame
 	var qa_save := "user://ashen_crown_tavin_v141_probe.cfg"
-	world.set("save_path", qa_save)
+	world.set("recovery_save_path", qa_save)
 	world.set("quest_stage", 4)
 	world.set("world_flags", [])
 	var flags: Array = world.get("world_flags")
@@ -32,8 +32,10 @@ func _run() -> void:
 	assert(flags.has("tavin_watermark_read") and line.contains("folded through a Greyfen press"), "Lysa should identify the mixed archive marks")
 	var tavin := world.get_node_or_null("Tavin") as Area3D
 	assert(is_instance_valid(tavin), "Tavin should appear in Greyfen after the archive clue")
-	assert(tavin.get_node_or_null("TavinRouteRunnerModel") != null, "Tavin should use the authored route-runner model")
-	assert(not bool((tavin.get_node("CharacterModel") as Node3D).visible), "generic duplicate rig should be hidden")
+	var tavin_rig := tavin.get_node_or_null("CharacterModel") as Node3D
+	assert(tavin_rig != null and tavin_rig.visible, "Tavin should use the visible authored story-character hierarchy")
+	assert(tavin_rig.get_node_or_null("AuthoredStoryModel") != null, "Tavin should use the authored route-runner model")
+	assert(tavin_rig.find_child("RigAnimationPlayer", true, false) is AnimationPlayer, "the route-runner should retain its shared animation controller")
 	line = str(world.call("advance_quest", "Tavin"))
 	assert(flags.has("tavin_arc_complete") and flags.has("tavin_route_docket_mixed"), "Tavin should complete this arc segment with the names kept with their owners")
 	assert(line.contains("I did leave"), "Tavin should affirm his voluntary departure")
@@ -49,22 +51,22 @@ func _run() -> void:
 	root.add_child(reloaded)
 	current_scene = reloaded
 	await process_frame
-	reloaded.set("save_path", qa_save)
-	reloaded.set("active_save_slot", 0)
-	reloaded.call("load_game")
+	reloaded.set("recovery_save_path", qa_save)
+	reloaded.call("load_recovery")
 	await process_frame
 	var reloaded_flags: Array = reloaded.get("world_flags")
 	assert(reloaded_flags.has("tavin_arc_complete") and reloaded_flags.has("tavin_mira_reported"), "a second game instance should restore both story outcomes")
 	var restored_tavin := reloaded.get_node_or_null("Tavin") as Area3D
 	assert(is_instance_valid(restored_tavin), "Continue should reconstruct the earned Tavin meeting")
-	assert(restored_tavin.get_node_or_null("TavinRouteRunnerModel") != null, "Continue should restore the authored Tavin model")
+	var restored_rig := restored_tavin.get_node_or_null("CharacterModel") as Node3D
+	assert(restored_rig != null and restored_rig.visible and restored_rig.get_node_or_null("AuthoredStoryModel") != null, "Continue should restore Tavin's authored model hierarchy")
 	reloaded.queue_free()
 	await process_frame
 	var crown_world := packed.instantiate()
 	root.add_child(crown_world)
 	current_scene = crown_world
 	await process_frame
-	crown_world.set("save_path", qa_save)
+	crown_world.set("recovery_save_path", qa_save)
 	crown_world.set("quest_stage", 4)
 	crown_world.set("crownscar_unlocked", false)
 	crown_world.set("world_flags", ["tavin_arc_complete", "tavin_watermark_read"])
@@ -105,9 +107,8 @@ func _run() -> void:
 	root.add_child(crown_reload)
 	current_scene = crown_reload
 	await process_frame
-	crown_reload.set("save_path", qa_save)
-	crown_reload.set("active_save_slot", 0)
-	crown_reload.call("load_game")
+	crown_reload.set("recovery_save_path", qa_save)
+	crown_reload.call("load_recovery")
 	await process_frame
 	var restored_flags: Array = crown_reload.get("world_flags")
 	assert(restored_flags.has("tavin_warm_key_rota") and restored_flags.has("tavin_warm_resolved"), "Continue should restore the selected Warm Room outcome")

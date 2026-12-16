@@ -4,7 +4,6 @@ var player: CharacterBody3D
 var terrain_streamer: WorldTerrainStreamer
 var thatchmere_corridor: Node3D
 var streamed_terrain_material: Material
-var hud: Label
 var message: Label
 var health_bar: ProgressBar
 var mana_bar: ProgressBar
@@ -36,6 +35,9 @@ var location_label: Label
 var compass_label: Label
 var navigation_label: Label
 var navigation_plate: PanelContainer
+var location_plate: PanelContainer
+var achievement_toast_panel: PanelContainer
+var hud_layout_pending := true
 var interaction_prompt_panel: PanelContainer
 var interaction_prompt_label: Label
 var player_model: Node3D
@@ -307,6 +309,8 @@ func start_new_journey() -> void:
 			old_room.queue_free()
 		journey_expansion.set("current_interior", "")
 		journey_expansion.set("interior_exit_nearby", false)
+		if journey_expansion.has_method("reset_tavin_story_state"):
+			journey_expansion.call("reset_tavin_story_state")
 	if is_instance_valid(player):
 		player.call("reset_for_new_journey")
 		player.global_position = Vector3(0, maxf(_terrain_height(0.0, 15.0), 0.0) + 0.035, 15.0)
@@ -605,7 +609,7 @@ func _build_retro_ui() -> void:
 func _apply_game_typography() -> void:
 	if not is_instance_valid(retro_ui):
 		return
-	for control in [hud, level_label, status_label, location_label, compass_label, navigation_label]:
+	for control in [level_label, status_label, location_label, compass_label, navigation_label, objective_label]:
 		if control is Control:
 			retro_ui.call("apply_inscription_font", control)
 	if is_instance_valid(tutorial_panel):
@@ -1350,6 +1354,10 @@ func unlock_achievement(achievement_id: String) -> void:
 	if is_instance_valid(achievement_toast):
 		achievement_toast.text = "✦  " + title + "\n" + str(achievement.get("desc", ""))
 		achievement_toast.visible = true
+		if is_instance_valid(achievement_toast_panel):
+			achievement_toast_panel.visible = true
+		if is_instance_valid(location_plate):
+			location_plate.size.y = 250.0
 		_hide_achievement_toast()
 	save_progress_silent()
 
@@ -1357,6 +1365,10 @@ func _hide_achievement_toast() -> void:
 	await get_tree().create_timer(5.0).timeout
 	if is_instance_valid(achievement_toast):
 		achievement_toast.visible = false
+	if is_instance_valid(achievement_toast_panel):
+		achievement_toast_panel.visible = false
+	if is_instance_valid(location_plate):
+		location_plate.size.y = 190.0
 
 func _completed_testimony_count() -> int:
 	var ids := ["greyfen_silt_cathedral","cinderwatch_underfurnace","blackpine_root_hollow","highcrown_starless_vault","westreach_gull_king_grave","sunmere_buried_granary","southwatch_salt_grotto"]
@@ -2544,6 +2556,7 @@ func _build_village():
 	_box(self, Vector3(0.3,4,0.3), Vector3(-1.4,2.5,-8), Color(0.22,0.15,0.10))
 	_box(self, Vector3(0.3,4,0.3), Vector3(1.4,2.5,-8), Color(0.22,0.15,0.10))
 	_box(self, Vector3(3.5,0.25,0.4), Vector3(0,4.5,-8), Color(0.18,0.12,0.09))
+	_build_valdris_mill_road()
 	_make_npc("Mira", Vector3(3,0,-8), Color(0.55,0.20,0.18), "Mira: You took your time. Something is calling from the old mill. The village has begun forgetting people while they are still alive.")
 	_make_npc("Tomas", Vector3(-8,0,8), Color(0.20,0.35,0.55), "Tomas: Keep your sword close. The woods have gone quiet.")
 	_make_npc("Elowen", Vector3(8,0,5), Color(0.42,0.58,0.40), "Sister Elowen: The Heartfire does not burn wood. It burns what we remember.")
@@ -2581,9 +2594,17 @@ func _build_village():
 	_make_tree(Vector3(-25,0,4))
 	_make_tree(Vector3(26,0,15))
 	_make_tree(Vector3(10,0,29))
-	# Valdris mill: retain its solid shell and dress the skyline as a working timber mill.
-	var mill_shell := _box(self, Vector3(8,7,7), Vector3(0,3.5,34), Color(0.28,0.24,0.19), true)
-	mill_shell.material_override = _texture_mat("res://textures/plaster_ashen.png", Color(0.66, 0.53, 0.37), 1.5)
+	# Valdris mill: keep its doorway open to the enterable room behind the shell.
+	var mill_wall_material := _texture_mat("res://textures/plaster_ashen.png", Color(0.66, 0.53, 0.37), 1.5)
+	for side in [-1.0,1.0]:
+		var mill_side := _box(self, Vector3(0.5,7,7), Vector3(side * 3.75,3.5,34), Color(0.28,0.24,0.19), true)
+		mill_side.material_override = mill_wall_material
+		var mill_front := _box(self, Vector3(3.1,7,0.5), Vector3(side * 2.45,3.5,30.75), Color(0.28,0.24,0.19), true)
+		mill_front.material_override = mill_wall_material
+	var mill_back := _box(self, Vector3(8,7,0.5), Vector3(0,3.5,37.5), Color(0.28,0.24,0.19), true)
+	mill_back.material_override = mill_wall_material
+	var mill_door_lintel := _box(self, Vector3(1.9,1.4,0.5), Vector3(0,6.3,30.75), Color(0.28,0.24,0.19), true)
+	mill_door_lintel.material_override = mill_wall_material
 	var mill_cap := _box(self, Vector3(9,0.5,8), Vector3(0,7.2,34), Color(0.17,0.12,0.10), true)
 	mill_cap.material_override = _texture_mat("res://textures/timber_dark.png", Color(0.85, 0.73, 0.57), 1.0)
 	var mill_roof := MeshInstance3D.new()
@@ -2630,6 +2651,86 @@ func _build_village():
 	_make_pickup("Millwarden_Blade", Vector3(5, 0.2, 31), "iron_sword")
 	_make_pickup("Ashguard_Mantle", Vector3(-5, 0.2, 31), "ashguard")
 	_refresh_tomas_memory_marker()
+
+
+func _build_valdris_mill_road() -> void:
+	var road := Node3D.new()
+	road.name = "ValdrisMillRoad"
+	road.set_meta("route_id", "valdris_mill_road")
+	add_child(road)
+	var route_points: Array[Vector2] = [
+		Vector2(0.0,-14.0), Vector2(0.0,-8.0), Vector2(0.0,-2.0),
+		Vector2(0.0,5.0), Vector2(0.3,12.0), Vector2(0.65,19.0),
+		Vector2(0.45,25.0), Vector2(0.0,30.0)
+	]
+	var centers: Array[Vector2] = []
+	var route_distances: Array[float] = []
+	var accumulated_distance := 0.0
+	for segment_index in range(route_points.size() - 1):
+		var start := route_points[segment_index]
+		var finish := route_points[segment_index + 1]
+		var segment_length := start.distance_to(finish)
+		var subdivisions := maxi(1, ceili(segment_length / 2.0))
+		for subdivision in range(subdivisions):
+			var weight := float(subdivision) / float(subdivisions)
+			centers.append(start.lerp(finish, weight))
+			route_distances.append(accumulated_distance + segment_length * weight)
+		accumulated_distance += segment_length
+	centers.append(route_points.back())
+	route_distances.append(accumulated_distance)
+
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var half_width := 1.8
+	for index in range(centers.size() - 1):
+		var before := centers[maxi(0, index - 1)]
+		var after := centers[mini(centers.size() - 1, index + 1)]
+		var forward := (after - before).normalized()
+		var side := Vector2(-forward.y, forward.x).normalized()
+		var left_a := centers[index] + side * half_width
+		var right_a := centers[index] - side * half_width
+		var left_b := centers[index + 1] + side * half_width
+		var right_b := centers[index + 1] - side * half_width
+		var a_left := Vector3(left_a.x, _terrain_height(left_a.x, left_a.y) + 0.045, left_a.y)
+		var a_right := Vector3(right_a.x, _terrain_height(right_a.x, right_a.y) + 0.045, right_a.y)
+		var b_left := Vector3(left_b.x, _terrain_height(left_b.x, left_b.y) + 0.045, left_b.y)
+		var b_right := Vector3(right_b.x, _terrain_height(right_b.x, right_b.y) + 0.045, right_b.y)
+		var uv_a := route_distances[index] / 3.0
+		var uv_b := route_distances[index + 1] / 3.0
+		_valdris_road_vertex(surface, a_left, Vector2(uv_a, 0.0))
+		_valdris_road_vertex(surface, b_left, Vector2(uv_b, 0.0))
+		_valdris_road_vertex(surface, a_right, Vector2(uv_a, 1.0))
+		_valdris_road_vertex(surface, a_right, Vector2(uv_a, 1.0))
+		_valdris_road_vertex(surface, b_left, Vector2(uv_b, 0.0))
+		_valdris_road_vertex(surface, b_right, Vector2(uv_b, 1.0))
+	var path_surface := MeshInstance3D.new()
+	path_surface.name = "PathSurface"
+	path_surface.mesh = surface.commit()
+	path_surface.set_meta("route_id", "valdris_mill_road")
+	var path_material := _texture_mat("res://textures/earth_path.png", Color(0.82,0.70,0.54), 1.0)
+	path_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	path_surface.material_override = path_material
+	road.add_child(path_surface)
+
+	var marker_base := _box(self, Vector3(1.25,0.68,0.9), Vector3(-3.1,_terrain_height(-3.1,13.5) + 0.34,13.5), _texture_mat("res://textures/dungeon_stone.png", Color(0.64,0.57,0.43), 1.0), false)
+	marker_base.name = "ValdrisMillRoadMarker"
+	var marker_post := _box(self, Vector3(0.18,1.6,0.18), Vector3(-3.1,_terrain_height(-3.1,13.5) + 1.48,13.5), _texture_mat("res://textures/timber_dark.png", Color(0.77,0.64,0.45), 1.0), false)
+	marker_post.name = "ValdrisMillRoadMarkerPost"
+	var marker_board := _box(self, Vector3(1.9,0.62,0.14), Vector3(-3.1,_terrain_height(-3.1,13.5) + 2.02,13.5), _texture_mat("res://textures/timber_dark.png", Color(0.59,0.39,0.23), 1.0), false)
+	marker_board.name = "ValdrisMillRoadMarkerBoard"
+	var marker_text := Label3D.new()
+	marker_text.name = "ValdrisMillRoadMarkerText"
+	marker_text.text = "MILL ROAD"
+	marker_text.position = Vector3(-3.1,_terrain_height(-3.1,13.5) + 2.04,13.40)
+	marker_text.font_size = 18
+	marker_text.outline_size = 5
+	marker_text.modulate = Color(0.96,0.84,0.63)
+	add_child(marker_text)
+
+func _valdris_road_vertex(surface: SurfaceTool, position: Vector3, uv: Vector2) -> void:
+	surface.set_normal(Vector3.UP)
+	surface.set_uv(uv)
+	surface.add_vertex(position)
 
 
 func _v130_triangle_panel(parent: Node3D, width: float, bottom_y: float, peak_y: float, depth: float, tint: Color, side_axis := false) -> void:
@@ -4905,6 +5006,7 @@ func interact_with(target: Area3D) -> Variant:
 				return "You have already read the note left in %s. Its words are preserved in the Chronicle." % building_name
 			var room_memories := {
 				"Valdris Inn":"The inn ledger marks three rooms as occupied on the night the village census lost its first names. The innkeeper wrote only: They left before dawn, but their cups were still warm.",
+				"Valdris Mill":"The mill's stone was turned by a shared waterwheel, but a small note beside the shaft records that the caller always waited for every worker to leave before locking up. The name has worn away; the care has not.",
 				"Greyfen Archive":"A flood-stained index records that the archive's lower shelves were emptied before the flood. Someone moved the family names to higher ground, then sealed the room from outside.",
 				"Cinderwatch Smithy":"A smith's note records a batch of nine iron name-tags. Eight were returned after the royal inspection. The ninth was hammered flat and buried beneath the anvil.",
 				"Gullwatch Barracks":"A watch rota shows Magistrate Rook standing the harbor gate on the night she claimed to have resigned. Beside her name: She let the children pass.",
@@ -5156,6 +5258,11 @@ func interact_with(target: Area3D) -> Variant:
 				_update_hud()
 				return "You pocket the stamped tally. Recovered: %d/3. The back bears a miner's mark." % iron_tallies
 		"noticeboard":
+			if str(target.name) == "Gullwatch Ferry Manifest":
+				var tavin_expansion := get_node_or_null("V40OpenWorldExpansion")
+				if tavin_expansion != null and tavin_expansion.has_method("interact_with_tavin_ferry_manifest"):
+					return str(tavin_expansion.call("interact_with_tavin_ferry_manifest"))
+				return str(target.get_meta("description", "A harbor manifest with a scratched passenger column."))
 			if side_quest_state == 0:
 				side_quest_state = 1
 				save_progress_silent()
@@ -7657,31 +7764,11 @@ func _build_hud():
 	canvas.add_child(panel)
 
 	var stack := VBoxContainer.new()
+	stack.name = "StatusStack"
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stack.custom_minimum_size.x = maxf(0.0, status_width - (16.0 if compact_hud else 28.0))
 	stack.add_theme_constant_override("separation", 4 if compact_hud else 6)
 	panel.add_child(stack)
-
-	var hud_header := HBoxContainer.new()
-	hud_header.add_theme_constant_override("separation", 6 if compact_hud else 9)
-	stack.add_child(hud_header)
-	var hud_sigil := TextureRect.new()
-	hud_sigil.texture = load("res://textures/ui_ashen_sigil.svg") as Texture2D
-	hud_sigil.custom_minimum_size = Vector2(20,18) if compact_hud else Vector2(25,22)
-	hud_sigil.visible = status_width > 250.0
-	hud_sigil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	hud_sigil.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	hud_sigil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud_header.add_child(hud_sigil)
-	hud = Label.new()
-	hud.text = "THE ASHEN CROWN  /  VALDRIS"
-	hud.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hud.add_theme_font_size_override("font_size", 10 if compact_hud else 15)
-	hud.add_theme_color_override("font_color", Color(0.94, 0.82, 0.58))
-	hud_header.add_child(hud)
-	var hud_divider := HSeparator.new()
-	hud_divider.modulate = Color(0.74,0.60,0.38,0.76)
-	stack.add_child(hud_divider)
 
 	health_bar = _make_hud_bar("VITALITY", Color(0.68, 0.20, 0.17), stack)
 	mana_bar = _make_hud_bar("AETHER", Color(0.18, 0.48, 0.78), stack)
@@ -7695,15 +7782,6 @@ func _build_hud():
 	level_label.add_theme_color_override("font_color", Color(0.87, 0.78, 0.56))
 	stack.add_child(level_label)
 	xp_bar = _make_hud_bar("EXPERIENCE", Color(0.58, 0.46, 0.24), stack)
-
-	objective_label = Label.new()
-	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	objective_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	objective_label.custom_minimum_size.x = maxf(0.0, status_width - (16.0 if compact_hud else 28.0))
-	objective_label.add_theme_font_size_override("font_size", 12 if compact_hud else 14)
-	objective_label.add_theme_color_override("font_color", Color(0.97, 0.94, 0.84))
-	objective_label.add_theme_constant_override("line_spacing", 2)
-	stack.add_child(objective_label)
 
 	inventory_label = Label.new()
 	inventory_label.add_theme_font_size_override("font_size", 10 if compact_hud else 12)
@@ -7719,6 +7797,12 @@ func _build_hud():
 	equipment_label.add_theme_font_size_override("font_size", 10 if compact_hud else 12)
 	equipment_label.add_theme_color_override("font_color", Color(0.94, 0.84, 0.63))
 	stack.add_child(equipment_label)
+	var currency_label := Label.new()
+	currency_label.name = "CurrencyLabel"
+	currency_label.text = "PURSE  ·  85 COIN"
+	currency_label.add_theme_font_size_override("font_size", 12 if compact_hud else 13)
+	currency_label.add_theme_color_override("font_color", Color(0.95, 0.82, 0.58))
+	stack.add_child(currency_label)
 
 	status_label = Label.new()
 	status_label.custom_minimum_size = Vector2(356, 34)
@@ -7752,12 +7836,12 @@ func _build_hud():
 
 	# v80: compact, unified location plate. The previous independent labels
 	# floated against the screen edge and read as an oversized debug overlay.
-	var location_plate := PanelContainer.new()
+	location_plate = PanelContainer.new()
 	location_plate.name = "LocationPlate"
 	location_plate.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	var location_width := minf(288.0, viewport_size.x * 0.40)
 	location_plate.position = Vector2(-(location_width + hud_margin), hud_margin)
-	location_plate.custom_minimum_size = Vector2(location_width, 66)
+	location_plate.custom_minimum_size = Vector2(location_width, 0)
 	var location_style := StyleBoxFlat.new()
 	location_style.bg_color = Color(0.025, 0.029, 0.031, 0.87)
 	location_style.border_color = Color(0.54, 0.41, 0.24, 0.88)
@@ -7772,29 +7856,9 @@ func _build_hud():
 	location_style.content_margin_bottom = 5 if compact_hud else 7
 	location_plate.add_theme_stylebox_override("panel", location_style)
 	canvas.add_child(location_plate)
-	var toast_panel := PanelContainer.new()
-	toast_panel.name = "AchievementToast"
-	toast_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	var toast_width := minf(344.0, viewport_size.x * 0.44)
-	toast_panel.position = Vector2(-(toast_width + 18.0), 92)
-	toast_panel.custom_minimum_size = Vector2(toast_width, 70)
-	var toast_style := StyleBoxFlat.new()
-	toast_style.bg_color = Color(0.04,0.045,0.05,0.92)
-	toast_style.border_color = Color(0.72,0.55,0.30,0.95)
-	toast_style.set_border_width_all(1)
-	toast_style.content_margin_left = 12
-	toast_style.content_margin_right = 12
-	toast_style.content_margin_top = 8
-	toast_style.content_margin_bottom = 8
-	toast_panel.add_theme_stylebox_override("panel", toast_style)
-	canvas.add_child(toast_panel)
-	achievement_toast = Label.new()
-	achievement_toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	achievement_toast.add_theme_font_size_override("font_size", 12)
-	achievement_toast.add_theme_color_override("font_color", Color(0.94,0.83,0.59))
-	toast_panel.add_child(achievement_toast)
-	toast_panel.visible = false
 	var location_stack := VBoxContainer.new()
+	location_stack.name = "LocationStack"
+	location_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	location_stack.add_theme_constant_override("separation", 1)
 	location_plate.add_child(location_stack)
 	var location_heading := Label.new()
@@ -7804,44 +7868,78 @@ func _build_hud():
 	location_stack.add_child(location_heading)
 	location_label = Label.new()
 	location_label.text = "VALDRIS  /  ASHEN VALE"
-	location_label.add_theme_font_size_override("font_size", 10 if compact_hud else 13)
+	location_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	location_label.add_theme_font_size_override("font_size", 12 if compact_hud else 14)
 	location_label.add_theme_color_override("font_color", Color(0.97, 0.91, 0.77))
 	location_stack.add_child(location_label)
 	compass_label = Label.new()
-	compass_label.add_theme_font_size_override("font_size", 9 if compact_hud else 11)
+	compass_label.add_theme_font_size_override("font_size", 11 if compact_hud else 12)
 	compass_label.add_theme_color_override("font_color", Color(0.80, 0.84, 0.88))
 	location_stack.add_child(compass_label)
+	var context_divider := HSeparator.new()
+	context_divider.modulate = Color(0.74, 0.60, 0.38, 0.76)
+	location_stack.add_child(context_divider)
+	objective_label = Label.new()
+	objective_label.name = "ActiveObjective"
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	objective_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	objective_label.add_theme_font_size_override("font_size", 12 if compact_hud else 14)
+	objective_label.add_theme_color_override("font_color", Color(0.97, 0.94, 0.84))
+	objective_label.add_theme_constant_override("line_spacing", 2)
 	navigation_plate = PanelContainer.new()
 	navigation_plate.name = "ObjectiveNavigationPlate"
-	navigation_plate.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	var navigation_width := minf(440.0, maxf(0.0, viewport_size.x - hud_margin * 2.0))
-	navigation_plate.position = Vector2(-navigation_width * 0.5, -132.0 if not compact_hud else -120.0)
-	navigation_plate.custom_minimum_size = Vector2(navigation_width, 30)
+	navigation_plate.custom_minimum_size.x = maxf(0.0, location_width - 24.0)
 	var navigation_style := StyleBoxFlat.new()
-	navigation_style.bg_color = Color(0.018, 0.022, 0.028, 0.90)
-	navigation_style.border_color = Color(0.82, 0.66, 0.39, 0.94)
-	navigation_style.border_width_left = 3
+	navigation_style.bg_color = Color(0.018, 0.022, 0.028, 0.78)
+	navigation_style.border_color = Color(0.82, 0.66, 0.39, 0.80)
+	navigation_style.border_width_left = 2
 	navigation_style.border_width_top = 1
 	navigation_style.border_width_right = 1
 	navigation_style.border_width_bottom = 1
 	navigation_style.set_corner_radius_all(0)
-	navigation_style.content_margin_left = 8 if compact_hud else 12
-	navigation_style.content_margin_right = 8 if compact_hud else 12
-	navigation_style.content_margin_top = 3
-	navigation_style.content_margin_bottom = 3
+	navigation_style.content_margin_left = 7
+	navigation_style.content_margin_right = 7
+	navigation_style.content_margin_top = 5
+	navigation_style.content_margin_bottom = 5
 	navigation_plate.add_theme_stylebox_override("panel", navigation_style)
-	canvas.add_child(navigation_plate)
+	location_stack.add_child(navigation_plate)
+	var objective_stack := VBoxContainer.new()
+	objective_stack.name = "ObjectiveNavigationStack"
+	objective_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	objective_stack.add_theme_constant_override("separation", 3)
+	navigation_plate.add_child(objective_stack)
+	objective_stack.add_child(objective_label)
 	navigation_label = Label.new()
 	navigation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	navigation_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	navigation_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	navigation_label.add_theme_font_size_override("font_size", 12 if compact_hud else 14)
 	navigation_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.64))
-	navigation_plate.add_child(navigation_label)
+	objective_stack.add_child(navigation_label)
+	achievement_toast_panel = PanelContainer.new()
+	achievement_toast_panel.name = "AchievementToast"
+	achievement_toast_panel.custom_minimum_size = Vector2(maxf(0.0, location_width - 24.0), 62)
+	var toast_style := StyleBoxFlat.new()
+	toast_style.bg_color = Color(0.04, 0.045, 0.05, 0.92)
+	toast_style.border_color = Color(0.72, 0.55, 0.30, 0.95)
+	toast_style.set_border_width_all(1)
+	toast_style.content_margin_left = 8
+	toast_style.content_margin_right = 8
+	toast_style.content_margin_top = 5
+	toast_style.content_margin_bottom = 5
+	achievement_toast_panel.add_theme_stylebox_override("panel", toast_style)
+	location_stack.add_child(achievement_toast_panel)
+	achievement_toast = Label.new()
+	achievement_toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	achievement_toast.add_theme_font_size_override("font_size", 12)
+	achievement_toast.add_theme_color_override("font_color", Color(0.94, 0.83, 0.59))
+	achievement_toast_panel.add_child(achievement_toast)
+	achievement_toast_panel.visible = false
 	interaction_prompt_panel = PanelContainer.new()
 	interaction_prompt_panel.name = "InteractionPrompt"
-	interaction_prompt_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	var prompt_width := minf(380.0, maxf(0.0, viewport_size.x - hud_margin * 2.0))
-	interaction_prompt_panel.position = Vector2(-prompt_width * 0.5, -170.0 if not compact_hud else -154.0)
+	var prompt_width := minf(380.0, maxf(0.0, viewport_size.x - 180.0 - hud_margin * 3.0))
+	interaction_prompt_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	interaction_prompt_panel.position = Vector2(hud_margin, -170.0 if not compact_hud else -154.0)
 	interaction_prompt_panel.custom_minimum_size = Vector2(prompt_width, 32)
 	var interaction_style := StyleBoxFlat.new()
 	interaction_style.bg_color = Color(0.025, 0.030, 0.035, 0.92)
@@ -7872,9 +7970,9 @@ func _build_hud():
 	canvas.add_child(crosshair)
 
 	message = Label.new()
-	message.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	var subtitle_width := minf(620.0, viewport_size.x - hud_margin * 2.0)
-	message.position = Vector2(-subtitle_width * 0.5, -60)
+	message.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	var subtitle_width := minf(620.0, maxf(0.0, viewport_size.x - 180.0 - hud_margin * 3.0))
+	message.position = Vector2(hud_margin, -60)
 	message.size = Vector2(subtitle_width, 52)
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	message.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -7896,24 +7994,23 @@ func _build_hud():
 	message.add_theme_stylebox_override("normal", subtitle_style)
 	canvas.add_child(message)
 	message.visible = false
+	location_plate.size = Vector2(location_width, 190.0)
 	_build_tutorial_card(canvas)
 	_update_hud()
 
 func _build_tutorial_card(canvas: CanvasLayer) -> void:
 	tutorial_panel = PanelContainer.new()
 	tutorial_panel.name = "StoryTutorialCard"
-	tutorial_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	tutorial_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 	var compact_view: bool = viewport_size.x < 1150.0 or viewport_size.y < 650.0
-	var card_width := 370.0 if compact_view else 420.0
+	var card_width := 350.0 if compact_view else 420.0
 	var card_height := 184.0 if compact_view else 220.0
-	tutorial_panel.offset_left = -card_width - 20.0
-	tutorial_panel.offset_right = -20.0
-	# At narrow laptop sizes the right-anchored lesson card can collide with
-	# the expanded left HUD. Drop it below the HUD while keeping it above the
-	# subtitle/control area; wider layouts retain the established placement.
-	var narrow_view := viewport_size.x < 700.0
-	tutorial_panel.offset_top = 236.0 if narrow_view else (176.0 if compact_view else 204.0)
+	tutorial_panel.offset_left = 12.0
+	tutorial_panel.offset_right = 12.0 + card_width
+	# Keep lessons in the open lower-left lane, clear of the right-side context
+	# and map group. Interaction prompts yield while a lesson is visible.
+	tutorial_panel.offset_top = 236.0 if compact_view else 260.0
 	tutorial_panel.offset_bottom = tutorial_panel.offset_top + card_height
 	tutorial_panel.custom_minimum_size = Vector2(card_width, card_height)
 	var style := StyleBoxFlat.new()
@@ -7968,8 +8065,6 @@ func _refresh_tutorial_competitors() -> void:
 		interaction_prompt_panel.visible = not lesson_visible and not interaction_prompt_label.text.is_empty()
 	if is_instance_valid(navigation_label):
 		navigation_label.visible = not lesson_visible and not navigation_label.text.is_empty()
-		if is_instance_valid(navigation_plate):
-			navigation_plate.visible = navigation_label.visible
 
 func _unhandled_input(event: InputEvent) -> void:
 	if opening_cinematic_running or ending_cinematic_running:
@@ -9025,6 +9120,41 @@ func _inventory_page_text() -> String:
 					side_notes.append("  Ferry guild holds the duplicate; route and passengers remain private.")
 				else:
 					side_notes.append("  The crossing is recorded; its local aftermath is not known.")
+			if world_flags.has("tavin_ferry_started"):
+				var ferry_status := "Reach Gullwatch's western landing; hear the crew and clerk; read the manifest"
+				if world_flags.has("tavin_ferry_resolved"):
+					if world_flags.has("tavin_ferry_sealed"):
+						ferry_status = "Complete — verified copy sealed with Rook"
+					elif world_flags.has("tavin_ferry_false_tally"):
+						ferry_status = "Complete — false cargo tally; crew license at risk"
+					else:
+						ferry_status = "Complete — altered manifest challenged publicly"
+				elif world_flags.has("tavin_ferry_manifest_read") and world_flags.has("tavin_ferry_heard_corin") and world_flags.has("tavin_ferry_heard_maraen"):
+					ferry_status = "Choose how Gullwatch protects the crossing"
+				else:
+					var ferry_evidence: Array[String] = [
+						("✓" if world_flags.has("tavin_ferry_manifest_read") else "○") + " manifest",
+						("✓" if world_flags.has("tavin_ferry_heard_corin") else "○") + " crew account",
+						("✓" if world_flags.has("tavin_ferry_heard_maraen") else "○") + " clerk account"
+					]
+					ferry_status = "Investigate the crossing — " + " / ".join(ferry_evidence)
+				side_notes.append("Tavin — No Passenger List — " + ferry_status)
+				if world_flags.has("tavin_ferry_resolved"):
+					side_notes.append("  Passenger column remains blank; no survivor names were added.")
+			if world_flags.has("tavin_name_hand_started"):
+				var finale_status := "Compare the Greyfen docket, Gullwatch crossing and Warm Room decision"
+				if world_flags.has("tavin_name_hand_resolved"):
+					if world_flags.has("tavin_name_hand_family"):
+						finale_status = "Complete — families keep their own copies"
+					elif world_flags.has("tavin_name_hand_harbor"):
+						finale_status = "Complete — harbor method; survivors choose names in person"
+					else:
+						finale_status = "Complete — method distributed along family-held routes"
+				elif world_flags.has("tavin_watermark_read") and world_flags.has("tavin_ferry_resolved") and world_flags.has("tavin_warm_resolved"):
+					finale_status = "Choose record custody; each survivor decides about their own name"
+				side_notes.append("Tavin — The Name in His Hand — " + finale_status)
+				if world_flags.has("tavin_name_hand_resolved"):
+					side_notes.append("  Explicit refusal stays private; silence and proxy are not consent.")
 			var testimony_count := 0
 			for region_id in ["greyfen_silt_cathedral", "cinderwatch_underfurnace", "blackpine_root_hollow", "highcrown_starless_vault", "westreach_gull_king_grave", "sunmere_buried_granary", "southwatch_salt_grotto"]:
 				if world_flags.has("regional_testimony_shared_" + region_id):
@@ -9187,6 +9317,9 @@ func _make_hud_bar(caption: String, tint: Color, parent: VBoxContainer) -> Progr
 	return bar
 
 func _process(delta):
+	if hud_layout_pending and is_instance_valid(location_plate) and location_plate.is_visible_in_tree():
+		location_plate.size.y = 250.0 if is_instance_valid(achievement_toast_panel) and achievement_toast_panel.visible else 190.0
+		hud_layout_pending = false
 	ambience_crossfade_remaining = maxf(0.0, ambience_crossfade_remaining - delta)
 	if tutorial_timer > 0.0 and not dialogue_choice_active:
 		tutorial_timer = maxf(0.0, tutorial_timer - delta)
@@ -9213,7 +9346,7 @@ func _process(delta):
 	hud_update_timer += delta
 	if hud_update_timer >= 0.12:
 		hud_update_timer = 0.0
-		if is_instance_valid(hud):
+		if is_instance_valid(health_bar):
 			_update_hud()
 		_update_daylight()
 		_update_region_music()
@@ -10747,9 +10880,6 @@ func _update_ambient_ecology(delta: float) -> void:
 func _update_hud():
 	if not is_instance_valid(player):
 		return
-	var region_id := "heartfire" if final_arena_active else _region_id_at(_region_context_position())
-	var region_title := _region_short_name(region_id)
-	hud.text = "THE ASHEN CROWN  /  " + region_title
 	health_bar.max_value = int(player.call("get_max_health"))
 	health_bar.value = int(player.get("health"))
 	mana_bar.max_value = int(player.call("get_max_mana"))
@@ -10816,7 +10946,7 @@ func _update_objective_navigation() -> void:
 		return
 	navigation_label.visible = not (is_instance_valid(tutorial_panel) and tutorial_panel.visible)
 	if is_instance_valid(navigation_plate):
-		navigation_plate.visible = navigation_label.visible
+		navigation_plate.visible = true
 	if buried_chime_state == 3:
 		navigation_label.text = "✦  A BELL WITHOUT A HAND  ·  COMPLETE"
 		return
@@ -10827,7 +10957,7 @@ func _update_objective_navigation() -> void:
 		var mission_bearing := fposmod(rad_to_deg(atan2(mission_offset.x, -mission_offset.z)), 360.0)
 		var mission_relative := fposmod(mission_bearing - rad_to_deg(player.rotation.y) + 360.0, 360.0)
 		var mission_direction := "N" if mission_relative < 22.5 or mission_relative >= 337.5 else ("NE" if mission_relative < 67.5 else ("E" if mission_relative < 112.5 else ("SE" if mission_relative < 157.5 else ("S" if mission_relative < 202.5 else ("SW" if mission_relative < 247.5 else ("W" if mission_relative < 292.5 else "NW"))))))
-		navigation_label.text = "◆  OBJECTIVE  ·  %dm  ·  %s" % [int(mission_distance), mission_direction]
+		navigation_label.text = "◆  %dm  ·  %s" % [int(mission_distance), mission_direction]
 		return
 	if quest_stage >= 4:
 		navigation_label.text = "✦  CHAPTER I COMPLETE  ·  THE ROAD REMAINS"
@@ -10838,7 +10968,7 @@ func _update_objective_navigation() -> void:
 	var bearing := fposmod(rad_to_deg(atan2(offset.x, -offset.z)), 360.0)
 	var relative := fposmod(bearing - rad_to_deg(player.rotation.y) + 360.0, 360.0)
 	var direction := "N" if relative < 22.5 or relative >= 337.5 else ("NE" if relative < 67.5 else ("E" if relative < 112.5 else ("SE" if relative < 157.5 else ("S" if relative < 202.5 else ("SW" if relative < 247.5 else ("W" if relative < 292.5 else "NW"))))))
-	navigation_label.text = "◆  OBJECTIVE  ·  %dm  ·  %s" % [int(distance), direction]
+	navigation_label.text = "◆  %dm  ·  %s" % [int(distance), direction]
 
 func _update_world_markers() -> void:
 	var marker_states := {
@@ -12156,6 +12286,10 @@ func advance_quest(npc_name: String) -> String:
 		return "Mira: The old mill. Follow the road east. If you hear your own voice, do not answer."
 	if npc_name == "Hollowborn":
 		return "Hollowborn: We remember... what the Crown erased. We were not born empty. We were emptied."
+	if npc_name == "Memory Seal" and quest_stage == 2:
+		var mill_expansion := get_node_or_null("V40OpenWorldExpansion")
+		if mill_expansion == null or str(mill_expansion.get("current_interior")) != "Valdris Mill":
+			return "The Hollowborn is gone. Aldric's warning still holds: enter the mill to face the Memory Seal."
 	if npc_name == "Memory Seal" and quest_stage == 2:
 		quest_stage = 3
 		_v130_play_mechanism_action("ValdrisMillWaterwheel_Authored")
