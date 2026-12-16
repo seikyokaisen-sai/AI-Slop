@@ -222,6 +222,9 @@ var ground_recovery_cooldown := 0.0
 var ground_mount_hop_cooldown := 0.0
 
 @onready var pivot: Node3D = get_node_or_null("CameraPivot") as Node3D
+var _camera_cache_parent: Node3D
+var _cached_camera: Camera3D
+var _cached_camera_arm: SpringArm3D
 
 func _unhandled_input(event):
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -294,6 +297,7 @@ func _ready():
     # creates this node before adding Player to the active scene tree.
     if not is_instance_valid(pivot):
         pivot = get_node_or_null("CameraPivot") as Node3D
+    _refresh_camera_cache()
     _build_dynamic_gear_catalog()
     var starter_flags := _world_flags()
     if not starter_flags.has("owned_armor_traveler_coat"):
@@ -320,6 +324,22 @@ func _ready():
     parry_sfx_player.volume_db = -5.0
     parry_sfx_player.stream = load("res://audio/combat_parry_shard.wav")
     add_child(parry_sfx_player)
+
+func _refresh_camera_cache() -> void:
+    if not is_instance_valid(pivot):
+        _camera_cache_parent = null
+        _cached_camera = null
+        _cached_camera_arm = null
+        return
+    if _camera_cache_parent != pivot:
+        _camera_cache_parent = pivot
+        _cached_camera = pivot.find_child("Camera3D", true, false) as Camera3D
+        _cached_camera_arm = pivot.find_child("CameraSpringArm", true, false) as SpringArm3D
+        return
+    if _cached_camera == null or not is_instance_valid(_cached_camera):
+        _cached_camera = pivot.find_child("Camera3D", true, false) as Camera3D
+    if _cached_camera_arm == null or not is_instance_valid(_cached_camera_arm):
+        _cached_camera_arm = pivot.find_child("CameraSpringArm", true, false) as SpringArm3D
 
 func reset_for_new_journey() -> void:
     # A fresh journey clears the world flags that own gear, classes, skills,
@@ -417,10 +437,11 @@ func _process(delta: float) -> void:
     var bob := sin(view_animation_clock * 10.0) * 0.018 if moving else sin(view_animation_clock * 1.4) * 0.006
     if is_instance_valid(pivot):
         pivot.position.y = lerpf(pivot.position.y, 1.58 + absf(bob), minf(1.0, delta * 8.0))
-        var camera := pivot.find_child("Camera3D", true, false) as Camera3D
+        _refresh_camera_cache()
+        var camera := _cached_camera
         if camera != null:
             camera.fov = lerpf(camera.fov, camera_fov + (4.0 if planar_speed > 6.5 else 0.0), minf(1.0, delta * 3.5))
-        var camera_arm := pivot.find_child("CameraSpringArm", true, false) as SpringArm3D
+        var camera_arm := _cached_camera_arm
         if camera_arm != null:
             camera_arm.spring_length = lerpf(camera_arm.spring_length, camera_distance, minf(1.0, delta * 5.0))
     if is_instance_valid(lock_marker):
@@ -1739,7 +1760,8 @@ func _interact():
         return
     if not is_instance_valid(pivot):
         return
-    var camera := pivot.find_child("Camera3D", true, false) as Camera3D
+    _refresh_camera_cache()
+    var camera := _cached_camera
     if camera == null:
         return
     var target := _interaction_target_for_camera(camera)
@@ -1780,7 +1802,8 @@ func get_interaction_prompt() -> String:
         return ""
     if not is_instance_valid(pivot):
         return ""
-    var camera := pivot.find_child("Camera3D", true, false) as Camera3D
+    _refresh_camera_cache()
+    var camera := _cached_camera
     if camera == null:
         return ""
     var target := _interaction_target_for_camera(camera)

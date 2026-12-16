@@ -70,6 +70,7 @@ func _process(_delta: float) -> void:
 	if center != requested_center:
 		requested_center = center
 		_refresh_pending()
+		_cleanup_distant(requested_center)
 	var builds := 0
 	while not pending.is_empty() and builds < MAX_SECTOR_BUILDS_PER_FRAME:
 		var coords: Vector2i = pending.pop_front()
@@ -79,7 +80,6 @@ func _process(_delta: float) -> void:
 			if tile != null:
 				active_sectors[key] = tile
 			builds += 1
-	_cleanup_distant(requested_center)
 
 
 func _cache_legacy_sectors() -> void:

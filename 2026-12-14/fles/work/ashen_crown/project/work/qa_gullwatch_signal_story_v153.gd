@@ -118,12 +118,20 @@ func _run() -> void:
 	assert(loaded_aftermath.contains("corrected crossing in public ink"))
 	_assert_journal_outcome(game, "Complete — public crossing")
 
+	game.set("loot_spawned", true)
+	game.set("loot_position", Vector3(12.0, 0.15, 34.0))
+	game.set("loot_type", "mana_vial")
+	game.call("_restore_world_pickups")
+	assert(game.get_node_or_null("Hollowborn_Loot") != null, "The previous journey should have its spawned reward before reset.")
 	game.call("start_new_journey")
 	flags = game.get("world_flags")
 	assert(not flags.has("gullwatch_signal_started"))
 	assert(not flags.has("gullwatch_signal_evidence_drum"))
 	assert(not flags.has("gullwatch_signal_resolved"))
 	assert(not flags.has("gullwatch_signal_reward_granted"))
+	assert(not bool(game.get("loot_spawned")), "New Journey must not respawn the prior journey's reward.")
+	assert(game.get("loot_position") == Vector3.ZERO and str(game.get("loot_type")) == "health_potion", "New Journey should restore the canonical empty-loot state.")
+	assert(game.get_node_or_null("Hollowborn_Loot") == null, "New Journey should remove the previous journey's spawned reward pickup.")
 	await process_frame
 	game.set("opening_cinematic_running", false)
 

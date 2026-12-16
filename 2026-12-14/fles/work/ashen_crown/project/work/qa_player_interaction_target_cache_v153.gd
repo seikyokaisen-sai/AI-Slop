@@ -15,6 +15,8 @@ func _run() -> void:
 	camera.position = Vector3(0.0, 1.0, 0.0)
 	player.add_child(camera)
 	player.set("pivot", player)
+	player.call("_refresh_camera_cache")
+	assert(player.get("_cached_camera") == camera, "The camera should be cached after the pivot becomes available.")
 
 	var initial_target := _add_target("InitialTarget")
 	initial_target.set_meta("interactable", "gullwatch_signal_evidence")

@@ -1,13 +1,14 @@
 extends CanvasLayer
 
 const INK := Color(0.014, 0.018, 0.023, 0.98)
-const PANEL := Color(0.052, 0.055, 0.057, 0.985)
-const GOLD := Color(0.72, 0.55, 0.30)
-const BRASS := Color(0.43, 0.33, 0.20)
-const EMBER := Color(0.65, 0.27, 0.17)
-const PARCHMENT := Color(0.93, 0.88, 0.76)
-const MUTED := Color(0.69, 0.66, 0.59)
-const ASH_BLUE := Color(0.37, 0.46, 0.49)
+const PANEL := Color(0.042, 0.052, 0.063, 0.985)
+const GOLD := Color(0.76, 0.61, 0.36)
+const BRASS := Color(0.42, 0.36, 0.25)
+const EMBER := Color(0.68, 0.31, 0.19)
+const PARCHMENT := Color(0.94, 0.90, 0.80)
+const MUTED := Color(0.66, 0.68, 0.68)
+const ASH_BLUE := Color(0.39, 0.51, 0.56)
+const TITLE_GOLD := Color(0.93, 0.79, 0.53)
 const HELP_PAGES := [
     {"id":"first_steps", "title":"FIRST STEPS", "body":"Move with W A S D and look with the mouse, or use the left and right sticks. Shift runs; Space jumps. On a controller, press A to jump and X to interact. Approach a person, marked object, or doorway and press E. The current story objective and its direction are shown on the HUD.\n\nMira's first request points you toward the village well. Listen to what people say: their testimony can change what Kael learns and who trusts him."},
     {"id":"traversal", "title":"LADDERS & HIGH ROUTES", "body":"Some landmarks have authored climbing routes. Face a marked ladder and press E; at the upper or lower landing, use E again to climb back. Routes lead only to designed platforms, overlooks, shortcuts, or clues, so not every wall can be scaled.\n\nThe Last Watch's upper-splice evidence is above the Blackpine beacon. You can descend from the same platform when you are done."},
@@ -42,6 +43,13 @@ var title_continue: Button
 var title_begin: Button
 var title_primary: Button
 var pause_primary: Button
+var settings_return_focus: Control
+var help_return_focus: Control
+var save_slots_return_focus: Control
+var key_binding_selector: OptionButton
+var key_binding_readout: Label
+var key_binding_notice: Label
+var key_remap_action := ""
 var text_scale_button: Button
 var settings_notice: Label
 var settings_load_notice := ""
@@ -76,7 +84,11 @@ func initialize(owner: Node) -> void:
     var viewport_size: Vector2 = get_viewport().get_visible_rect().size
     compact_layout = viewport_size.x < 1150.0 or viewport_size.y < 650.0
     _apply_global_theme()
+    _apply_shared_focus_navigation(game)
+    if not get_tree().node_added.is_connected(_on_shared_ui_node_added):
+        get_tree().node_added.connect(_on_shared_ui_node_added)
     _load_settings_file()
+    _apply_saved_key_bindings()
     _build_pause_menu()
     _build_title_screen()
     _build_settings_screen()
@@ -85,6 +97,7 @@ func initialize(owner: Node) -> void:
     _build_save_slots_screen()
     _load_settings()
     _apply_hud_skin()
+    _apply_shared_focus_navigation(self)
 
 func _configure_gamepad_input() -> void:
     # Keep bindings in Godot's shared InputMap so gameplay and focused Controls
@@ -156,6 +169,17 @@ func _configure_gamepad_input() -> void:
     for action in ["ui_left", "ui_right", "ui_up", "ui_down"]:
         InputMap.action_set_deadzone(action, movement_deadzone)
 
+func _apply_shared_focus_navigation(node: Node) -> void:
+    if node is Control:
+        var control := node as Control
+        if control is BaseButton or control is Slider or control is OptionButton or control is LineEdit or control is TextEdit or control is ItemList or control is Tree or control is TabBar:
+            control.focus_mode = Control.FOCUS_ALL
+    for child in node.get_children():
+        _apply_shared_focus_navigation(child)
+
+func _on_shared_ui_node_added(node: Node) -> void:
+    _apply_shared_focus_navigation(node)
+
 func _ensure_action(action: StringName, deadzone: float = 0.2) -> void:
     if not InputMap.has_action(action):
         InputMap.add_action(action, deadzone)
@@ -181,6 +205,18 @@ func _add_key(action: StringName, keycode: int) -> void:
     if not InputMap.action_has_event(action, event):
         InputMap.action_add_event(action, event)
 
+func _centered_panel_size(maximum: Vector2, margins: Vector2, viewport_size: Vector2) -> Vector2:
+    return Vector2(
+        minf(maximum.x, maxf(0.0, viewport_size.x - margins.x * 2.0)),
+        minf(maximum.y, maxf(0.0, viewport_size.y - margins.y * 2.0))
+    )
+
+func _fit_centered_panel(panel: Control, maximum: Vector2, margins: Vector2, viewport_size: Vector2) -> void:
+    var panel_size := _centered_panel_size(maximum, margins, viewport_size)
+    panel.set_anchors_preset(Control.PRESET_CENTER)
+    panel.position = -panel_size * 0.5
+    panel.custom_minimum_size = panel_size
+
 func _build_loading_screen() -> void:
     loading_shade = ColorRect.new()
     loading_shade.name = "LoadingShade"
@@ -191,8 +227,9 @@ func _build_loading_screen() -> void:
     add_child(loading_shade)
     var panel := PanelContainer.new()
     panel.set_anchors_preset(Control.PRESET_CENTER)
-    panel.position = Vector2(-240, -92)
-    panel.custom_minimum_size = Vector2(480, 184)
+    var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+    _fit_centered_panel(panel, Vector2(560, 208), Vector2(20, 16), viewport_size)
+    panel.add_theme_stylebox_override("panel", _panel_style())
     loading_shade.add_child(panel)
     var column := VBoxContainer.new()
     column.add_theme_constant_override("separation", 12)
@@ -201,7 +238,7 @@ func _build_loading_screen() -> void:
     var title := Label.new()
     title.text = "THE ASHEN CROWN"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_color_override("font_color", Color(0.91, 0.76, 0.49))
+    title.add_theme_color_override("font_color", TITLE_GOLD)
     title.add_theme_font_size_override("font_size", 23)
     apply_display_font(title)
     column.add_child(title)
@@ -243,13 +280,9 @@ func _build_save_slots_screen() -> void:
     add_child(save_slots_shade)
 
     var viewport_size := get_viewport().get_visible_rect().size
-    var panel_width := minf(800.0, viewport_size.x - 32.0)
-    var panel_height := minf(590.0, viewport_size.y - 28.0)
     save_slots_panel = PanelContainer.new()
     save_slots_panel.name = "ChronicleArchivePanel"
-    save_slots_panel.set_anchors_preset(Control.PRESET_CENTER)
-    save_slots_panel.position = Vector2(-panel_width * 0.5, -panel_height * 0.5)
-    save_slots_panel.custom_minimum_size = Vector2(panel_width, panel_height)
+    _fit_centered_panel(save_slots_panel, Vector2(800, 590), Vector2(16, 14), viewport_size)
     save_slots_panel.add_theme_stylebox_override("panel", _panel_style())
     save_slots_shade.add_child(save_slots_panel)
 
@@ -320,9 +353,7 @@ func _build_save_slots_screen() -> void:
     save_slots_confirm = PanelContainer.new()
     save_slots_confirm.name = "OverwriteConfirmPanel"
     save_slots_confirm.set_anchors_preset(Control.PRESET_CENTER)
-    var confirm_width := minf(520.0, viewport_size.x - 40.0)
-    save_slots_confirm.position = Vector2(-confirm_width * 0.5, -155.0)
-    save_slots_confirm.custom_minimum_size = Vector2(confirm_width, 310.0)
+    _fit_centered_panel(save_slots_confirm, Vector2(520, 310), Vector2(20, 16), viewport_size)
     save_slots_confirm.add_theme_stylebox_override("panel", _panel_style())
     confirm_shade.add_child(save_slots_confirm)
     var confirm_column := VBoxContainer.new()
@@ -358,6 +389,7 @@ func open_save_slots(mode: String) -> void:
         return
     save_slots_mode = "save" if mode.to_lower() == "save" else "load"
     save_slots_return_to = "title" if title_shade.visible else ("pause" if _shade().visible else "world")
+    save_slots_return_focus = get_viewport().gui_get_focus_owner()
     save_slots_was_paused = get_tree().paused
     save_slots_pending_slot = 0
     save_slots_confirm.get_parent().visible = false
@@ -438,10 +470,13 @@ func _add_recovery_card(preview: Dictionary) -> void:
     card.name = "LastRecoveryCard"
     card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var style := StyleBoxFlat.new()
-    style.bg_color = Color(0.12, 0.082, 0.042, 0.96)
-    style.border_color = Color(GOLD, 0.88)
-    style.set_border_width_all(2)
-    style.set_corner_radius_all(2)
+    style.bg_color = Color(0.080, 0.070, 0.052, 0.98)
+    style.border_color = Color(GOLD, 0.92)
+    style.border_width_left = 3
+    style.border_width_top = 1
+    style.border_width_right = 1
+    style.border_width_bottom = 2
+    style.set_corner_radius_all(0)
     style.content_margin_left = 12
     style.content_margin_right = 12
     style.content_margin_top = 10
@@ -520,10 +555,13 @@ func _add_save_slot_card(slot: int, preview: Dictionary) -> void:
     card.name = "SaveSlot%d" % slot
     card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var style := StyleBoxFlat.new()
-    style.bg_color = Color(0.082, 0.073, 0.058, 0.96) if occupied else Color(0.035, 0.045, 0.050, 0.94)
-    style.border_color = Color(GOLD, 0.70) if occupied else Color(ASH_BLUE, 0.48)
-    style.set_border_width_all(1)
-    style.set_corner_radius_all(2)
+    style.bg_color = Color(0.072, 0.067, 0.055, 0.98) if occupied else Color(0.030, 0.043, 0.052, 0.96)
+    style.border_color = Color(GOLD, 0.78) if occupied else Color(ASH_BLUE, 0.58)
+    style.border_width_left = 3 if occupied else 1
+    style.border_width_top = 1
+    style.border_width_right = 1
+    style.border_width_bottom = 2
+    style.set_corner_radius_all(0)
     style.content_margin_left = 12
     style.content_margin_right = 12
     style.content_margin_top = 9
@@ -658,10 +696,13 @@ func _close_save_slots() -> void:
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     else:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-    if save_slots_return_to == "title":
+    if is_instance_valid(save_slots_return_focus) and save_slots_return_focus.is_visible_in_tree() and save_slots_return_focus.focus_mode != Control.FOCUS_NONE:
+        call_deferred("_focus_control", save_slots_return_focus)
+    elif save_slots_return_to == "title":
         call_deferred("_focus_control", title_primary)
     elif save_slots_return_to == "pause":
         call_deferred("_focus_control", pause_primary)
+    save_slots_return_focus = null
 
 func hide_loading_screen() -> void:
     if loading_shade == null or not loading_shade.visible:
@@ -694,9 +735,9 @@ func _apply_global_theme() -> void:
     theme.set_color("font_hover_color", "Label", Color.WHITE)
     theme.set_font_size("font_size", "Button", 15)
     theme.set_color("font_color", "Button", PARCHMENT)
-    theme.set_color("font_hover_color", "Button", Color(1.0, 0.94, 0.78))
-    theme.set_color("font_pressed_color", "Button", Color(1.0, 0.78, 0.49))
-    theme.set_color("font_disabled_color", "Button", Color(0.48, 0.47, 0.43))
+    theme.set_color("font_hover_color", "Button", Color(1.0, 0.95, 0.81))
+    theme.set_color("font_pressed_color", "Button", TITLE_GOLD)
+    theme.set_color("font_disabled_color", "Button", Color(0.43, 0.47, 0.48))
     theme.set_font("font", "Button", body_font)
     theme.set_stylebox("normal", "Button", _button_style(false))
     theme.set_stylebox("hover", "Button", _button_style(true))
@@ -704,11 +745,26 @@ func _apply_global_theme() -> void:
     theme.set_stylebox("hover_pressed", "Button", _button_style(true, true))
     theme.set_stylebox("focus", "Button", _focus_style())
     theme.set_stylebox("disabled", "Button", _disabled_button_style())
+    theme.set_color("font_color", "OptionButton", PARCHMENT)
+    theme.set_color("font_hover_color", "OptionButton", Color(1.0, 0.95, 0.81))
+    theme.set_color("font_pressed_color", "OptionButton", TITLE_GOLD)
+    theme.set_color("font_disabled_color", "OptionButton", Color(0.43, 0.47, 0.48))
+    theme.set_stylebox("normal", "OptionButton", _button_style(false))
+    theme.set_stylebox("hover", "OptionButton", _button_style(true))
+    theme.set_stylebox("pressed", "OptionButton", _button_style(true, true))
+    theme.set_stylebox("hover_pressed", "OptionButton", _button_style(true, true))
+    theme.set_stylebox("focus", "OptionButton", _focus_style())
+    theme.set_stylebox("disabled", "OptionButton", _disabled_button_style())
     theme.set_color("font_color", "CheckButton", PARCHMENT)
-    theme.set_color("font_hover_color", "CheckButton", Color(1.0, 0.94, 0.78))
-    theme.set_color("font_pressed_color", "CheckButton", GOLD)
-    theme.set_color("font_disabled_color", "CheckButton", Color(0.48, 0.47, 0.43))
+    theme.set_color("font_hover_color", "CheckButton", Color(1.0, 0.95, 0.81))
+    theme.set_color("font_pressed_color", "CheckButton", TITLE_GOLD)
+    theme.set_color("font_disabled_color", "CheckButton", Color(0.43, 0.47, 0.48))
+    theme.set_stylebox("normal", "CheckButton", _button_style(false))
+    theme.set_stylebox("hover", "CheckButton", _button_style(true))
+    theme.set_stylebox("pressed", "CheckButton", _button_style(true, true))
+    theme.set_stylebox("hover_pressed", "CheckButton", _button_style(true, true))
     theme.set_stylebox("focus", "CheckButton", _focus_style())
+    theme.set_stylebox("disabled", "CheckButton", _disabled_button_style())
     theme.set_stylebox("panel", "PanelContainer", _panel_style())
     theme.set_stylebox("slider", "HSlider", _slider_track(Color(0.13, 0.14, 0.14)))
     theme.set_stylebox("grabber_area", "HSlider", _slider_track(ASH_BLUE))
@@ -760,18 +816,18 @@ func apply_inscription_font(control: Control, size: int = 0) -> void:
 func _panel_style() -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
     s.bg_color = PANEL
-    s.border_color = Color(BRASS.r, BRASS.g, BRASS.b, 0.96)
+    s.border_color = Color(BRASS.r, BRASS.g, BRASS.b, 0.98)
     s.border_width_left = 1
     s.border_width_top = 1
     s.border_width_right = 1
     s.border_width_bottom = 3
     s.set_corner_radius_all(0)
-    s.content_margin_left = 22
-    s.content_margin_right = 22
-    s.content_margin_top = 18
+    s.content_margin_left = 20
+    s.content_margin_right = 20
+    s.content_margin_top = 16
     s.content_margin_bottom = 18
-    s.shadow_color = Color(0, 0, 0, 0.72)
-    s.shadow_size = 18
+    s.shadow_color = Color(0, 0, 0, 0.76)
+    s.shadow_size = 20
     return s
 
 func _fade_in(layer_control: Control) -> void:
@@ -787,23 +843,23 @@ func _fade_in(layer_control: Control) -> void:
 
 func _button_style(hover: bool, pressed: bool = false) -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
-    s.bg_color = Color(0.29, 0.16, 0.095, 0.98) if pressed else (Color(0.17, 0.15, 0.115, 0.99) if hover else Color(0.070, 0.075, 0.078, 0.98))
-    s.border_color = EMBER if pressed else (GOLD if hover else Color(BRASS, 0.88))
+    s.bg_color = Color(0.25, 0.13, 0.082, 0.99) if pressed else (Color(0.14, 0.15, 0.14, 1.0) if hover else Color(0.060, 0.071, 0.080, 0.99))
+    s.border_color = EMBER if pressed else (GOLD if hover else Color(BRASS, 0.84))
     s.border_width_left = 4 if hover or pressed else 2
-    s.border_width_top = 1 if hover or pressed else 0
-    s.border_width_right = 1 if hover or pressed else 0
+    s.border_width_top = 1 if hover or pressed else 1
+    s.border_width_right = 1 if hover or pressed else 1
     s.border_width_bottom = 2 if hover or pressed else 1
     s.set_corner_radius_all(0)
-    s.content_margin_left = 17
-    s.content_margin_right = 15
-    s.content_margin_top = 9
-    s.content_margin_bottom = 9
+    s.content_margin_left = 15
+    s.content_margin_right = 14
+    s.content_margin_top = 8
+    s.content_margin_bottom = 8
     return s
 
 func _focus_style() -> StyleBoxFlat:
     var s := _button_style(true)
-    s.bg_color = Color(0.22, 0.18, 0.12, 1.0)
-    s.border_color = Color(0.96, 0.78, 0.46, 1.0)
+    s.bg_color = Color(0.19, 0.17, 0.12, 1.0)
+    s.border_color = Color(0.98, 0.82, 0.52, 1.0)
     s.border_width_left = 5
     s.border_width_top = 2
     s.border_width_right = 2
@@ -812,8 +868,8 @@ func _focus_style() -> StyleBoxFlat:
 
 func _disabled_button_style() -> StyleBoxFlat:
     var s := _button_style(false)
-    s.bg_color = Color(0.045, 0.050, 0.052, 0.82)
-    s.border_color = Color(0.25, 0.26, 0.25, 0.62)
+    s.bg_color = Color(0.035, 0.046, 0.054, 0.78)
+    s.border_color = Color(0.24, 0.29, 0.31, 0.58)
     s.border_width_left = 1
     s.border_width_top = 1
     s.border_width_right = 1
@@ -840,17 +896,23 @@ func _slider_grabber(color: Color) -> StyleBoxFlat:
     s.content_margin_bottom = 7
     return s
 
-func _hud_frame_style(accent: Color = GOLD) -> StyleBoxFlat:
+func _hud_frame_style(accent: Color = GOLD, prominent: bool = false) -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
-    s.bg_color = Color(INK.r, INK.g, INK.b, 0.95)
+    var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+    var compact_hud := viewport_size.x < 1150.0 or viewport_size.y < 650.0
+    s.bg_color = Color(INK.r, INK.g, INK.b, 0.97 if prominent else 0.94)
     s.border_color = Color(accent.r, accent.g, accent.b, 0.92)
-    s.border_width_left = 3
+    s.border_width_left = 4 if prominent else 3
     s.border_width_top = 1
     s.border_width_right = 1
-    s.border_width_bottom = 2
+    s.border_width_bottom = 3 if prominent else 2
     s.set_corner_radius_all(0)
     s.shadow_color = Color(0.0, 0.0, 0.0, 0.54)
-    s.shadow_size = 7
+    s.shadow_size = 8 if prominent else 6
+    s.content_margin_left = 8 if compact_hud else 10
+    s.content_margin_right = 8 if compact_hud else 10
+    s.content_margin_top = 5 if compact_hud else 7
+    s.content_margin_bottom = 5 if compact_hud else 7
     return s
 
 func _apply_hud_skin() -> void:
@@ -862,18 +924,27 @@ func _apply_hud_skin() -> void:
     for child in hud.get_children():
         if child is PanelContainer:
             var plate := child as PanelContainer
-            plate.add_theme_stylebox_override("panel", _hud_frame_style())
-    var location_plate := hud.find_child("LocationPlate", true, false) as PanelContainer
-    if location_plate != null:
-        location_plate.add_theme_stylebox_override("panel", _hud_frame_style(ASH_BLUE))
-    var interaction_plate := hud.find_child("InteractionPrompt", true, false) as PanelContainer
-    if interaction_plate != null:
-        interaction_plate.add_theme_stylebox_override("panel", _hud_frame_style(GOLD))
+            var accent := GOLD
+            var prominent := false
+            match plate.name:
+                "PrimaryStatusPlate":
+                    prominent = true
+                "LocationPlate":
+                    accent = ASH_BLUE
+                "InteractionPrompt":
+                    accent = EMBER
+                "ObjectiveNavigationPlate":
+                    accent = GOLD
+                "AchievementToast":
+                    accent = BRASS
+                "InventoryPanel":
+                    continue
+            plate.add_theme_stylebox_override("panel", _hud_frame_style(accent, prominent))
     for bar_node in hud.find_children("*", "ProgressBar", true, false):
         var bar := bar_node as ProgressBar
         var background := StyleBoxFlat.new()
-        background.bg_color = Color(0.018, 0.022, 0.026, 0.98)
-        background.border_color = Color(BRASS, 0.88)
+        background.bg_color = Color(0.012, 0.016, 0.020, 1.0)
+        background.border_color = Color(0.72, 0.63, 0.46, 0.90)
         background.set_border_width_all(1)
         background.set_corner_radius_all(0)
         bar.add_theme_stylebox_override("background", background)
@@ -890,6 +961,7 @@ func _apply_hud_skin() -> void:
         bar.add_theme_color_override("font_color", PARCHMENT)
         bar.add_theme_color_override("font_outline_color", INK)
         bar.add_theme_constant_override("outline_size", 2)
+        bar.custom_minimum_size.y = maxf(bar.custom_minimum_size.y, 18.0)
     for label_node in hud.find_children("*", "Label", true, false):
         var label := label_node as Label
         label.add_theme_color_override("font_shadow_color", Color(0.008, 0.010, 0.012, 0.96))
@@ -907,10 +979,7 @@ func _build_pause_menu() -> void:
     pause_panel.name = "PauseMenu"
     pause_panel.set_anchors_preset(Control.PRESET_CENTER)
     var viewport_size: Vector2 = get_viewport().get_visible_rect().size
-    var panel_width := maxf(0.0, minf(760.0, viewport_size.x - 40.0))
-    var panel_height := maxf(0.0, minf(560.0, viewport_size.y - 32.0))
-    pause_panel.position = Vector2(-panel_width * 0.5, -panel_height * 0.5)
-    pause_panel.custom_minimum_size = Vector2(panel_width, panel_height)
+    _fit_centered_panel(pause_panel, Vector2(760, 560), Vector2(20, 16), viewport_size)
     pause_panel.add_theme_stylebox_override("panel", _panel_style())
     shade.add_child(pause_panel)
     var row := HBoxContainer.new()
@@ -932,7 +1001,7 @@ func _build_pause_menu() -> void:
     var title := Label.new()
     title.text = "THE ROAD\nHOLDS STILL"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_color_override("font_color", Color(0.91, 0.76, 0.49))
+    title.add_theme_color_override("font_color", TITLE_GOLD)
     apply_display_font(title, 25 if compact_layout else 29)
     sigil_rail.add_child(title)
     var pause_note := Label.new()
@@ -1017,10 +1086,7 @@ func _build_title_screen() -> void:
     panel.name = "TitlePanel"
     panel.set_anchors_preset(Control.PRESET_CENTER)
     var viewport_size: Vector2 = get_viewport().get_visible_rect().size
-    var panel_width := maxf(0.0, minf(940.0, viewport_size.x - 40.0))
-    var panel_height := maxf(0.0, minf(530.0, viewport_size.y - 28.0))
-    panel.position = Vector2(-panel_width * 0.5, -panel_height * 0.5)
-    panel.custom_minimum_size = Vector2(panel_width, panel_height)
+    _fit_centered_panel(panel, Vector2(940, 530), Vector2(20, 14), viewport_size)
     title_shade.add_child(panel)
     var composition := HBoxContainer.new()
     composition.add_theme_constant_override("separation", 24 if compact_layout else 34)
@@ -1042,7 +1108,7 @@ func _build_title_screen() -> void:
     var title := Label.new()
     title.text = "THE ASHEN\nCROWN"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_color_override("font_color", Color(0.91, 0.76, 0.49))
+    title.add_theme_color_override("font_color", TITLE_GOLD)
     title.add_theme_font_size_override("font_size", 32 if compact_layout else 36)
     apply_display_font(title, 32 if compact_layout else 36)
     identity.add_child(title)
@@ -1120,10 +1186,8 @@ func _build_settings_screen() -> void:
     var panel := PanelContainer.new()
     panel.set_anchors_preset(Control.PRESET_CENTER)
     var viewport_size: Vector2 = get_viewport().get_visible_rect().size
-    var panel_width := maxf(0.0, minf(920.0, viewport_size.x - 40.0))
-    var panel_height := maxf(0.0, minf(420.0 if compact_layout else 480.0, viewport_size.y - 28.0))
-    panel.position = Vector2(-panel_width * 0.5, -panel_height * 0.5)
-    panel.custom_minimum_size = Vector2(panel_width, panel_height)
+    var panel_height := 420.0 if compact_layout else 480.0
+    _fit_centered_panel(panel, Vector2(920, panel_height), Vector2(20, 14), viewport_size)
     panel.name = "SettingsPanel"
     settings_shade.add_child(panel)
     var column := VBoxContainer.new()
@@ -1147,7 +1211,7 @@ func _build_settings_screen() -> void:
     var title := Label.new()
     title.text = "CALIBRATION"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-    title.add_theme_color_override("font_color", Color(0.91, 0.76, 0.49))
+    title.add_theme_color_override("font_color", TITLE_GOLD)
     apply_display_font(title, 23 if compact_layout else 27)
     title_block.add_child(title)
     column.add_child(HSeparator.new())
@@ -1179,6 +1243,7 @@ func _build_settings_screen() -> void:
     invert.toggled.connect(_set_setting.bind("invert_y"))
     apply_inscription_font(invert, 10 if compact_layout else 11)
     camera_group.add_child(invert)
+    _build_key_binding_controls(camera_group)
     var audio_group := VBoxContainer.new()
     audio_group.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     audio_group.add_theme_constant_override("separation", 6 if compact_layout else 10)
@@ -1246,6 +1311,113 @@ func _build_settings_screen() -> void:
     column.add_child(back)
     settings_shade.visible = false
 
+func _build_key_binding_controls(parent: VBoxContainer) -> void:
+    _add_settings_group_heading(parent, "KEY BINDINGS")
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 6)
+    parent.add_child(row)
+    key_binding_selector = OptionButton.new()
+    key_binding_selector.name = "KeyBindingAction"
+    key_binding_selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    key_binding_selector.focus_mode = Control.FOCUS_ALL
+    var actions := [
+        ["Forward", "move_forward"], ["Back", "move_back"], ["Left", "move_left"], ["Right", "move_right"],
+        ["Interact", "interact"], ["Jump", "jump"], ["Run", "sprint"], ["Attack", "attack"],
+        ["Heavy attack", "heavy_attack"], ["Guard", "guard"], ["Dodge", "dodge"], ["Cast", "spell"],
+        ["Lock on", "lock_on"], ["Pause", "pause"], ["Field Journal", "inventory"], ["Regional chart", "world_map"],
+    ]
+    for action_entry in actions:
+        key_binding_selector.add_item(str(action_entry[0]))
+        key_binding_selector.set_item_metadata(key_binding_selector.item_count - 1, str(action_entry[1]))
+    key_binding_selector.item_selected.connect(_update_key_binding_readout)
+    apply_inscription_font(key_binding_selector, 10 if compact_layout else 11)
+    row.add_child(key_binding_selector)
+    var remap := _add_menu_button(row, "REMAP", _begin_selected_key_remap)
+    remap.name = "RemapSelectedKey"
+    remap.custom_minimum_size.x = 104 if compact_layout else 126
+    remap.add_theme_font_size_override("font_size", 10 if compact_layout else 11)
+    key_binding_readout = Label.new()
+    key_binding_readout.name = "KeyBindingReadout"
+    key_binding_readout.add_theme_color_override("font_color", GOLD)
+    key_binding_readout.add_theme_font_size_override("font_size", 11)
+    apply_inscription_font(key_binding_readout)
+    parent.add_child(key_binding_readout)
+    key_binding_notice = Label.new()
+    key_binding_notice.name = "KeyBindingNotice"
+    key_binding_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    key_binding_notice.add_theme_color_override("font_color", MUTED)
+    key_binding_notice.add_theme_font_size_override("font_size", 10)
+    apply_inscription_font(key_binding_notice)
+    parent.add_child(key_binding_notice)
+    _update_key_binding_readout(0)
+
+func _apply_saved_key_bindings() -> void:
+    for action in _remappable_actions():
+        var saved_key := int(settings_config.get_value("bindings", str(action), 0))
+        if saved_key > 0 and not _binding_key_conflicts(action, saved_key):
+            _replace_action_key(action, saved_key)
+
+func _remappable_actions() -> Array[StringName]:
+    return [
+        &"move_forward", &"move_back", &"move_left", &"move_right", &"interact", &"jump", &"sprint",
+        &"attack", &"heavy_attack", &"guard", &"dodge", &"spell", &"lock_on", &"pause", &"inventory", &"world_map",
+    ]
+
+func _action_keycode(action: StringName) -> int:
+    if not InputMap.has_action(action):
+        return 0
+    for event in InputMap.action_get_events(action):
+        if event is InputEventKey:
+            var key_event := event as InputEventKey
+            return int(key_event.physical_keycode if key_event.physical_keycode != KEY_NONE else key_event.keycode)
+    return 0
+
+func _replace_action_key(action: StringName, keycode: int) -> void:
+    if not InputMap.has_action(action) or keycode <= 0:
+        return
+    for event in InputMap.action_get_events(action):
+        if event is InputEventKey:
+            InputMap.action_erase_event(action, event)
+    var key_event := InputEventKey.new()
+    key_event.device = -1
+    key_event.physical_keycode = keycode
+    InputMap.action_add_event(action, key_event)
+
+func _binding_key_conflicts(action: StringName, keycode: int) -> bool:
+    for other_action in _remappable_actions():
+        if other_action != action and _action_keycode(other_action) == keycode:
+            return true
+    return false
+
+func _update_key_binding_readout(index: int) -> void:
+    if not is_instance_valid(key_binding_selector) or not is_instance_valid(key_binding_readout):
+        return
+    var action := StringName(str(key_binding_selector.get_item_metadata(index)))
+    var keycode := _action_keycode(action)
+    key_binding_readout.text = "CURRENT: %s" % (OS.get_keycode_string(keycode) if keycode > 0 else "UNBOUND")
+
+func _begin_selected_key_remap() -> void:
+    if not is_instance_valid(key_binding_selector):
+        return
+    key_remap_action = str(key_binding_selector.get_item_metadata(key_binding_selector.selected))
+    key_binding_notice.text = "PRESS A KEY TO BIND %s  ·  ESC CANCELS" % key_binding_selector.get_item_text(key_binding_selector.selected).to_upper()
+    _focus_control(key_binding_selector)
+
+func _finish_key_remap(keycode: int) -> void:
+    var action := StringName(key_remap_action)
+    key_remap_action = ""
+    if keycode == KEY_ESCAPE:
+        key_binding_notice.text = "KEY REMAPPING CANCELLED."
+        return
+    if keycode <= 0 or _binding_key_conflicts(action, keycode):
+        key_binding_notice.text = "THAT KEY IS ALREADY ASSIGNED. CHOOSE ANOTHER KEY."
+        return
+    _replace_action_key(action, keycode)
+    settings_config.set_value("bindings", str(action), keycode)
+    _persist_settings()
+    key_binding_notice.text = "%s IS NOW %s." % [str(action).replace("_", " ").to_upper(), OS.get_keycode_string(keycode).to_upper()]
+    _update_key_binding_readout(key_binding_selector.selected)
+
 func _add_settings_group_heading(parent: VBoxContainer, caption: String) -> void:
     var heading := Label.new()
     heading.text = caption
@@ -1270,10 +1442,7 @@ func _build_help_screen() -> void:
     panel.name = "HelpPanel"
     panel.set_anchors_preset(Control.PRESET_CENTER)
     var viewport_size: Vector2 = get_viewport().get_visible_rect().size
-    var panel_width := minf(960.0, viewport_size.x - 32.0)
-    var panel_height := minf(620.0, viewport_size.y - 24.0)
-    panel.position = Vector2(-panel_width * 0.5, -panel_height * 0.5)
-    panel.custom_minimum_size = Vector2(panel_width, panel_height)
+    _fit_centered_panel(panel, Vector2(960, 620), Vector2(16, 12), viewport_size)
     help_shade.add_child(panel)
     var column := VBoxContainer.new()
     column.add_theme_constant_override("separation", 5 if compact_layout else 9)
@@ -1295,7 +1464,7 @@ func _build_help_screen() -> void:
     var title := Label.new()
     title.text = "LESSONS FROM THE ROAD"
     title.add_theme_font_size_override("font_size", 23 if compact_layout else 27)
-    title.add_theme_color_override("font_color", Color(0.91, 0.76, 0.49))
+    title.add_theme_color_override("font_color", TITLE_GOLD)
     apply_display_font(title)
     title_block.add_child(title)
     column.add_child(HSeparator.new())
@@ -1375,12 +1544,14 @@ func _show_help_page(page_id: String) -> void:
 
 func _open_help_from_title() -> void:
     help_return_to_title = true
+    help_return_focus = get_viewport().gui_get_focus_owner()
     title_shade.visible = false
     _fade_in(help_shade)
     call_deferred("_focus_first_help_topic")
 
 func _open_help_from_pause() -> void:
     help_return_to_title = false
+    help_return_focus = get_viewport().gui_get_focus_owner()
     _shade().visible = false
     _fade_in(help_shade)
     call_deferred("_focus_first_help_topic")
@@ -1396,10 +1567,15 @@ func _close_help() -> void:
     help_shade.visible = false
     if help_return_to_title:
         _fade_in(title_shade)
-        call_deferred("_focus_control", title_primary)
     else:
         _fade_in(_shade())
+    if is_instance_valid(help_return_focus) and help_return_focus.focus_mode != Control.FOCUS_NONE:
+        call_deferred("_focus_control", help_return_focus)
+    elif help_return_to_title:
+        call_deferred("_focus_control", title_primary)
+    else:
         call_deferred("_focus_control", pause_primary)
+    help_return_focus = null
 
 func _add_slider(parent: VBoxContainer, caption: String, setting_id: String, minimum: float, maximum: float, step: float, default_value: float) -> void:
     var row := VBoxContainer.new()
@@ -1541,12 +1717,14 @@ func _persist_settings() -> bool:
 
 func _open_settings_from_title() -> void:
     settings_return_to_title = true
+    settings_return_focus = get_viewport().gui_get_focus_owner()
     _fade_in(settings_shade)
     title_shade.visible = false
     call_deferred("_focus_settings_first")
 
 func _open_settings_from_pause() -> void:
     settings_return_to_title = false
+    settings_return_focus = get_viewport().gui_get_focus_owner()
     _fade_in(settings_shade)
     _shade().visible = false
     call_deferred("_focus_settings_first")
@@ -1563,10 +1741,15 @@ func _close_settings() -> void:
     settings_shade.visible = false
     if settings_return_to_title:
         _fade_in(title_shade)
-        call_deferred("_focus_control", title_primary)
     else:
         _fade_in(_shade())
+    if is_instance_valid(settings_return_focus) and settings_return_focus.focus_mode != Control.FOCUS_NONE:
+        call_deferred("_focus_control", settings_return_focus)
+    elif settings_return_to_title:
+        call_deferred("_focus_control", title_primary)
+    else:
         call_deferred("_focus_control", pause_primary)
+    settings_return_focus = null
 
 func show_title_screen(has_save: bool) -> void:
     title_continue.disabled = not has_save
@@ -1633,6 +1816,17 @@ func toggle_pause() -> void:
         call_deferred("_focus_control", pause_primary)
 
 func _input(event: InputEvent) -> void:
+    if not key_remap_action.is_empty():
+        if event.is_action_pressed("ui_cancel"):
+            _finish_key_remap(KEY_ESCAPE)
+            get_viewport().set_input_as_handled()
+            return
+        if event is InputEventKey and event.pressed and not event.echo:
+            var key_event := event as InputEventKey
+            var keycode := int(key_event.physical_keycode if key_event.physical_keycode != KEY_NONE else key_event.keycode)
+            _finish_key_remap(keycode)
+            get_viewport().set_input_as_handled()
+            return
     if save_slots_shade != null and save_slots_shade.visible:
         if event.is_action_pressed("ui_cancel"):
             if save_slots_confirm != null and save_slots_confirm.get_parent().visible:

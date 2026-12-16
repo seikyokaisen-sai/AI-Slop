@@ -18,6 +18,9 @@ func _run() -> void:
 	world.save_path = world._save_slot_path(1)
 	world.quest_stage = 1
 	world.objective = "MANUAL CHRONICLE BASELINE"
+	world.loot_spawned = false
+	world.loot_position = Vector3.ZERO
+	world.loot_type = "health_potion"
 	if not world.save_game():
 		_fail("Could not write the isolated manual Chronicle.")
 		return
@@ -32,6 +35,11 @@ func _run() -> void:
 	world.quest_stage = 3
 	world.objective = "RECOVERY CHECKPOINT MUST NOT REPLACE MANUAL"
 	world.world_flags.append("qa_recovery_flag")
+	world.loot_spawned = true
+	world.loot_position = Vector3(-21.0, 0.15, 17.0)
+	world.loot_type = "mana_vial"
+	world.collected_pickups.append("Hollowborn_Loot")
+	world.world_flags.append("qa_recovery_evidence_recorded")
 	if not world.save_progress_silent():
 		_fail("Progress checkpoint did not save to its separate path.")
 		return
@@ -50,6 +58,22 @@ func _run() -> void:
 		return
 	if str(preview.get("objective", "")) != "RECOVERY CHECKPOINT MUST NOT REPLACE MANUAL":
 		_fail("Recovery preview did not report the newest objective.")
+		return
+	var recovery := ConfigFile.new()
+	if recovery.load(RECOVERY_PATH) != OK or not bool(recovery.get_value("world", "loot_spawned", false)):
+		_fail("Recovery checkpoint did not preserve the one-time reward's spawned state.")
+		return
+	if recovery.get_value("world", "loot_position", Vector3.ZERO) != Vector3(-21.0, 0.15, 17.0) or str(recovery.get_value("world", "loot_type", "")) != "mana_vial":
+		_fail("Recovery checkpoint did not preserve the existing reward instance.")
+		return
+	if not recovery.get_value("inventory", "collected_pickups", []).has("Hollowborn_Loot") or not recovery.get_value("world", "world_flags", []).has("qa_recovery_evidence_recorded"):
+		_fail("Recovery checkpoint lost the claimed-reward marker or quest evidence.")
+		return
+	if bool(before.get_value("world", "loot_spawned", true)) or before.get_value("world", "loot_position", Vector3.ONE) != Vector3.ZERO:
+		_fail("Recovery checkpoint state leaked into the manual Chronicle.")
+		return
+	if before.get_value("inventory", "collected_pickups", []).has("Hollowborn_Loot") or before.get_value("world", "world_flags", []).has("qa_recovery_evidence_recorded"):
+		_fail("Recovery reward/evidence state leaked into the manual Chronicle.")
 		return
 
 	var after := ConfigFile.new()
