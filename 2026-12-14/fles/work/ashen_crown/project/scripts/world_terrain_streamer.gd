@@ -27,6 +27,9 @@ var noise_low := FastNoiseLite.new()
 var noise_high := FastNoiseLite.new()
 var noise_ridge := FastNoiseLite.new()
 var _legacy_sector_nodes: Array[Node3D] = []
+var _legacy_collision_bodies: Array[StaticBody3D] = []
+var _legacy_visibility_initialized := false
+var _legacy_is_near := false
 
 
 func configure(target_world: Node3D, material: Material) -> void:
@@ -81,24 +84,37 @@ func _process(_delta: float) -> void:
 
 func _cache_legacy_sectors() -> void:
 	_legacy_sector_nodes.clear()
+	_legacy_collision_bodies.clear()
+	_legacy_visibility_initialized = false
 	for child in world.get_children():
 		if child is Node3D and str(child.name).begins_with("TerrainSector_"):
-			_legacy_sector_nodes.append(child as Node3D)
+			var sector := child as Node3D
+			_legacy_sector_nodes.append(sector)
+			for body in sector.find_children("TerrainCollision", "StaticBody3D", true, false):
+				_legacy_collision_bodies.append(body as StaticBody3D)
 
 
 func _update_legacy_visibility(player_position: Vector3) -> void:
 	var bounds := WorldSectorCatalog.current_terrain_bounds()
 	var closest_x := clampf(player_position.x, bounds.position.x, bounds.end.x)
 	var closest_z := clampf(player_position.z, bounds.position.y, bounds.end.y)
-	var near_legacy := Vector2(player_position.x - closest_x, player_position.z - closest_z).length() <= SECTOR_SIZE * float(STREAM_RADIUS)
+	var distance_x := player_position.x - closest_x
+	var distance_z := player_position.z - closest_z
+	var stream_distance := SECTOR_SIZE * float(STREAM_RADIUS)
+	var near_legacy := distance_x * distance_x + distance_z * distance_z <= stream_distance * stream_distance
+	if _legacy_visibility_initialized and near_legacy == _legacy_is_near:
+		return
+	_legacy_visibility_initialized = true
+	_legacy_is_near = near_legacy
 	for sector in _legacy_sector_nodes:
 		if not is_instance_valid(sector):
 			continue
 		sector.visible = near_legacy
-		for body in sector.find_children("TerrainCollision", "StaticBody3D", true, false):
-			var terrain_body := body as StaticBody3D
-			terrain_body.collision_layer = 1 if near_legacy else 0
-			terrain_body.collision_mask = 1 if near_legacy else 0
+	for terrain_body in _legacy_collision_bodies:
+		if not is_instance_valid(terrain_body):
+			continue
+		terrain_body.collision_layer = 1 if near_legacy else 0
+		terrain_body.collision_mask = 1 if near_legacy else 0
 
 
 func _refresh_pending() -> void:

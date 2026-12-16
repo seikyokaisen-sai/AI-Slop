@@ -26,7 +26,9 @@ func _run() -> void:
 	_expect(streamer.active_sectors.size() <= 9, "Initial generated sector count stays within the 3x3 radius")
 	_expect(WorldSectorCatalog.current_mainland_sector_ids().size() == 4, "Legacy authored terrain retains the original four sector IDs")
 	var legacy_nodes := _legacy_terrain_nodes(world)
+	var cached_legacy_bodies: Array = streamer.get("_legacy_collision_bodies")
 	_expect(legacy_nodes.size() == 4, "All four current terrain sector nodes remain present")
+	_expect(cached_legacy_bodies.size() == legacy_nodes.size(), "Legacy terrain collision bodies are cached once for stream visibility updates")
 	var clipped_vertices := true
 	for sector in streamer.active_sectors.values():
 		var surface := (sector as Node3D).get_node_or_null("TerrainMesh") as MeshInstance3D

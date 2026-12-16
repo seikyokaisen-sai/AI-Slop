@@ -11,6 +11,7 @@ const CONTEXTUAL_MANTLE_LANDING_OFFSET := 1.4
 const MAX_HEALTH := 100
 const MAX_MANA := 60
 const MAX_STAMINA := 100.0
+const INTERACTION_TARGET_CACHE_REFRESH_MSEC := 250
 const SETTLEMENT_CENTERS := [
     Vector2(0, 15), Vector2(-110, 10), Vector2(110, 10),
     Vector2(0, -86), Vector2(12, -270), Vector2(-285, -28),
@@ -75,6 +76,9 @@ var hostile_status_tick_clock := 0.0
 var authored_traversal_active := false
 var authored_traversal_tween: Tween
 var authored_traversal_save_position := Vector3.ZERO
+var _interaction_target_roster: Array[WeakRef] = []
+var _interaction_target_roster_refreshed_msec := 0
+var _interaction_target_roster_initialized := false
 const WEAPON_CATALOG := [
     {"id":"millwarden_blade", "name":"Millwarden Blade", "type":"sword", "class":"Vanguard", "bonus":1, "lore":"A working sword, kept sharp because the mill road never stayed quiet."},
     {"id":"veyron_heirloom", "name":"Veyron Heirloom", "type":"greatsword", "class":"Vanguard", "bonus":3, "lore":"Its edge was hidden beneath Valdris before the first purge."},
@@ -1797,7 +1801,7 @@ func get_interaction_prompt() -> String:
     if target.has_meta("interactable"):
         var label := str(target.get_meta("display_name", target.name))
         var kind := str(target.get_meta("interactable", ""))
-        var verb := "EXAMINE" if kind in ["inspect", "blank_census_clue", "warm_room_memory", "vesper_refrain", "ninth_witness_clue"] else "INTERACT"
+        var verb := "EXAMINE" if kind in ["inspect", "blank_census_clue", "warm_room_memory", "vesper_refrain", "ninth_witness_clue", "gullwatch_signal_evidence"] else "INTERACT"
         return "E  " + verb + "  ·  " + label.to_upper()
     var npc_name := str(target.get_meta("npc_name", target.name))
     return "E  TALK  ·  " + npc_name.to_upper()
@@ -1971,10 +1975,19 @@ func _interaction_target_from_view(camera: Camera3D) -> Area3D:
     var forward := -camera.global_transform.basis.z.normalized()
     var best: Area3D
     var best_score := INF
-    for candidate in get_tree().get_nodes_in_group("player_interaction_targets"):
-        if not is_instance_valid(candidate) or not (candidate is Area3D):
+    var now_msec := Time.get_ticks_msec()
+    if not _interaction_target_roster_initialized or now_msec - _interaction_target_roster_refreshed_msec >= INTERACTION_TARGET_CACHE_REFRESH_MSEC:
+        _interaction_target_roster.clear()
+        for candidate in get_tree().get_nodes_in_group("player_interaction_targets"):
+            if is_instance_valid(candidate) and candidate is Area3D:
+                _interaction_target_roster.append(weakref(candidate))
+        _interaction_target_roster_refreshed_msec = now_msec
+        _interaction_target_roster_initialized = true
+    for candidate_ref in _interaction_target_roster:
+        var candidate := candidate_ref.get_ref() as Area3D
+        if not is_instance_valid(candidate) or candidate.is_queued_for_deletion() or not candidate.is_inside_tree() or not candidate.is_in_group("player_interaction_targets"):
             continue
-        var area := candidate as Area3D
+        var area := candidate
         if not area.is_visible_in_tree():
             continue
         var is_person := area.has_meta("npc_name") and not area.has_meta("interactable") and not area.has_meta("pickup_type") and not area.has_meta("flora_id")

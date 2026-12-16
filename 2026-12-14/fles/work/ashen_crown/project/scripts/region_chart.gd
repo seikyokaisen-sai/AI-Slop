@@ -3,6 +3,13 @@ extends Control
 const LAND := Color(0.24,0.29,0.27,0.96)
 const SHORE := Color(0.62,0.52,0.36,0.92)
 const ROAD := Color(0.78,0.66,0.46,0.70)
+const LEGEND_ITEMS := [
+	{"key":"player","label":"PLAYER"},
+	{"key":"charted","label":"CHARTED"},
+	{"key":"sighted","label":"SIGHTED / RUMORED"},
+	{"key":"sealed_route","label":"SEALED ROUTE"}
+]
+const LEGEND_FONT_SIZE := 8
 
 var regions: Array[Dictionary] = []
 var routes: Array[Array] = []
@@ -69,6 +76,82 @@ func _draw() -> void:
 	for entry in regions:
 		_draw_region(entry,inner)
 	_draw_compass(inner)
+	_draw_legend()
+
+func _legend_layout() -> Dictionary:
+	var font := ThemeDB.fallback_font
+	var available_width := maxf(0.0,size.x-16.0)
+	var item_widths: Array[float] = []
+	for item in LEGEND_ITEMS:
+		item_widths.append(13.0 + 4.0 + font.get_string_size(item.label,HORIZONTAL_ALIGNMENT_LEFT,-1,LEGEND_FONT_SIZE).x)
+	var gap := 8.0
+	var one_row_width := gap * float(LEGEND_ITEMS.size()-1)
+	for item_width in item_widths:
+		one_row_width += item_width
+	var rows := 1
+	var columns := LEGEND_ITEMS.size()
+	var content_width := one_row_width
+	if one_row_width > available_width-10.0:
+		rows = 2
+		columns = 2
+		var first_column_width := maxf(item_widths[0],item_widths[2])
+		var second_column_width := maxf(item_widths[1],item_widths[3])
+		content_width = first_column_width + second_column_width + gap
+		if content_width > available_width-10.0:
+			rows = LEGEND_ITEMS.size()
+			columns = 1
+			content_width = 0.0
+			for item_width in item_widths:
+				content_width = maxf(content_width,item_width)
+	var legend_width := minf(available_width,content_width+10.0)
+	var row_height := 13.0
+	var legend_rect := Rect2(Vector2(7.0,4.0),Vector2(legend_width,float(rows)*row_height+5.0))
+	var item_layouts: Array[Dictionary] = []
+	var first_column_width := maxf(item_widths[0],item_widths[2]) if rows == 2 else 0.0
+	for index in range(LEGEND_ITEMS.size()):
+		var row := index if rows == LEGEND_ITEMS.size() else int(index / columns)
+		var column := 0 if columns == 1 else index % columns
+		var x := legend_rect.position.x+5.0
+		if rows == 1:
+			for previous in range(index):
+				x += item_widths[previous]+gap
+		elif columns == 2 and column == 1:
+			x += first_column_width+gap
+		var baseline := legend_rect.position.y+10.0+float(row)*row_height
+		item_layouts.append({
+			"key":LEGEND_ITEMS[index].key,
+			"label":LEGEND_ITEMS[index].label,
+			"symbol_center":Vector2(x+4.0,baseline-3.0),
+			"label_position":Vector2(x+13.0,baseline),
+			"row":row
+		})
+	return {"bounds":legend_rect,"items":item_layouts,"rows":rows,"font_size":LEGEND_FONT_SIZE}
+
+func _draw_legend() -> void:
+	var layout := _legend_layout()
+	var bounds: Rect2 = layout.bounds
+	draw_rect(bounds,Color(0.15,0.14,0.12,0.84),true)
+	draw_rect(bounds,Color(0.49,0.40,0.27,0.86),false,1.0)
+	for item in layout.items:
+		_draw_legend_symbol(str(item.key),item.symbol_center)
+		draw_string(ThemeDB.fallback_font,item.label_position,str(item.label),HORIZONTAL_ALIGNMENT_LEFT,-1,int(layout.font_size),Color(0.89,0.82,0.67,0.94))
+
+func _draw_legend_symbol(key: String, center: Vector2) -> void:
+	match key:
+		"player":
+			draw_circle(center,4.0,Color(0.12,0.11,0.09,0.95))
+			draw_circle(center,2.7,Color(0.86,0.32,0.23,0.97))
+			draw_circle(center,1.0,Color(0.99,0.85,0.63,1.0))
+		"charted":
+			draw_circle(center,3.8,Color(0.12,0.14,0.12,0.95))
+			draw_circle(center,2.5,Color(0.84,0.72,0.49,0.97))
+		"sighted":
+			draw_circle(center,2.7,Color(0.13,0.15,0.14,0.65))
+			draw_arc(center,4.0,0.0,TAU,20,Color(0.52,0.67,0.63,0.92),1.0,true)
+		"sealed_route":
+			for segment in range(3):
+				var start := center+Vector2(-6.0+float(segment)*5.0,0.0)
+				draw_line(start,start+Vector2(3.0,0.0),Color(0.69,0.58,0.40,0.94),1.4,true)
 
 func _geographic_paths() -> Dictionary:
 	return topography_paths.duplicate(true)

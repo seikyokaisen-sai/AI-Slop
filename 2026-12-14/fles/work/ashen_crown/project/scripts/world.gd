@@ -212,6 +212,7 @@ func _ready():
 	_build_inventory_panel()
 	_build_retro_ui()
 	_build_v40_expansion()
+	_build_gullwatch_signal_story()
 	_build_v75_living_world()
 	_build_v42_world_detail()
 	_build_weather_system()
@@ -627,6 +628,40 @@ func _build_v40_expansion() -> void:
 	expansion.set_script(expansion_script)
 	add_child(expansion)
 	expansion.call("initialize", self)
+
+func _build_gullwatch_signal_story() -> void:
+	var register := get_node_or_null("Nine-Lantern Shutter Register") as Area3D
+	if register == null:
+		push_warning("The Gullwatch signal register is unavailable; its optional story could not be installed.")
+		return
+	register.set_meta("interactable", "gullwatch_signal_register")
+	var evidence: Array[Dictionary] = [
+		{
+			"id": "drum",
+			"name": "Signal Crown Service Slate",
+			"position": Vector3(-327.0, 0.0, 72.0),
+			"description": "A grease-dark service slate preserves the keeper's hand-count: two slow pulls, a pause, then seven quick ones. The fixed lantern housings were not moved or lit individually; their shutters were worked from the counterweight drum to send a harbor code."
+		},
+		{
+			"id": "tide",
+			"name": "Western Tide Gauge",
+			"position": Vector3(-344.0, 0.0, 67.0),
+			"description": "A chalk line on the western gauge matches the night the passenger book was altered. At that tide, the low sea stairs were passable for one short interval—long enough for a small boat to land after the harbor bell."
+		},
+		{
+			"id": "stub",
+			"name": "Unfiled Ferry Dispatch",
+			"position": Vector3(-325.0, 0.0, 56.0),
+			"description": "A duplicate dispatch stub records a late crossing under the hand-count from the service slate. The passenger column is blank by choice; a note says the people aboard asked not to be entered under the Crown's roll."
+		}
+	]
+	for clue in evidence:
+		var clue_name := str(clue["name"])
+		var clue_position: Vector3 = clue["position"]
+		_make_interactable(clue_name, clue_position, "gullwatch_signal_evidence", str(clue["description"]))
+		var clue_target := get_node_or_null(NodePath(clue_name)) as Area3D
+		if clue_target != null:
+			clue_target.set_meta("signal_evidence_id", str(clue["id"]))
 
 func _build_field_flora() -> void:
 	# Three authored, region-specific gathering nodes establish a small but complete
@@ -4767,6 +4802,19 @@ func _record_uncounted_evidence(evidence_id: String, account: String) -> String:
 	var evidence_count := _uncounted_evidence_count()
 	return "Evidence entered in the Chronicle: %d/3. The marks preserve a life, not a proven name." % evidence_count
 
+func _gullwatch_signal_evidence_count() -> int:
+	return mini(3, _count_world_flags_with_prefix("gullwatch_signal_evidence_"))
+
+func _gullwatch_signal_resolved() -> bool:
+	return world_flags.has("gullwatch_signal_resolved") or world_flags.has("gullwatch_signal_public") or world_flags.has("gullwatch_signal_sheltered")
+
+func _gullwatch_signal_aftermath() -> String:
+	if world_flags.has("gullwatch_signal_public"):
+		return "The register now carries the corrected crossing in public ink. Rook read the evidence aloud in the harbor square: a keeper sent a late boat through the western stairs, and its passengers refused the Crown's roll. The empty column remains empty; the harbor can no longer claim no crossing happened."
+	if world_flags.has("gullwatch_signal_sheltered"):
+		return "The duplicate dispatch is sealed with the ferry guild, not the Crown archive. Corin keeps the signal pattern and the fact of the crossing; the passengers' blank column stays private. The false harbor tally is challenged, but no names or route are exposed."
+	return "The register's corrected crossing is preserved in the Chronicle."
+
 func interact_with(target: Area3D) -> Variant:
 	if is_instance_valid(thatchmere_corridor) and bool(thatchmere_corridor.call("handles_interaction", target)):
 		thatchmere_corridor.call("interact", target)
@@ -5178,6 +5226,43 @@ func interact_with(target: Area3D) -> Variant:
 				_update_hud()
 				return "The cut runs cleanly through the upper splice. This could only have been reached from the watch platform. Blue cloth is caught under the knot: a Crown clerk's sealing ribbon, not a sentry's uniform. Someone wanted the sentries blamed and the record to look official. The finding joins the Chronicle."
 			return "The upper splice is already recorded. The cut was made from the platform, and the blue scrap came from the Crown's records office."
+		"gullwatch_signal_register":
+			if _gullwatch_signal_resolved():
+				return _gullwatch_signal_aftermath()
+			if not world_flags.has("gullwatch_signal_started"):
+				world_flags.append("gullwatch_signal_started")
+				_record_quest_event("Gullwatch's Last Signal began: the Nine-Lantern register's warm counterweight points to an unrecorded harbor crossing.")
+				_discover_codex_entry("GULLWATCH'S LAST SIGNAL — The nine lantern housings are fixed. A keeper worked their shutters by hand from the counterweight drum; the register's warm drum and extra west-facing code point to a late crossing missing from the public passenger book.")
+				save_progress_silent()
+				_update_hud()
+				return "The register's extra west-facing code was entered on the night the passenger book changed. The lantern housings are static; a keeper worked their shutters from the drum. Compare the service slate, western tide gauge, and unfiled dispatch, then return here. The main road is unchanged."
+			var signal_evidence := _gullwatch_signal_evidence_count()
+			if signal_evidence < 3:
+				return "The register still needs three independent traces: the service slate, western tide gauge, and unfiled ferry dispatch. Recorded: %d/3." % signal_evidence
+			begin_dialogue_choice("The evidence proves a keeper sent a late ferry through the western stairs, and its passengers refused the Crown's roll. How should Gullwatch preserve the crossing?", [
+				{"id":"gullwatch_signal_public", "label":"Publish the corrected crossing and expose the altered harbor tally. Keep the passenger names blank."},
+				{"id":"gullwatch_signal_sheltered", "label":"Seal the duplicate with the ferry guild. Challenge the lie without exposing the route or passengers."}
+			])
+			set_dialogue_choice_line("Archive Keeper Linnet: The record can make the harbor answer for its lie. It can also tell the Crown exactly where to look. The blank column belongs to the people who chose it.")
+			return "Three independent traces agree. The register is ready for Gullwatch's answer."
+		"gullwatch_signal_evidence":
+			var evidence_id := str(target.get_meta("signal_evidence_id", ""))
+			var evidence_flag := "gullwatch_signal_evidence_" + evidence_id
+			var evidence_text := str(target.get_meta("description", "A trace of the late crossing."))
+			if evidence_id.is_empty():
+				return "The marks have weathered beyond reading."
+			if not world_flags.has("gullwatch_signal_started"):
+				return "This record belongs to the Nine-Lantern signal inquiry. Read the Shutter Register at the tower first."
+			if world_flags.has(evidence_flag):
+				return evidence_text + "\n\nThis evidence is already preserved in the Chronicle. Recorded: %d/3." % _gullwatch_signal_evidence_count()
+			if _gullwatch_signal_resolved():
+				return evidence_text + "\n\nThe crossing inquiry is complete; its evidence remains in the Chronicle."
+			world_flags.append(evidence_flag)
+			_discover_codex_entry("GULLWATCH'S LAST SIGNAL — " + str(target.name) + ": " + evidence_text)
+			_record_quest_event("Gullwatch's Last Signal evidence recorded: " + evidence_id + ".")
+			save_progress_silent()
+			_update_hud()
+			return evidence_text + "\n\nRecorded in the Chronicle: %d/3 traces." % _gullwatch_signal_evidence_count()
 		"inspect":
 			if str(target.name) == "Broken Cart" and side_quest_state == 1:
 				return "The mud holds two sets of prints; one trail ends where ash has drifted over it. It cannot say whether the traveler left or was taken. " + _record_uncounted_evidence("cart", "The broken cart's tracks end beneath ash. The interruption is physical evidence of a journey cut short, but proves neither a death nor a name.")
@@ -7963,6 +8048,26 @@ func _resolve_dialogue_choice(choice_id: String) -> void:
 	if choice_id.begins_with("orin_forge_"):
 		_craft_orin_forge_weapon(choice_id)
 	match choice_id:
+		"gullwatch_signal_public", "gullwatch_signal_sheltered":
+			if world_flags.has("gullwatch_signal_started") and _gullwatch_signal_evidence_count() >= 3 and not _gullwatch_signal_resolved():
+				world_flags.append("gullwatch_signal_resolved")
+				world_flags.append(choice_id)
+				if choice_id == "gullwatch_signal_public":
+					_discover_codex_entry("GULLWATCH'S LAST SIGNAL — A Crossing Restored to the Public Record: Rook read the corrected crossing in the harbor square. The passengers' names remain blank by their choice, but Gullwatch can no longer claim no late ferry landed.")
+					_record_quest_event("Gullwatch's Last Signal: the harbor chose to publish the corrected crossing without claiming the passengers' names.")
+					show_message("Rook reads the corrected crossing in the harbor square. The altered tally is exposed; the passengers' names stay blank.")
+				else:
+					_discover_codex_entry("GULLWATCH'S LAST SIGNAL — A Crossing Kept in Trust: Corin and the ferry guild keep the duplicate dispatch. Gullwatch challenges the false tally without exposing the passengers or their route.")
+					_record_quest_event("Gullwatch's Last Signal: the ferry guild sheltered the duplicate dispatch and challenged the false tally without exposing the passengers.")
+					show_message("Corin seals the duplicate with the ferry guild. The false tally is challenged, but the passengers' blank column and route stay private.")
+				if not world_flags.has("gullwatch_signal_reward_granted"):
+					world_flags.append("gullwatch_signal_reward_granted")
+					var signal_expansion := get_node_or_null("V40OpenWorldExpansion")
+					if signal_expansion != null:
+						signal_expansion.call("award_coins", 45, "Gullwatch's Last Signal")
+					if is_instance_valid(player):
+						player.call("grant_experience_once", 100, "gullwatch_signal", "Gullwatch's Last Signal")
+				_update_hud()
 		"uncounted_public_record", "uncounted_private_record":
 			if side_quest_state == 1 and not world_flags.has("uncounted_choice_made"):
 				side_quest_state = 2
@@ -8719,6 +8824,13 @@ func _inventory_page_text() -> String:
 				elif not world_flags.has("thatchmere_parish_choice=community"):
 					parish_status = "Choose the road record" if world_flags.has("thatchmere_route_signal_set") else ("Restore the return signal" if world_flags.has("thatchmere_testimony_sella") else "Compare the ledger, lintel and ferrymaster's account")
 				side_notes.append("The Parish Road — " + parish_status)
+			if world_flags.has("gullwatch_signal_started"):
+				var signal_status := "Compare three records (%d/3)" % _gullwatch_signal_evidence_count()
+				if _gullwatch_signal_resolved():
+					signal_status = "Complete — public crossing" if world_flags.has("gullwatch_signal_public") else "Complete — crossing held in trust"
+				elif _gullwatch_signal_evidence_count() >= 3:
+					signal_status = "Choose how Gullwatch preserves the crossing"
+				side_notes.append("Gullwatch's Last Signal — " + signal_status)
 			var testimony_count := 0
 			for region_id in ["greyfen_silt_cathedral", "cinderwatch_underfurnace", "blackpine_root_hollow", "highcrown_starless_vault", "westreach_gull_king_grave", "sunmere_buried_granary", "southwatch_salt_grotto"]:
 				if world_flags.has("regional_testimony_shared_" + region_id):

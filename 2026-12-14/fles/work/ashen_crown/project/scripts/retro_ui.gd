@@ -1084,6 +1084,15 @@ func _build_settings_screen() -> void:
     _add_slider(audio_group, "WORLD / WEATHER", "ambience_volume", 0.0, 1.0, 0.02, 0.72)
     _add_slider(audio_group, "EFFECTS / VOICE", "effects_volume", 0.0, 1.0, 0.02, 0.82)
     _add_slider(audio_group, "SUBTITLES", "subtitle_size", 14.0, 28.0, 1.0, 18.0)
+    var subtitle_contrast := CheckButton.new()
+    subtitle_contrast.name = "SubtitleHighContrast"
+    subtitle_contrast.text = "HIGH-CONTRAST SUBTITLES"
+    subtitle_contrast.tooltip_text = "Add a dark outline and shadow to subtitle text for clearer reading."
+    subtitle_contrast.focus_mode = Control.FOCUS_ALL
+    subtitle_contrast.button_pressed = bool(settings_config.get_value("settings", "subtitle_high_contrast", false))
+    subtitle_contrast.toggled.connect(_set_setting.bind("subtitle_high_contrast"))
+    apply_inscription_font(subtitle_contrast, 10 if compact_layout else 11)
+    audio_group.add_child(subtitle_contrast)
     var reduced_motion := CheckButton.new()
     reduced_motion.name = "ReduceMenuMotion"
     reduced_motion.text = "REDUCE MENU / LOADING FADES"
@@ -1339,6 +1348,7 @@ func _load_settings() -> void:
     var fullscreen := settings_shade.find_child("Fullscreen", true, false) as CheckButton
     var reduced_motion := settings_shade.find_child("ReduceMenuMotion", true, false) as CheckButton
     var relaxed_needs := settings_shade.find_child("RelaxedFieldNeeds", true, false) as CheckButton
+    var subtitle_contrast := settings_shade.find_child("SubtitleHighContrast", true, false) as CheckButton
     if invert != null:
         invert.button_pressed = bool(settings_config.get_value("settings", "invert_y", false))
     if fullscreen != null:
@@ -1348,6 +1358,8 @@ func _load_settings() -> void:
         reduced_motion.button_pressed = bool(settings_config.get_value("settings", "reduce_menu_motion", false))
     if relaxed_needs != null:
         relaxed_needs.button_pressed = bool(settings_config.get_value("settings", "relaxed_survival", false))
+    if subtitle_contrast != null:
+        subtitle_contrast.button_pressed = bool(settings_config.get_value("settings", "subtitle_high_contrast", false))
     _apply_settings()
     if not settings_load_notice.is_empty():
         settings_notice.text = settings_load_notice
@@ -1379,6 +1391,21 @@ func _apply_settings() -> void:
     var message := game.get("message") as Label
     if message != null:
         message.add_theme_font_size_override("font_size", subtitle_size)
+        _apply_subtitle_contrast(message, bool(settings_config.get_value("settings", "subtitle_high_contrast", false)))
+
+func _apply_subtitle_contrast(message: Label, enabled: bool) -> void:
+    if enabled:
+        message.add_theme_color_override("font_outline_color", Color(0.005, 0.008, 0.012, 1.0))
+        message.add_theme_constant_override("outline_size", 3)
+        message.add_theme_color_override("font_shadow_color", Color(0.005, 0.008, 0.012, 0.95))
+        message.add_theme_constant_override("shadow_offset_x", 2)
+        message.add_theme_constant_override("shadow_offset_y", 2)
+        return
+    message.remove_theme_color_override("font_outline_color")
+    message.remove_theme_constant_override("outline_size")
+    message.remove_theme_color_override("font_shadow_color")
+    message.remove_theme_constant_override("shadow_offset_x")
+    message.remove_theme_constant_override("shadow_offset_y")
 
 func _set_setting(value: Variant, setting_id: String) -> void:
     settings_config.set_value("settings", setting_id, value)
