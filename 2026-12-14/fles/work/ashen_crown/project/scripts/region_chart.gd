@@ -12,6 +12,22 @@ var rumored: Array[String] = []
 var selected_id := "valdris"
 var player_position := Vector2(-1,-1)
 var chart_padding := Vector2(24,20)
+var topography_paths: Dictionary = {
+	"northern_spine": [
+		Vector2(0.41,0.36),Vector2(0.44,0.30),Vector2(0.49,0.26),
+		Vector2(0.55,0.25),Vector2(0.61,0.28),Vector2(0.67,0.32),Vector2(0.72,0.36)
+	],
+	"western_river": [
+		Vector2(0.69,0.34),Vector2(0.64,0.38),Vector2(0.59,0.42),
+		Vector2(0.54,0.47),Vector2(0.49,0.51),Vector2(0.44,0.56),
+		Vector2(0.40,0.62),Vector2(0.36,0.67),Vector2(0.33,0.70)
+	],
+	"eastern_river": [
+		Vector2(0.70,0.35),Vector2(0.75,0.39),Vector2(0.79,0.44),
+		Vector2(0.80,0.49),Vector2(0.78,0.54),Vector2(0.75,0.59),
+		Vector2(0.72,0.64),Vector2(0.69,0.68),Vector2(0.67,0.72)
+	]
+}
 
 func set_regions(new_regions: Array, discovered_ids: Array, selected: String, new_routes: Array = [], rumored_ids: Array = [], scouted_ids: Array = []) -> void:
 	regions.clear()
@@ -48,10 +64,31 @@ func _draw() -> void:
 		var y := inner.position.y + inner.size.y * float(line) / 5.0
 		draw_line(Vector2(inner.position.x,y),Vector2(inner.end.x,y),Color(0.32,0.34,0.30,0.11),1.0)
 	_draw_landmasses(inner)
+	_draw_topography(inner)
 	_draw_routes(inner)
 	for entry in regions:
 		_draw_region(entry,inner)
 	_draw_compass(inner)
+
+func _geographic_paths() -> Dictionary:
+	return topography_paths.duplicate(true)
+
+func _draw_topography(area: Rect2) -> void:
+	var paths := topography_paths
+	var spine := _map_path(paths["northern_spine"],area)
+	draw_polyline(spine,Color(0.28,0.21,0.13,0.24),4.0,true)
+	draw_polyline(spine,Color(0.83,0.68,0.42,0.70),1.15,true)
+	for path_name in ["western_river","eastern_river"]:
+		var river := _map_path(paths[path_name],area)
+		draw_polyline(river,Color(0.83,0.86,0.79,0.48),3.0,true)
+		draw_polyline(river,Color(0.19,0.42,0.47,0.78),1.25,true)
+
+func _map_path(normalized_path: Array, area: Rect2) -> PackedVector2Array:
+	var mapped := PackedVector2Array()
+	for normalized_point in normalized_path:
+		var point: Vector2 = normalized_point
+		mapped.append(_map_point(point,area))
+	return mapped
 
 func _draw_landmasses(area: Rect2) -> void:
 	var main_coast := PackedVector2Array([

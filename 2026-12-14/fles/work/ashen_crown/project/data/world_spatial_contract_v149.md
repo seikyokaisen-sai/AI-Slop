@@ -25,6 +25,16 @@ Regions are political and cultural identities; biomes are ecological transitions
 
 Use natural choke points sparingly. Roads should follow traversable grades and lead toward useful crossings, shelter, work, or settlements. Avoid uniformly spaced hubs, repeated switchbacks, long featureless buffers, and dead-end space whose only purpose is to inflate area. Quiet stretches are deliberate pacing, not missing content.
 
+## v149 terrain foundation
+
+The generated mainland terrain now consumes the authored macro-relief paths in `scripts/world_spatial_contract.gd`:
+
+- The northern spine bends from the north-western upland through the high north-east before turning inland.
+- The western drainage leaves the watershed and descends through a broad western valley toward the marsh country.
+- The eastern drainage descends around the escarpment toward the southern terraces and coast.
+
+These are elevation guides: each drainage creates a shallow channel and a broader lower floodplain, while the spine lifts nearby terrain. Their influence fades around the existing authored island and Thatchmere corridor, so current hub and save coordinates remain stable. The generated mainland now uses an authored irregular coastline inside the planning grid: terrain and static collision are clipped to the land side, a gradual shore ramp meets sea level, and all-sea sectors create no terrain body. Sea samples have no walkable floor. The 9×9 grid remains a streaming envelope, not a square landmass or an acreage claim. Rendered rivers, detailed passes, settlement routes, and unique playable-land measurement remain open.
+
 ## Content fit and production use
 
 - Each major settlement must have a reason to occupy its site: water, defensible ground, a crossing, mineral work, a harbor, a pass, or cultivated land. Its roads, architecture, trade, and local conflicts should reflect that reason.

@@ -1839,7 +1839,8 @@ func _process(delta: float) -> void:
 			var flee: Vector3 = (animal.global_position - world.player.global_position).normalized()
 			target = animal.global_position + Vector3(flee.x,0,flee.z) * 9.0
 		animal.position = animal.position.lerp(Vector3(target.x, _regional_ground_height(target.x,target.z), target.z), minf(1.0,delta*0.7))
-		animal.look_at(Vector3(target.x,animal.position.y,target.z) + Vector3(0,0,0.1))
+		var target_local := Vector3(target.x, animal.position.y, target.z)
+		_face_actor_toward_target(animal, animal.get_parent_node_3d().to_global(target_local))
 	if is_instance_valid(world.player):
 		var region := _current_region()
 		if not visited_regions.has(region):
@@ -1847,6 +1848,11 @@ func _process(delta: float) -> void:
 			world.call("show_message", "Discovered: " + region)
 			if visited_regions.size() >= 10:
 				world.call("unlock_achievement", "all_regions")
+
+func _face_actor_toward_target(actor: Node3D, target_global: Vector3) -> void:
+	if actor.global_position.distance_squared_to(target_global) <= 0.0001:
+		return
+	actor.look_at(target_global)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and current_interior != "" and interior_exit_nearby:

@@ -1,0 +1,9 @@
+# Godot regenerates editor and import data from project sources.
+**/.godot/
+
+# Python bytecode caches.
+**/__pycache__/
+*.py[cod]
+
+# Local Godot validation output.
+**/validation_logs/

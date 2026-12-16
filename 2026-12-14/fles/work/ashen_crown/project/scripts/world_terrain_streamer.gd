@@ -6,12 +6,14 @@ class_name WorldTerrainStreamer
 ## to the exterior of its legacy sampling envelope and never replace that data.
 
 const SECTOR_SIZE := WorldSectorCatalog.SECTOR_SIZE_METERS
+const SPATIAL_CONTRACT := preload("res://scripts/world_spatial_contract.gd")
 const GRID_STEP := 4.0
 const STREAM_RADIUS := 1
 const MAX_SECTOR_BUILDS_PER_FRAME := 1
 const LEGACY_BOUNDS := WorldSectorCatalog.CURRENT_TERRAIN_ENVELOPE
 const EDGE_BLEND_METERS := 180.0
 const LEGACY_CLIP_GUARD_METERS := 6.0
+const COASTLINE := preload("res://scripts/world_spatial_contract.gd")
 
 var world: Node3D
 var active_sectors: Dictionary = {}
@@ -145,8 +147,12 @@ func _build_sector(coords: Vector2i) -> Node3D:
 	sector.set_meta("sector_coords", coords)
 	sector.set_meta("region_id", WorldSectorCatalog.region_for_world_position(Vector3(sector_bounds.get_center().x, 0.0, sector_bounds.get_center().y)))
 	add_child(sector)
+	var has_land := false
 	for piece in pieces:
-		_add_patch(sector, piece)
+		has_land = _add_patch(sector, piece) or has_land
+	if not has_land:
+		sector.queue_free()
+		return null
 	return sector
 
 
@@ -168,7 +174,7 @@ func _add_rect_if_valid(target: Array[Rect2], rect: Rect2) -> void:
 		target.append(rect)
 
 
-func _add_patch(parent: Node3D, rect: Rect2) -> void:
+func _add_patch(parent: Node3D, rect: Rect2) -> bool:
 	var cells_x := maxi(1, ceili(rect.size.x / GRID_STEP))
 	var cells_z := maxi(1, ceili(rect.size.y / GRID_STEP))
 	var dx := rect.size.x / float(cells_x)
@@ -181,6 +187,8 @@ func _add_patch(parent: Node3D, rect: Rect2) -> void:
 	normals.resize(vertices.size())
 	colors.resize(vertices.size())
 	uvs.resize(vertices.size())
+	var land_distances := PackedFloat32Array()
+	land_distances.resize(vertices.size())
 	for z in range(cells_z + 1):
 		var wz := rect.position.y + float(z) * dz
 		for x in range(cells_x + 1):
@@ -189,25 +197,23 @@ func _add_patch(parent: Node3D, rect: Rect2) -> void:
 			var h := height_at(wx, wz)
 			vertices[i] = Vector3(wx, h, wz)
 			normals[i] = normal_at(wx, wz)
-			colors[i] = world.call("_terrain_surface_tint", wx, wz, h)
+			var coast_distance := COASTLINE.mainland_land_distance(Vector2(wx, wz))
+			land_distances[i] = coast_distance
+			colors[i] = _surface_tint(wx, wz, h, coast_distance)
 			uvs[i] = Vector2(wx / 18.0, wz / 18.0)
 	var indices := PackedInt32Array()
-	indices.resize(cells_x * cells_z * 6)
-	var cursor := 0
+	var faces := PackedVector3Array()
 	for z in range(cells_z):
 		for x in range(cells_x):
 			var a := z * (cells_x + 1) + x
 			var b := a + 1
 			var d := a + cells_x + 1
 			var c := d + 1
-			# Match the authored world's a,d,b / b,d,c winding.
-			indices[cursor] = a
-			indices[cursor + 1] = d
-			indices[cursor + 2] = b
-			indices[cursor + 3] = b
-			indices[cursor + 4] = d
-			indices[cursor + 5] = c
-			cursor += 6
+			# Match the authored world's upward-facing a,d,b / b,d,c winding.
+			_append_land_triangle(a, d, b, vertices, normals, colors, uvs, land_distances, indices, faces)
+			_append_land_triangle(b, d, c, vertices, normals, colors, uvs, land_distances, indices, faces)
+	if indices.is_empty():
+		return false
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
@@ -227,20 +233,110 @@ func _add_patch(parent: Node3D, rect: Rect2) -> void:
 	body.collision_layer = 1
 	body.collision_mask = 1
 	var collision := CollisionShape3D.new()
-	collision.name = "TerrainHeightfieldShape"
-	var heightfield := HeightMapShape3D.new()
-	heightfield.map_width = cells_x + 1
-	heightfield.map_depth = cells_z + 1
-	var heights := PackedFloat32Array()
-	heights.resize(vertices.size())
-	for index in range(vertices.size()):
-		heights[index] = vertices[index].y
-	heightfield.map_data = heights
-	collision.shape = heightfield
-	collision.scale = Vector3(dx, 1.0, dz)
-	collision.position = Vector3(rect.get_center().x, 0.0, rect.get_center().y)
+	collision.name = "TerrainCoastShape"
+	var terrain_shape := ConcavePolygonShape3D.new()
+	terrain_shape.set_faces(faces)
+	collision.shape = terrain_shape
 	body.add_child(collision)
 	parent.add_child(body)
+	return true
+
+
+func _append_land_triangle(
+	first_index: int,
+	second_index: int,
+	third_index: int,
+	vertices: PackedVector3Array,
+	normals: PackedVector3Array,
+	colors: PackedColorArray,
+	uvs: PackedVector2Array,
+	land_distances: PackedFloat32Array,
+	indices: PackedInt32Array,
+	faces: PackedVector3Array
+) -> void:
+	var all_land := land_distances[first_index] >= 0.0 \
+		and land_distances[second_index] >= 0.0 \
+		and land_distances[third_index] >= 0.0
+	if all_land:
+		indices.append(first_index)
+		indices.append(second_index)
+		indices.append(third_index)
+		faces.append(vertices[first_index])
+		faces.append(vertices[second_index])
+		faces.append(vertices[third_index])
+		return
+	var points: Array[Vector3] = []
+	var distances: Array[float] = []
+	points.append(vertices[first_index])
+	points.append(vertices[second_index])
+	points.append(vertices[third_index])
+	distances.append(land_distances[first_index])
+	distances.append(land_distances[second_index])
+	distances.append(land_distances[third_index])
+	var clipped := _clip_triangle_to_land(points, distances)
+	if clipped.size() < 3:
+		return
+	var base := vertices.size()
+	for point in clipped:
+		var height := height_at(point.x, point.z)
+		var coast_distance := COASTLINE.mainland_land_distance(Vector2(point.x, point.z))
+		var grounded_point := Vector3(point.x, height, point.z)
+		vertices.append(grounded_point)
+		normals.append(normal_at(point.x, point.z))
+		colors.append(_surface_tint(point.x, point.z, height, coast_distance))
+		uvs.append(Vector2(point.x / 18.0, point.z / 18.0))
+	for index in range(1, clipped.size() - 1):
+		var first := base
+		var second := base + index
+		var third := base + index + 1
+		indices.append_array(PackedInt32Array([first, second, third]))
+		faces.append(vertices[first])
+		faces.append(vertices[second])
+		faces.append(vertices[third])
+
+
+func _clip_triangle_to_land(points: Array[Vector3], distances: Array[float]) -> Array[Vector3]:
+	var result: Array[Vector3] = []
+	var previous_index := points.size() - 1
+	var previous_point: Vector3 = points[previous_index]
+	var previous_distance: float = distances[previous_index]
+	for index in range(points.size()):
+		var current_point: Vector3 = points[index]
+		var current_distance: float = distances[index]
+		var previous_inside := previous_distance >= 0.0
+		var current_inside := current_distance >= 0.0
+		if previous_inside != current_inside:
+			result.append(_coast_intersection(previous_point, current_point, previous_distance))
+		if current_inside:
+			result.append(current_point)
+		previous_point = current_point
+		previous_distance = current_distance
+	return result
+
+
+func _coast_intersection(start: Vector3, end: Vector3, start_distance: float) -> Vector3:
+	var low := 0.0
+	var high := 1.0
+	var start_is_land := start_distance >= 0.0
+	for _iteration in range(10):
+		var middle := (low + high) * 0.5
+		var point := start.lerp(end, middle)
+		var distance := COASTLINE.mainland_land_distance(Vector2(point.x, point.z))
+		if (distance >= 0.0) == start_is_land:
+			low = middle
+		else:
+			high = middle
+	var point := start.lerp(end, (low + high) * 0.5)
+	point.y = height_at(point.x, point.z)
+	return point
+
+
+func _surface_tint(x: float, z: float, height: float, coast_distance: float) -> Color:
+	var tint: Color = world.call("_terrain_surface_tint", x, z, height)
+	if coast_distance >= 0.0 and coast_distance < COASTLINE.SHORE_TINT_METERS:
+		var shore_t := 1.0 - coast_distance / COASTLINE.SHORE_TINT_METERS
+		tint = tint.lerp(Color(0.82, 0.78, 0.62), shore_t * 0.8)
+	return tint
 
 
 func height_at(x: float, z: float) -> float:
@@ -253,6 +349,7 @@ func height_at(x: float, z: float) -> float:
 	raw += noise_ridge.get_noise_2d(x + 2380.0, z - 611.0) * 13.0
 	var ridge_line := 1.0 - absf(noise_low.get_noise_2d(x - 420.0, z + 830.0))
 	raw += ridge_line * ridge_line * 9.0
+	raw += SPATIAL_CONTRACT.landform_height_delta(Vector2(x, z))
 	# Thatchmere sits on a broad, walkable upland saddle; its floor props and
 	# authored causeway can use the same sampler at (-1100,-300) and (-980,-300).
 	var thaw_bowl := exp(-pow((x + 1100.0) / 205.0, 2.0) - pow((z + 300.0) / 175.0, 2.0))
@@ -261,7 +358,16 @@ func height_at(x: float, z: float) -> float:
 	var outside_distance := _distance_to_legacy_envelope(x, z)
 	var blend_t := clampf(outside_distance / EDGE_BLEND_METERS, 0.0, 1.0)
 	var blend := blend_t * blend_t * (3.0 - 2.0 * blend_t)
-	return lerpf(float(world.call("_terrain_height", x, z)), raw, blend)
+	var terrain_height := lerpf(float(world.call("_terrain_height", x, z)), raw, blend)
+	var point := Vector2(x, z)
+	if bounds.has_point(point):
+		return terrain_height
+	var coast_distance := COASTLINE.mainland_land_distance(point)
+	if coast_distance < 0.0:
+		return 0.0
+	var coast_t := clampf(coast_distance / COASTLINE.COAST_RAMP_METERS, 0.0, 1.0)
+	coast_t = coast_t * coast_t * (3.0 - 2.0 * coast_t)
+	return lerpf(0.0, terrain_height, coast_t)
 
 
 func normal_at(x: float, z: float) -> Vector3:

@@ -32,7 +32,13 @@ This is the story's first ensemble scene, not an answer scene. Keep Nessa's folk
 4. Kael returns to Mira; she confirms that the Crown fed the Heartfire with stolen lives and memories.
 
 ### Side story: The Uncounted
-A noticeboard asks for three memory fragments scattered near the well, eastern road, and mill. Sister Elowen receives them and restores their context. Her reward is **Elowen's Ward**, a protective blessing. The fragments are not treasure: they are remnants of ordinary lives, including a child's laughter.
+A noticeboard points Kael toward three distinct accounts already present in Valdris: cut marks interrupting the memorial's copied roll, a child's wooden horse left at a nameless grave, and tracks beside a broken cart that end beneath ash. These are not fetchable fragments and none identifies the people omitted from the roll. Together they show the scale of the erasure, the care ordinary people carried for one another, and a journey interrupted without proving its ending.
+
+Sister Elowen asks Kael to choose how Valdris keeps what is known:
+- **Public correction:** write “THEY WERE PEOPLE” on the memorial and leave uncertain names open to correction. The village can challenge the Crown's record openly, without claiming a name the evidence cannot establish.
+- **Private account:** keep witness accounts in Elowen's care and publish only that lives were omitted. The public memorial names the erasure, while private testimony stays with those who choose to share it.
+
+Either choice completes the account and grants **Elowen's Ward**, a protective blessing. The Chronicle records the chosen custody of the evidence. The side story never restores a guessed name as fact; the child's wooden horse remains a sign of ordinary affection, not proof of identity. Existing saves retain `side_quest_state` and `memory_fragments`: partial old progress counts toward the three evidence steps, and a save already marked complete stays complete without replaying or paying the reward again.
 
 ### Hidden chain: The Buried Chime
 The old bell can be rung during the dusk phase. At the right time, a second tone answers from underground. The sealed cellar hatch then opens into a Veyron household chamber beneath Valdris. Its inscription orders three keepsakes—what the family built, what the village heard, and what the household refused. Restoring that witness rite reveals the heirloom blade. The room's account ties the Veyron refusal to the first Crown census; it does not make Kael's ancestry a right to command the Heartfire. Nessa's folklore and Bram's observations foreshadow the discovery.
@@ -86,7 +92,7 @@ This legacy outline's five chapter headings are retained below only as an early 
 ### Chapter I — Names in the Ash (Valdris)
 1. **The Things We Leave Behind** — Kael follows Mira to the old mill and discovers the memory seal.
 2. **A Bell Without a Hand** — Nessa's story leads to the buried chime and the Veyron reliquary.
-3. **The Uncounted** — Elowen restores three fragments and reveals that the Heartfire consumes relationships, not just recollections.
+3. **The Uncounted** — Kael compares three local traces of lives omitted from the roll and chooses whether Valdris keeps witness accounts publicly or in Elowen's care. Neither outcome makes an uncertain name certain; Elowen explains that the Heartfire consumes relationships, not just recollections.
 4. **A Knight's Quiet** — Aldric admits he helped seal the first breach and gives Kael the route to Greyfen.
 5. **The Road That Remembers** — a Hollowborn procession repeats a royal courier route; Kael finds his family's name in a burned dispatch.
 

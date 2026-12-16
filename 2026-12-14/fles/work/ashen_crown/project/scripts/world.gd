@@ -63,7 +63,7 @@ var loot_position := Vector3.ZERO
 var loot_type := "health_potion"
 # Persistent world-state systems introduced in v19.
 var side_quest_state := 0 # 0 unknown, 1 active, 2 complete
-var memory_fragments := 0
+var memory_fragments := 0 # Legacy save key; now tracks distinct Uncounted evidence.
 var world_flags: Array = []
 var npc_home_positions := {}
 var npc_wander_targets := {}
@@ -4741,6 +4741,23 @@ func _use_nessa_hearth() -> String:
 		return "Nessa steeps the winter mint in clean spring water. A Wintermint Tonic is poured into your potion pouch; nothing was equipped."
 	return "The hearth holds two recipes. Gather Ash-thyme and Fen Saffron for broth, or Blackpine Winter Mint with a Sealed Spring Flask for a restorative tonic. No recipe is needed for the main story."
 
+func _uncounted_evidence_count() -> int:
+	return mini(3, maxi(memory_fragments, _count_world_flags_with_prefix("uncounted_evidence_")))
+
+func _record_uncounted_evidence(evidence_id: String, account: String) -> String:
+	var evidence_flag := "uncounted_evidence_" + evidence_id
+	if side_quest_state != 1:
+		return ""
+	if not world_flags.has(evidence_flag):
+		world_flags.append(evidence_flag)
+		memory_fragments = _uncounted_evidence_count()
+		_discover_codex_entry("THE UNCOUNTED — " + account)
+		_record_quest_event("The Uncounted: recorded a distinct local account (" + evidence_id + ").")
+		save_progress_silent()
+		_update_hud()
+	var evidence_count := _uncounted_evidence_count()
+	return "Evidence entered in the Chronicle: %d/3. The marks preserve a life, not a proven name." % evidence_count
+
 func interact_with(target: Area3D) -> Variant:
 	if is_instance_valid(thatchmere_corridor) and bool(thatchmere_corridor.call("handles_interaction", target)):
 		thatchmere_corridor.call("interact", target)
@@ -5024,19 +5041,30 @@ func interact_with(target: Area3D) -> Variant:
 				side_quest_state = 1
 				save_progress_silent()
 				_update_hud()
-				return "NOTICE — THE UNCOUNTED: Three memory fragments were seen near the well, along the eastern road, and at the old mill. Bring them to Sister Elowen. Reward: a blessing for the road."
+				return "NOTICE — THE UNCOUNTED: The old roll leaves lives out. Compare the memorial's cut marks, the child's nameless grave, and the broken cart's tracks. Sister Elowen will help decide how the account should be kept. Reward: a blessing for the road."
 			if side_quest_state == 1:
-				return "The notice asks for three fragments. Recovered: %d / 3. Sister Elowen can help you understand them." % memory_fragments
+				return "The notice asks for three distinct accounts. Evidence entered: %d/3. Compare the memorial, child's grave, and broken cart, then speak with Sister Elowen." % _uncounted_evidence_count()
+			if world_flags.has("uncounted_public_record"):
+				return "The notice now reads THEY WERE PEOPLE. No name is claimed; the village has left room for someone to correct the record."
+			if world_flags.has("uncounted_private_record"):
+				return "The notice is folded into Elowen's care. The public board says only that the missing lives were people; no private account is displayed."
 			return "The old notice is crossed out. Beneath it, someone has written: THEY WERE PEOPLE."
 		"memorial":
+			var evidence_note := ""
+			if side_quest_state == 1:
+				evidence_note = _record_uncounted_evidence("memorial", "The memorial's cut marks interrupt a copied roll. The empty rows match the names scraped away, but the stone cannot identify who was omitted.")
+			elif world_flags.has("uncounted_public_record"):
+				evidence_note = "The new line reads THEY WERE PEOPLE. No uncertain name has been carved."
+			elif world_flags.has("uncounted_private_record"):
+				evidence_note = "A small line records that the missing lives were people; their private accounts remain with those who choose to keep them."
 			if not world_flags.has("memorial_prayer"):
 				world_flags.append("memorial_prayer")
 				if is_instance_valid(player):
 					player.set("mana", mini(60, int(player.get("mana")) + 10))
 				save_progress_silent()
 				_update_hud()
-				return "You speak the names you know. A quiet warmth settles in your chest. Aether restored."
-			return "The memorial is quiet. For a moment, the wind sounds like distant voices."
+				return "You speak the names you know. A quiet warmth settles in your chest. Aether restored." + ("\n\n" + evidence_note if not evidence_note.is_empty() else "")
+			return evidence_note if not evidence_note.is_empty() else "The memorial is quiet. For a moment, the wind sounds like distant voices."
 		"shrine":
 			if not world_flags.has("shrine_blessing"):
 				world_flags.append("shrine_blessing")
@@ -5144,6 +5172,8 @@ func interact_with(target: Area3D) -> Variant:
 				return "The cut runs cleanly through the upper splice. This could only have been reached from the watch platform. Blue cloth is caught under the knot: a Crown clerk's sealing ribbon, not a sentry's uniform. Someone wanted the sentries blamed and the record to look official. The finding joins the Chronicle."
 			return "The upper splice is already recorded. The cut was made from the platform, and the blue scrap came from the Crown's records office."
 		"inspect":
+			if str(target.name) == "Broken Cart" and side_quest_state == 1:
+				return "The mud holds two sets of prints; one trail ends where ash has drifted over it. It cannot say whether the traveler left or was taken. " + _record_uncounted_evidence("cart", "The broken cart's tracks end beneath ash. The interruption is physical evidence of a journey cut short, but proves neither a death nor a name.")
 			if str(target.name) == "Watchpost Signal Rope":
 				return "The rope disappears above the timber frame. A narrow ladder climbs to the upper splice; the break cannot be read safely from the ground."
 				if world_flags.has("blackpine_watch_rung"):
@@ -5190,17 +5220,20 @@ func interact_with(target: Area3D) -> Variant:
 			save_progress_silent()
 			return "A voice surfaces beneath the wind, then slips away. Blackpine echoes found: %d/3." % echo_count
 		"grave":
+			var grave_evidence := ""
+			if str(target.name) == "Mourner's Grave" and side_quest_state == 1:
+				grave_evidence = _record_uncounted_evidence("grave", "A child's wooden horse has been left at the nameless grave. Its worn handle shows care over time, but gives no name to the child.")
 			if not world_flags.has("grave_token"):
 				world_flags.append("grave_token")
 				save_progress_silent()
-				return "You kneel beside the nameless stone and clear the weeds from its base. Somewhere nearby, a child laughs once. (Keepsake remembered)"
+				return "You kneel beside the nameless stone and clear the weeds from its base. Somewhere nearby, a child laughs once. (Keepsake remembered)" + ("\n\n" + grave_evidence if not grave_evidence.is_empty() else "")
 			if world_flags.has("lanterns_restored") and not world_flags.has("child_memory"):
 				world_flags.append("child_memory")
 				if is_instance_valid(player):
 					player.set("mana", mini(60, int(player.get("mana")) + 10))
 				save_progress_silent()
-				return "The three lanterns cast a path of warm light across the grave. A child's voice whispers: 'Papa found the way home.' You remember a name that was almost lost."
-			return "The little horse rests beside the nameless grave. In the lantern light, its carved wheels shine."
+				return "The three lanterns cast a path of warm light across the grave. A child's voice whispers: 'Papa found the way home.' You remember a name that was almost lost." + ("\n\n" + grave_evidence if not grave_evidence.is_empty() else "")
+			return grave_evidence if not grave_evidence.is_empty() else "The little horse rests beside the nameless grave. In the lantern light, its carved wheels shine."
 		"bell":
 			if is_instance_valid(bell_player) and bell_player.stream != null:
 				bell_player.play()
@@ -7901,6 +7934,30 @@ func _resolve_dialogue_choice(choice_id: String) -> void:
 	if choice_id.begins_with("orin_forge_"):
 		_craft_orin_forge_weapon(choice_id)
 	match choice_id:
+		"uncounted_public_record", "uncounted_private_record":
+			if side_quest_state == 1 and not world_flags.has("uncounted_choice_made"):
+				side_quest_state = 2
+				world_flags.append("uncounted_choice_made")
+				world_flags.append(choice_id)
+				if choice_id == "uncounted_public_record":
+					_discover_codex_entry("THE UNCOUNTED — A Public Correction: The memorial now says THEY WERE PEOPLE. No name is claimed; the village leaves room for correction by anyone who remembers.")
+					_record_quest_event("The Uncounted: Kael chose a public correction that names the erasure without guessing who was erased.")
+					show_message("The memorial carries a public correction: THEY WERE PEOPLE. No uncertain name is carved.")
+				else:
+					_discover_codex_entry("THE UNCOUNTED — An Account Kept in Trust: Elowen keeps the witness accounts privately. The public memorial records that people were omitted, but does not expose private testimony.")
+					_record_quest_event("The Uncounted: Kael entrusted the private accounts to Elowen; the public memorial records the omission without exposing its witnesses.")
+					show_message("Elowen seals the witness accounts in her care. The public memorial names the omission, not the people.")
+				if not world_flags.has("uncounted_reward_granted"):
+					world_flags.append("uncounted_reward_granted")
+					world_flags.append("elowen_blessing")
+					var uncounted_expansion := get_node_or_null("V40OpenWorldExpansion")
+					if uncounted_expansion != null:
+						uncounted_expansion.call("award_coins", 25, "Memory-keeper's reward")
+					if is_instance_valid(player):
+						player.set("armor_defense", mini(4, int(player.get("armor_defense")) + 1))
+						player.set("equipped_armor", "Elowen's Ward")
+						player.set("health", mini(100, int(player.get("health")) + 25))
+				_update_hud()
 		"vaelor_frostspine_accountability":
 			if not world_flags.has("vaelor_frostspine_choice_made"):
 				world_flags.append("vaelor_frostspine_choice_made")
@@ -8580,7 +8637,7 @@ func _inventory_page_text() -> String:
 			if quest_stage >= 1 or world_flags.has("mira_spoken"):
 				entries.append("MIRA — Keeper of the village well. She remembers the names the ash tried to erase.")
 			if memory_fragments > 0:
-				entries.append("MEMORY SEALS — Fragments of a history deliberately broken apart. %d recovered." % memory_fragments)
+				entries.append("THE UNCOUNTED — %d distinct local account(s) recorded. The evidence does not establish a missing person's name." % _uncounted_evidence_count())
 			if side_quest_state > 0:
 				entries.append("THE UNCOUNTED — A local account of lives omitted from the kingdom's official rolls.")
 			if lantern_quest_state > 0:
@@ -8617,7 +8674,13 @@ func _inventory_page_text() -> String:
 			var main_state := "Not yet begun" if quest_stage == 0 else ("Chapter I complete" if quest_stage >= 4 else "In progress")
 			var main_lines := "CHAPTER I — NAMES IN THE ASH\n%s\n\nCURRENT OBJECTIVE\n%s" % [main_state, objective]
 			var chapter_archive := "\n\nRECORDED EVENTS\n%s" % ("\n".join(quest_history) if not quest_history.is_empty() else "No major events recorded yet.")
-			if side_quest_state > 0: side_notes.append("The Uncounted — %s (%d/3 fragments)" % ["In progress" if side_quest_state == 1 else "Complete", memory_fragments])
+			if side_quest_state > 0:
+				var uncounted_status := "Investigate the three accounts"
+				if side_quest_state == 2:
+					uncounted_status = "Complete — public record" if world_flags.has("uncounted_public_record") else ("Complete — private account" if world_flags.has("uncounted_private_record") else "Complete — legacy Chronicle")
+				elif _uncounted_evidence_count() >= 3:
+					uncounted_status = "Choose how the account should be kept"
+				side_notes.append("The Uncounted — %s (%d/3 accounts)" % [uncounted_status, _uncounted_evidence_count()])
 			if lantern_quest_state > 0: side_notes.append("Lanterns for the Lost — %s" % ("In progress" if lantern_quest_state == 1 else "Complete"))
 			if drowned_ledger_state > 0:
 				var family_count := int(world_flags.has("greyfen_heard_pella")) + int(world_flags.has("greyfen_heard_old_fen"))
@@ -11449,7 +11512,7 @@ func advance_quest(npc_name: String) -> String:
 		if world_flags.has("cellar_open"):
 			return "Bram: That crest on the reliquary... Veyron. Your family seal was struck from the village records before you were born."
 		if side_quest_state == 1:
-			return "Bram: I found one of those memory splinters near the road. It hummed like a lullaby. Don't ask me whose lullaby."
+			return "Bram: The old roll was copied after the names were scraped away. I remember a cup left by the mill wheel; I don't remember whose it was."
 		return "Bram: I repaired the old bell frame twice. Both times, the rope was cut from the inside."
 	if npc_name == "Lysa":
 		if drowned_ledger_state == 0:
@@ -11633,21 +11696,23 @@ func advance_quest(npc_name: String) -> String:
 	if npc_name == "Elowen":
 		if side_quest_state == 0:
 			return "Elowen: The dead are not gone while someone remembers them. There is a notice on the board if you wish to help."
-		if side_quest_state == 1 and memory_fragments < 3:
-			return "Elowen: I can feel the missing memories. Bring me all three fragments. They are drawn to places where people once gathered."
-		if side_quest_state == 1 and memory_fragments >= 3:
-			side_quest_state = 2
-			_record_quest_event("The Uncounted: three memory fragments restored to their names.")
-			if expansion != null:
-				expansion.call("award_coins", 25, "Memory-keeper's reward")
-			if is_instance_valid(player):
-				player.set("armor_defense", mini(4, int(player.get("armor_defense")) + 1))
-				player.set("equipped_armor", "Elowen's Ward")
-				player.set("health", mini(100, int(player.get("health")) + 25))
-			world_flags.append("elowen_blessing")
-			save_progress_silent()
-			_update_hud()
-			return "Elowen closes her eyes as the fragments turn to light. 'They have their names again.' She marks your palm with an old ward. Your vitality is strengthened."
+		if side_quest_state == 1 and _uncounted_evidence_count() < 3:
+			return "Elowen: The memorial, the grave, and the cart each hold a different account. None gives us the right to supply a missing name. Compare all three, then we can decide how to keep what is known. Evidence: %d/3." % _uncounted_evidence_count()
+		if side_quest_state == 1 and _uncounted_evidence_count() >= 3:
+			begin_dialogue_choice("The evidence proves lives were omitted, but it does not identify everyone or establish the child's name. How should Valdris keep the account?", [
+				{"id":"uncounted_public_record", "label":"Correct the memorial publicly: THEY WERE PEOPLE. Leave the uncertain names open to correction."},
+				{"id":"uncounted_private_record", "label":"Keep the witness accounts in Elowen's care. Publish the omission, not private testimony."}
+			])
+			set_dialogue_choice_line("Elowen: A blank must not become a name just because we are afraid of losing the story. Whose account we make public is a choice, not a proof.")
+			return "Elowen waits for you to decide how the village will remember."
+		if world_flags.has("uncounted_public_record"):
+			return "Elowen: The memorial says THEY WERE PEOPLE, and leaves room for correction. The record is public; no uncertain name is presented as fact."
+		if world_flags.has("uncounted_private_record"):
+			return "Elowen: The accounts remain with those who choose to share them. The public record names the erasure, not its witnesses."
+		if world_flags.has("elowen_blessing"):
+			return "Elowen: The names we know are not all the people who were lost. Keep the empty places honest."
+		if side_quest_state == 2:
+			return "Elowen: Your Chronicle already records the earlier account. The old tally was settled before this choice was kept."
 		return "Elowen: Keep their names. That is all the dead ever ask."
 	if npc_name == "Mira" and quest_stage == 0:
 		quest_stage = 1

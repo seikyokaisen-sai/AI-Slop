@@ -41,6 +41,9 @@ var title_begin: Button
 var title_primary: Button
 var pause_primary: Button
 var text_scale_button: Button
+var settings_notice: Label
+var settings_load_notice := ""
+var settings_save_warning_active := false
 var settings_return_to_title := false
 var help_return_to_title := false
 var reduce_menu_motion := false
@@ -53,6 +56,7 @@ var loading_clock := 0.0
 var save_slots_shade: ColorRect
 var save_slots_panel: PanelContainer
 var save_slots_list: VBoxContainer
+var save_slots_notice: Label
 var save_slots_confirm: PanelContainer
 var save_slots_confirm_text: Label
 var save_slots_confirm_button: Button
@@ -70,7 +74,7 @@ func initialize(owner: Node) -> void:
     var viewport_size: Vector2 = get_viewport().get_visible_rect().size
     compact_layout = viewport_size.x < 1150.0 or viewport_size.y < 650.0
     _apply_global_theme()
-    settings_config.load(settings_path)
+    _load_settings_file()
     _build_pause_menu()
     _build_title_screen()
     _build_settings_screen()
@@ -266,6 +270,14 @@ func _build_save_slots_screen() -> void:
     intro.add_theme_color_override("font_color", MUTED)
     intro.add_theme_font_size_override("font_size", 12)
     column.add_child(intro)
+    save_slots_notice = Label.new()
+    save_slots_notice.name = "ChronicleArchiveNotice"
+    save_slots_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    save_slots_notice.add_theme_color_override("font_color", Color(0.94, 0.60, 0.48))
+    save_slots_notice.add_theme_font_size_override("font_size", 11)
+    apply_inscription_font(save_slots_notice)
+    save_slots_notice.visible = false
+    column.add_child(save_slots_notice)
     column.add_child(HSeparator.new())
 
     var scroll := ScrollContainer.new()
@@ -344,6 +356,8 @@ func open_save_slots(mode: String) -> void:
     save_slots_was_paused = get_tree().paused
     save_slots_pending_slot = 0
     save_slots_confirm.get_parent().visible = false
+    save_slots_notice.text = ""
+    save_slots_notice.visible = false
     var heading := save_slots_panel.find_child("ChronicleArchiveHeading", true, false) as Label
     var intro := save_slots_panel.find_child("ChronicleArchiveIntro", true, false) as Label
     if heading != null:
@@ -593,9 +607,13 @@ func _commit_save_slot(slot: int, overwrite: bool) -> void:
         success = bool(game.call("save_game_to_slot", slot, overwrite))
     if success:
         _close_save_slots()
+        save_slots_notice.text = ""
+        save_slots_notice.visible = false
         if is_instance_valid(status_line):
             status_line.text = "CHRONICLE %02d  ·  RECORDED" % slot
     else:
+        save_slots_notice.text = "THE CHRONICLE COULD NOT BE RECORDED. CHECK AVAILABLE STORAGE AND TRY AGAIN."
+        save_slots_notice.visible = true
         _refresh_save_slot_cards()
 
 func _select_load_slot(slot: int) -> void:
@@ -1094,6 +1112,14 @@ func _build_settings_screen() -> void:
     footer_note.add_theme_font_size_override("font_size", 10)
     apply_inscription_font(footer_note)
     column.add_child(footer_note)
+    settings_notice = Label.new()
+    settings_notice.name = "SettingsPersistenceNotice"
+    settings_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    settings_notice.add_theme_color_override("font_color", Color(0.94, 0.60, 0.48))
+    settings_notice.add_theme_font_size_override("font_size", 10)
+    apply_inscription_font(settings_notice)
+    settings_notice.visible = false
+    column.add_child(settings_notice)
     var back := Button.new()
     back.text = "BACK"
     back.custom_minimum_size.y = 36 if compact_layout else 40
@@ -1313,12 +1339,23 @@ func _load_settings() -> void:
         invert.button_pressed = bool(settings_config.get_value("settings", "invert_y", false))
     if fullscreen != null:
         fullscreen.button_pressed = bool(settings_config.get_value("settings", "fullscreen", false))
-        _set_fullscreen(fullscreen.button_pressed)
+        _apply_fullscreen(fullscreen.button_pressed)
     if reduced_motion != null:
         reduced_motion.button_pressed = bool(settings_config.get_value("settings", "reduce_menu_motion", false))
     if relaxed_needs != null:
         relaxed_needs.button_pressed = bool(settings_config.get_value("settings", "relaxed_survival", false))
     _apply_settings()
+    if not settings_load_notice.is_empty():
+        settings_notice.text = settings_load_notice
+        settings_notice.visible = true
+
+func _load_settings_file() -> Error:
+    var error := settings_config.load(settings_path)
+    if error != OK and error != ERR_FILE_NOT_FOUND:
+        settings_config.clear()
+        settings_load_notice = "SETTINGS COULD NOT BE READ; SESSION DEFAULTS ARE ACTIVE."
+        push_warning("Could not load settings from %s: %s" % [settings_path, error_string(error)])
+    return error
 
 func _apply_settings() -> void:
     reduce_menu_motion = bool(settings_config.get_value("settings", "reduce_menu_motion", false))
@@ -1341,13 +1378,31 @@ func _apply_settings() -> void:
 
 func _set_setting(value: Variant, setting_id: String) -> void:
     settings_config.set_value("settings", setting_id, value)
-    settings_config.save(settings_path)
+    _persist_settings()
     _apply_settings()
 
 func _set_fullscreen(enabled: bool) -> void:
     settings_config.set_value("settings", "fullscreen", enabled)
-    settings_config.save(settings_path)
+    _persist_settings()
+    _apply_fullscreen(enabled)
+
+func _apply_fullscreen(enabled: bool) -> void:
     DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED)
+
+func _persist_settings() -> bool:
+    var error := settings_config.save(settings_path)
+    if error != OK:
+        settings_notice.text = "SETTINGS COULD NOT BE SAVED — CHANGES LAST ONLY UNTIL YOU EXIT."
+        settings_notice.visible = true
+        if not settings_save_warning_active:
+            push_warning("Could not save settings to %s: %s" % [settings_path, error_string(error)])
+        settings_save_warning_active = true
+        return false
+    settings_notice.text = ""
+    settings_notice.visible = false
+    settings_load_notice = ""
+    settings_save_warning_active = false
+    return true
 
 func _open_settings_from_title() -> void:
     settings_return_to_title = true
