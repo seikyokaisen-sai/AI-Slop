@@ -1,4 +1,4 @@
-# The Ashen Crown — v153
+# The Ashen Crown — v154
 
 **Before continuing development, read [`data/production_handoff_v142.md`](data/production_handoff_v142.md), then the linked production baseline and current readiness/gap audit.** It preserves the active vision, user commitments, no-fast-travel rule, design guardrails, and next dependency-first work.
 
@@ -20,6 +20,7 @@ This is a Godot project for editor playtesting, not a standalone Windows `.exe`.
 Read [`data/production_handoff_v142.md`](data/production_handoff_v142.md) before changing the project; it lists the required design documents, verified scope, open risks, and next work. On Windows, run `tools\\validate_godot.bat` to check editor import/script parsing and a bounded main-scene startup; logs are written to `validation_logs/`.
 
 ## Current build
+- **v154 HUD and menu visual overhaul:** replaced the shared UI palette with iron-charcoal panels, worn brass and ember accents, and brighter parchment text; updated HUD plates/meters, focus/disabled/button/slider states, and compact title/pause sizing. See [`CHANGELOG_v154.md`](CHANGELOG_v154.md).
 - **v153 multi-track development:** added Gullwatch's evidence-led *Last Signal* quest with public/sheltered outcomes, save-safe rewards, and journal aftermath; reduced repeated terrain, interaction-target, and map-marker work; added a compact responsive map legend and optional high-contrast subtitles. See [`CHANGELOG_v153.md`](CHANGELOG_v153.md).
 - **v152 performance and streamed-ground fixes:** gameplay and cinematic cameras now clip at 768 m with the existing distance fog, streamed terrain remains bounded to a local 3×3 sector window, wildlife roster sorting is throttled and cached, and generated terrain collision faces now face upward so downward ground queries and traversal work. Kael's settlement-distance checks also avoid per-call temporary arrays and square roots. The actual target-laptop frame rate is still unmeasured.
 - **v152 authored content and UI reliability:** Lanterns for the Lost now offers two evidence-led approaches with persistent aftermath, Gullwatch gains the Nine-Lantern signal station, and the Thatchmere tollhouse records the player's route choice in a visible inscription. Archive cancellation clears the loading veil correctly. See [`CHANGELOG_v152.md`](CHANGELOG_v152.md).

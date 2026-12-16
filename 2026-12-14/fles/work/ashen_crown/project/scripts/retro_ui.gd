@@ -1,11 +1,13 @@
 extends CanvasLayer
 
-const INK := Color(0.025, 0.030, 0.035, 0.96)
-const PANEL := Color(0.075, 0.070, 0.060, 0.97)
+const INK := Color(0.014, 0.018, 0.023, 0.98)
+const PANEL := Color(0.052, 0.055, 0.057, 0.985)
 const GOLD := Color(0.72, 0.55, 0.30)
-const PARCHMENT := Color(0.90, 0.85, 0.72)
-const MUTED := Color(0.63, 0.61, 0.55)
-const ASH_BLUE := Color(0.33, 0.42, 0.45)
+const BRASS := Color(0.43, 0.33, 0.20)
+const EMBER := Color(0.65, 0.27, 0.17)
+const PARCHMENT := Color(0.93, 0.88, 0.76)
+const MUTED := Color(0.69, 0.66, 0.59)
+const ASH_BLUE := Color(0.37, 0.46, 0.49)
 const HELP_PAGES := [
     {"id":"first_steps", "title":"FIRST STEPS", "body":"Move with W A S D and look with the mouse, or use the left and right sticks. Shift runs; Space jumps. On a controller, press A to jump and X to interact. Approach a person, marked object, or doorway and press E. The current story objective and its direction are shown on the HUD.\n\nMira's first request points you toward the village well. Listen to what people say: their testimony can change what Kael learns and who trusts him."},
     {"id":"traversal", "title":"LADDERS & HIGH ROUTES", "body":"Some landmarks have authored climbing routes. Face a marked ladder and press E; at the upper or lower landing, use E again to climb back. Routes lead only to designed platforms, overlooks, shortcuts, or clues, so not every wall can be scaled.\n\nThe Last Watch's upper-splice evidence is above the Blackpine beacon. You can descend from the same platform when you are done."},
@@ -82,6 +84,7 @@ func initialize(owner: Node) -> void:
     _build_loading_screen()
     _build_save_slots_screen()
     _load_settings()
+    _apply_hud_skin()
 
 func _configure_gamepad_input() -> void:
     # Keep bindings in Godot's shared InputMap so gameplay and focused Controls
@@ -435,8 +438,8 @@ func _add_recovery_card(preview: Dictionary) -> void:
     card.name = "LastRecoveryCard"
     card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var style := StyleBoxFlat.new()
-    style.bg_color = Color(0.12, 0.085, 0.045, 0.94)
-    style.border_color = Color(GOLD, 0.80)
+    style.bg_color = Color(0.12, 0.082, 0.042, 0.96)
+    style.border_color = Color(GOLD, 0.88)
     style.set_border_width_all(2)
     style.set_corner_radius_all(2)
     style.content_margin_left = 12
@@ -517,8 +520,8 @@ func _add_save_slot_card(slot: int, preview: Dictionary) -> void:
     card.name = "SaveSlot%d" % slot
     card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var style := StyleBoxFlat.new()
-    style.bg_color = Color(0.105, 0.092, 0.070, 0.88) if occupied else Color(0.055, 0.065, 0.067, 0.82)
-    style.border_color = Color(GOLD, 0.58) if occupied else Color(ASH_BLUE, 0.38)
+    style.bg_color = Color(0.082, 0.073, 0.058, 0.96) if occupied else Color(0.035, 0.045, 0.050, 0.94)
+    style.border_color = Color(GOLD, 0.70) if occupied else Color(ASH_BLUE, 0.48)
     style.set_border_width_all(1)
     style.set_corner_radius_all(2)
     style.content_margin_left = 12
@@ -691,18 +694,36 @@ func _apply_global_theme() -> void:
     theme.set_color("font_hover_color", "Label", Color.WHITE)
     theme.set_font_size("font_size", "Button", 15)
     theme.set_color("font_color", "Button", PARCHMENT)
-    theme.set_color("font_hover_color", "Button", Color(1.0, 0.91, 0.70))
-    theme.set_color("font_pressed_color", "Button", GOLD)
-    theme.set_color("font_disabled_color", "Button", MUTED)
+    theme.set_color("font_hover_color", "Button", Color(1.0, 0.94, 0.78))
+    theme.set_color("font_pressed_color", "Button", Color(1.0, 0.78, 0.49))
+    theme.set_color("font_disabled_color", "Button", Color(0.48, 0.47, 0.43))
     theme.set_font("font", "Button", body_font)
     theme.set_stylebox("normal", "Button", _button_style(false))
     theme.set_stylebox("hover", "Button", _button_style(true))
     theme.set_stylebox("pressed", "Button", _button_style(true, true))
+    theme.set_stylebox("hover_pressed", "Button", _button_style(true, true))
     theme.set_stylebox("focus", "Button", _focus_style())
+    theme.set_stylebox("disabled", "Button", _disabled_button_style())
+    theme.set_color("font_color", "CheckButton", PARCHMENT)
+    theme.set_color("font_hover_color", "CheckButton", Color(1.0, 0.94, 0.78))
+    theme.set_color("font_pressed_color", "CheckButton", GOLD)
+    theme.set_color("font_disabled_color", "CheckButton", Color(0.48, 0.47, 0.43))
+    theme.set_stylebox("focus", "CheckButton", _focus_style())
     theme.set_stylebox("panel", "PanelContainer", _panel_style())
     theme.set_stylebox("slider", "HSlider", _slider_track(Color(0.13, 0.14, 0.14)))
     theme.set_stylebox("grabber_area", "HSlider", _slider_track(ASH_BLUE))
     theme.set_stylebox("grabber_area_highlight", "HSlider", _slider_track(GOLD))
+    theme.set_stylebox("grabber", "HSlider", _slider_grabber(GOLD))
+    theme.set_stylebox("grabber_highlight", "HSlider", _slider_grabber(Color(1.0, 0.79, 0.48)))
+    theme.set_stylebox("grabber_disabled", "HSlider", _slider_grabber(MUTED))
+    theme.set_stylebox("focus", "HSlider", _focus_style())
+    theme.set_color("font_color", "HSlider", PARCHMENT)
+    theme.set_color("font_color", "ProgressBar", PARCHMENT)
+    var separator := StyleBoxLine.new()
+    separator.color = Color(BRASS.r, BRASS.g, BRASS.b, 0.82)
+    separator.thickness = 1
+    theme.set_stylebox("separator", "HSeparator", separator)
+    theme.set_stylebox("separator", "VSeparator", separator)
     get_tree().root.theme = theme
 
 func _add_crown_sigil(parent: Container, icon_size: Vector2) -> TextureRect:
@@ -734,18 +755,18 @@ func apply_inscription_font(control: Control, size: int = 0) -> void:
 func _panel_style() -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
     s.bg_color = PANEL
-    s.border_color = Color(GOLD.r, GOLD.g, GOLD.b, 0.64)
+    s.border_color = Color(BRASS.r, BRASS.g, BRASS.b, 0.96)
     s.border_width_left = 1
     s.border_width_top = 1
     s.border_width_right = 1
-    s.border_width_bottom = 2
+    s.border_width_bottom = 3
     s.set_corner_radius_all(0)
-    s.content_margin_left = 24
-    s.content_margin_right = 24
-    s.content_margin_top = 20
-    s.content_margin_bottom = 20
-    s.shadow_color = Color(0, 0, 0, 0.55)
-    s.shadow_size = 12
+    s.content_margin_left = 22
+    s.content_margin_right = 22
+    s.content_margin_top = 18
+    s.content_margin_bottom = 18
+    s.shadow_color = Color(0, 0, 0, 0.72)
+    s.shadow_size = 18
     return s
 
 func _fade_in(layer_control: Control) -> void:
@@ -761,27 +782,37 @@ func _fade_in(layer_control: Control) -> void:
 
 func _button_style(hover: bool, pressed: bool = false) -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
-    s.bg_color = Color(0.25, 0.19, 0.12, 0.98) if pressed else (Color(0.17, 0.16, 0.13, 0.98) if hover else Color(0.085, 0.085, 0.078, 0.92))
-    s.border_color = GOLD if hover or pressed else Color(0.31, 0.29, 0.24, 0.78)
-    s.border_width_left = 3 if hover or pressed else 1
-    s.border_width_top = 1
-    s.border_width_right = 1
-    s.border_width_bottom = 1
+    s.bg_color = Color(0.29, 0.16, 0.095, 0.98) if pressed else (Color(0.17, 0.15, 0.115, 0.99) if hover else Color(0.070, 0.075, 0.078, 0.98))
+    s.border_color = EMBER if pressed else (GOLD if hover else Color(BRASS, 0.88))
+    s.border_width_left = 4 if hover or pressed else 2
+    s.border_width_top = 1 if hover or pressed else 0
+    s.border_width_right = 1 if hover or pressed else 0
+    s.border_width_bottom = 2 if hover or pressed else 1
     s.set_corner_radius_all(0)
-    s.content_margin_left = 16
-    s.content_margin_right = 16
-    s.content_margin_top = 7
-    s.content_margin_bottom = 7
+    s.content_margin_left = 17
+    s.content_margin_right = 15
+    s.content_margin_top = 9
+    s.content_margin_bottom = 9
     return s
 
 func _focus_style() -> StyleBoxFlat:
     var s := _button_style(true)
-    s.bg_color = Color(0.20, 0.18, 0.13, 1.0)
-    s.border_color = Color(0.91, 0.76, 0.49, 1.0)
+    s.bg_color = Color(0.22, 0.18, 0.12, 1.0)
+    s.border_color = Color(0.96, 0.78, 0.46, 1.0)
     s.border_width_left = 5
     s.border_width_top = 2
     s.border_width_right = 2
     s.border_width_bottom = 2
+    return s
+
+func _disabled_button_style() -> StyleBoxFlat:
+    var s := _button_style(false)
+    s.bg_color = Color(0.045, 0.050, 0.052, 0.82)
+    s.border_color = Color(0.25, 0.26, 0.25, 0.62)
+    s.border_width_left = 1
+    s.border_width_top = 1
+    s.border_width_right = 1
+    s.border_width_bottom = 1
     return s
 
 func _slider_track(color: Color) -> StyleBoxFlat:
@@ -791,6 +822,74 @@ func _slider_track(color: Color) -> StyleBoxFlat:
     s.content_margin_top = 3
     s.content_margin_bottom = 3
     return s
+
+func _slider_grabber(color: Color) -> StyleBoxFlat:
+    var s := StyleBoxFlat.new()
+    s.bg_color = color
+    s.border_color = Color(0.025, 0.028, 0.030, 1.0)
+    s.set_border_width_all(1)
+    s.set_corner_radius_all(0)
+    s.content_margin_left = 5
+    s.content_margin_right = 5
+    s.content_margin_top = 7
+    s.content_margin_bottom = 7
+    return s
+
+func _hud_frame_style(accent: Color = GOLD) -> StyleBoxFlat:
+    var s := StyleBoxFlat.new()
+    s.bg_color = Color(INK.r, INK.g, INK.b, 0.95)
+    s.border_color = Color(accent.r, accent.g, accent.b, 0.92)
+    s.border_width_left = 3
+    s.border_width_top = 1
+    s.border_width_right = 1
+    s.border_width_bottom = 2
+    s.set_corner_radius_all(0)
+    s.shadow_color = Color(0.0, 0.0, 0.0, 0.54)
+    s.shadow_size = 7
+    return s
+
+func _apply_hud_skin() -> void:
+    if not is_instance_valid(game):
+        return
+    var hud := game.get_node_or_null("HUD") as CanvasLayer
+    if hud == null:
+        return
+    for child in hud.get_children():
+        if child is PanelContainer:
+            var plate := child as PanelContainer
+            plate.add_theme_stylebox_override("panel", _hud_frame_style())
+    var location_plate := hud.find_child("LocationPlate", true, false) as PanelContainer
+    if location_plate != null:
+        location_plate.add_theme_stylebox_override("panel", _hud_frame_style(ASH_BLUE))
+    var interaction_plate := hud.find_child("InteractionPrompt", true, false) as PanelContainer
+    if interaction_plate != null:
+        interaction_plate.add_theme_stylebox_override("panel", _hud_frame_style(GOLD))
+    for bar_node in hud.find_children("*", "ProgressBar", true, false):
+        var bar := bar_node as ProgressBar
+        var background := StyleBoxFlat.new()
+        background.bg_color = Color(0.018, 0.022, 0.026, 0.98)
+        background.border_color = Color(BRASS, 0.88)
+        background.set_border_width_all(1)
+        background.set_corner_radius_all(0)
+        bar.add_theme_stylebox_override("background", background)
+        var existing_fill := bar.get_theme_stylebox("fill")
+        var fill := StyleBoxFlat.new()
+        if existing_fill is StyleBoxFlat:
+            fill = existing_fill.duplicate() as StyleBoxFlat
+        else:
+            fill.bg_color = GOLD
+        fill.set_corner_radius_all(0)
+        fill.border_color = Color(0.94, 0.82, 0.58, 0.28)
+        fill.set_border_width_all(1)
+        bar.add_theme_stylebox_override("fill", fill)
+        bar.add_theme_color_override("font_color", PARCHMENT)
+        bar.add_theme_color_override("font_outline_color", INK)
+        bar.add_theme_constant_override("outline_size", 2)
+    for label_node in hud.find_children("*", "Label", true, false):
+        var label := label_node as Label
+        label.add_theme_color_override("font_shadow_color", Color(0.008, 0.010, 0.012, 0.96))
+        label.add_theme_constant_override("shadow_offset_x", 1)
+        label.add_theme_constant_override("shadow_offset_y", 1)
 
 func _build_pause_menu() -> void:
     var shade := ColorRect.new()
@@ -810,10 +909,10 @@ func _build_pause_menu() -> void:
     pause_panel.add_theme_stylebox_override("panel", _panel_style())
     shade.add_child(pause_panel)
     var row := HBoxContainer.new()
-    row.add_theme_constant_override("separation", 22 if compact_layout else 28)
+    row.add_theme_constant_override("separation", 16 if compact_layout else 28)
     pause_panel.add_child(row)
     var sigil_rail := VBoxContainer.new()
-    sigil_rail.custom_minimum_size.x = 220 if compact_layout else 240
+    sigil_rail.custom_minimum_size.x = minf(176.0, maxf(128.0, viewport_size.x * 0.34)) if compact_layout else 230
     sigil_rail.add_theme_constant_override("separation", 7)
     row.add_child(sigil_rail)
     var sigil := _add_crown_sigil(sigil_rail, Vector2(68, 58) if compact_layout else Vector2(82, 70))
@@ -922,7 +1021,7 @@ func _build_title_screen() -> void:
     composition.add_theme_constant_override("separation", 24 if compact_layout else 34)
     panel.add_child(composition)
     var identity := VBoxContainer.new()
-    identity.custom_minimum_size.x = 300 if compact_layout else 330
+    identity.custom_minimum_size.x = minf(300.0, maxf(175.0, viewport_size.x * 0.42)) if compact_layout else 330
     identity.size_flags_vertical = Control.SIZE_EXPAND_FILL
     identity.add_theme_constant_override("separation", 6 if compact_layout else 10)
     composition.add_child(identity)
